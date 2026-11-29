@@ -754,7 +754,7 @@
   html.theme-dark #heroLine .hword { fill: #ece8dc; }
   @media (min-width: 821px), (min-aspect-ratio: 85/100) { html.theme-dark #workPage { --pen: #ece8dc; } html.theme-dark #workPage .wpFrame { stroke: #ece8dc; } }
   html.theme-dark.app-mode #grain { display: none; }   /* (dark: no paper grain - on the black it could not be seen anyway, and blending it over the whole screen every frame was heavy) */
-  html.theme-dark #workPage .wpFrame { stroke: #ece8dc; stroke-width: 4.6px; filter: url(#wpFrameFx); }   /* (dark mode: the Work picture's frame hand-drawn in crayon) */
+  html.theme-dark #workPage .wpFrame { stroke: #F5F1E6; filter: none; }   /* (dark mode: the Work picture's frame hand-drawn in crayon) */
   html.theme-dark #heroDecor image, html.theme-dark #heroDecor #dk-paper image, html.theme-dark #heroDecor #dk-camera image, html.theme-dark #heroProps .hprop { filter: none !important; }
   html.theme-dark #heroScreen { display: none; }
   html.theme-dark #workPage.wk-swell .wpFrame { filter: none; }   /* (while the frame swells / changes: the lighter crayon) */
@@ -771,6 +771,7 @@
   html.theme-dark #csLoader { background: #000; } html.theme-dark #csLoader::before { opacity: 0.12; }   /* (dark mode: the case loading on black, as the intro's) */
   html.theme-dark #csLoader path { stroke: #F5F1E6; } html.theme-dark #csLoadPct img { filter: invert(1); }
   html.theme-dark .csNext:hover .csNextArrow path, html.theme-dark .csNext:focus-visible .csNextArrow path { stroke: #F5F1E6; transition: stroke 0.2s ease; }   /* (previous / next: the arrow turns cream on hover, as the menu icons) */
+  html.theme-dark #abArrow path { stroke: #F5F1E6; }   /* (dark mode: the book's page-turn arrow in white, on the black) */
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
