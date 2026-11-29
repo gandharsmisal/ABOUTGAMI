@@ -1814,7 +1814,8 @@
   const hero = $('hero'), heroWord = $('heroWord'), figSvg = $('figSvg');   // (heroWord: the changing word, see below)
   const heroState = { shown: false, away: 0 };
   const heroIn = gsap.timeline({ paused: true });          // everything is simply there when the lights come on
-  function heroShow() { if (heroState.shown) return; heroState.shown = true; heroIn.restart(); heroFigStart(); heroFrame(); wipShow(); }
+  function heroShow() { if (heroState.shown) return; heroState.shown = true; heroIn.restart(); if (window.__heroEnter) window.__heroEnter();   // (the objects come in one after another, as the reference)
+  heroFigStart(); heroFrame(); wipShow(); }
   // phones (narrow or touch-only small screens): once the intro is over, the "work in progress" card, once per visit
   let wipDone = false;
   function wipShow() {
@@ -3272,7 +3273,7 @@
     if (SZ.hpPhone) { P.hpCup[0] = P.hpPhone[0] + (P.hpCup[0] - P.hpPhone[0]) * SZ.hpPhone; P.hpCup[1] = P.hpPhone[1] + (P.hpCup[1] - P.hpPhone[1]) * SZ.hpPhone; }
     for (const id in PROPS) {
       const [x, y, r, s0] = P[id], c = PROPS[id], s = s0 * (SZ[id] || 1);
-      $(id).setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${s * (isMobMain() ? 1.155 * MOB_K : 0.95)}) translate(${-c[0]} ${-c[1]})`);   // (phones: 15.5% bigger)
+      $(id).setAttribute('transform', `translate(${x} ${y + (ENT.y[id] || 0)}) rotate(${r}) scale(${s * (isMobMain() ? 1.155 * MOB_K : 0.95)}) translate(${-c[0]} ${-c[1]})`);   // (phones: 15.5% bigger)
     }
     for (const n in DESK) {
       const dAt = i => { const [x, y, rr, s = 1] = onMobRow(i, n) ? mobSlot(i, n) : DESK[n][i];
@@ -3285,12 +3286,12 @@
       const CL = { paper: [-190, -70], sketchbook: [190, -90], camera: [250, 100], scissors: [-230, 120], marker: [20, 170] }[n] || [0, 0];
       const a0 = Math.floor(p), A0 = dAt(mod(a0)), B0 = dAt(mod(a0 + 1)); let x1 = A0[0] + (B0[0] - A0[0]) * frac, y1 = A0[1] + (B0[1] - A0[1]) * frac, r = rr0;
       if (SD) { const E = WSIDE ? WSIDE[n] : dAt(2); x1 += (E[0] - x1) * SD; y1 += (E[1] - y1) * SD; r += (E[2] - r) * SD; }   // (out to the edges while Work is open)   // (one straight line through the middle - no turn)
-      $('dk-' + n).setAttribute('transform', `translate(${x1} ${y1}) rotate(${r}) scale(${(isMobMain() ? 1.27 * MOB_K * (n === 'camera' ? 1.3 : 1) : 0.95 * ({ sketchbook: 1.1, marker: 1.3, scissors: 1.2, camera: 1.05 }[n] || 1)) * ds})`);
+      $('dk-' + n).setAttribute('transform', `translate(${x1} ${y1 + (ENT.y['dk-' + n] || 0)}) rotate(${r}) scale(${(isMobMain() ? 1.27 * MOB_K * (n === 'camera' ? 1.3 : 1) : 0.95 * ({ sketchbook: 1.1, marker: 1.3, scissors: 1.2, camera: 1.05 }[n] || 1)) * ds})`);
       // desktop, first view: the pencil lies apart from the sketchbook and the scissors apart from the film; at the other stops they come together
       const sp = SPLIT[n]; if (sp) { const k = isMobMain() ? 0 : between(p, i => [i === 0 ? 1 : 0])[0];
         $('dkp-' + n).setAttribute('transform', `translate(${sp[0] * k} ${sp[1] * k})`); }
     }
-    $('heroLineMove').setAttribute('transform', `translate(0 ${between(cam.lag.line, i => [CAM[i].ly])[0]})`);
+    $('heroLineMove').setAttribute('transform', `translate(0 ${between(cam.lag.line, i => [CAM[i].ly])[0] + (ENT.y.line || 0)})`);
     $('heroLineMove').style.opacity = 1 - SD;
        // (the Work page is inside the laptop: it isn't there round it)   // (the words go while Work is open)
     const step = mod(Math.round(cam.pos)), near = Math.max(0, 1 - Math.abs(cam.pos - Math.round(cam.pos)) * 5);
@@ -3311,6 +3312,17 @@
     gsap.to('#hnLaptop, #hnBook, #hnMug', { opacity: 0, duration: 0.25, overwrite: true });
     gsap.to(cam, { lift: 0, duration: 0.8, ease: 'power2.inOut', overwrite: true });
   }
+  const ENT = { y: {} };
+  window.__heroEnter = () => {
+    const ids = [...Object.keys(PROPS), ...Object.keys(DESK).map(n => 'dk-' + n)].filter(id => document.getElementById(id));
+    const u = 1920 / Math.max(1, innerWidth);                       // (px on screen -> the desk's units)
+    const at = id => { const b = document.getElementById(id).getBoundingClientRect(); return Math.hypot(b.left + b.width / 2, b.top + b.height / 2 - 100); };
+    const order = ids.slice().sort((a, b) => at(a) - at(b)), tl = gsap.timeline({ onComplete: () => { ENT.y = {}; ids.forEach(id => { document.getElementById(id).style.opacity = ''; }); $('heroLine').style.opacity = ''; } });
+    order.forEach((id, i) => { const o = { y: 14 * u, a: 0 }, el = document.getElementById(id); ENT.y[id] = o.y; el.style.opacity = 0;
+      tl.to(o, { y: 0, a: 1, duration: 0.5, ease: 'power2.out', onUpdate: () => { ENT.y[id] = o.y; el.style.opacity = o.a; } }, i * 0.035); });
+    const L = { y: 12 * u, a: 0 }; ENT.y.line = L.y; $('heroLine').style.opacity = 0;
+    tl.to(L, { y: 0, a: 1, duration: 0.6, ease: 'power2.out', onUpdate: () => { ENT.y.line = L.y; $('heroLine').style.opacity = L.a; } }, 0.15);
+  };
   gsap.ticker.add((time, dt) => {
     if (!heroState.shown || caseOpen || about.open || contact.open) return;   // (Work open: still drawn - the objects sit at the edges round it)   // (covered by another page: nothing to redraw)
     const f = Math.min(3, dt / 16.67);                                      // frame-rate independent easing
