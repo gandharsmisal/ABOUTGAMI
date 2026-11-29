@@ -762,6 +762,12 @@
   html.theme-dark #wpWriting, html.theme-dark #wpFrame { will-change: transform; }   /* (dark: the frame and its writing on their own layers - the rest isn't redrawn as they move) */
   #hpBook.abAway image { opacity: 0 !important; }
   #caseFrame, #caseMask, #caseBlack { will-change: transform; }   /* (dark case border: their own still layers over the scrolling page) */
+  html.theme-dark .case { background: #000; color-scheme: dark; }   /* (dark mode: the case studies on black, not cream) */
+  html.theme-dark .csDocHolder { --sketch: #ece8dc; }
+  html.theme-dark .csDocHolder .csInkFill { stroke: #000; }
+  html.theme-dark .csDocHolder .dkInk { fill: #ece8dc; }
+  html.theme-dark .csDocHolder .dkLine { stroke: #ece8dc; }
+  html.theme-dark .csDocHolder .dkMid { fill: #a9a499; } html.theme-dark .csDocHolder .dkMidLine { stroke: #8f8b82; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -4409,6 +4415,31 @@
     (page._lazy || []).forEach(L => { if (L.y0 >= y1) { L.y0 -= cut; L.y1 -= cut; } });
     return cut;
   }
+  // DARK MODE CASE STUDIES: the page is black, so the design's dark writing and lines that lie straight on the paper turn
+  // light (class dkInk / dkLine); anything on a light card, panel or screen of its own keeps its colours. Worked out once
+  // per case study, in idle time.
+  function markDarkInk(svg) {
+    if (svg._dk) return; svg._dk = true;
+    const lum = c => { if (!c) return -1; c = c.trim().toLowerCase(); if (c === 'black') return 0; if (c === 'white') return 1;
+      const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/.exec(c); if (!m) return -1; let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x);
+      const n = parseInt(h, 16), R = n >> 16, G = n >> 8 & 255, B = n & 255, L = (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255;
+      return Math.max(R, G, B) - Math.min(R, G, B) > 40 && L >= 0.32 ? -1 : L; };   // (a colour - green, orange, blue - is left alone; only blacks and greys change)
+    const els = [...svg.querySelectorAll('path, text, rect, circle, ellipse, polygon, line, polyline')].filter(e => !e.closest('defs, clipPath, mask, pattern'));
+    const cards = [], ink = [];
+    els.forEach((e, i) => {
+      const f = lum(e.getAttribute('fill')), s = lum(e.getAttribute('stroke'));
+      if (f < 0 && s < 0) return;
+      const b = e.getBoundingClientRect(); if (!b.width && !b.height) return;
+      if (f > 0.8 && b.width > 24 && b.height > 16 && !(b.width > 1500 && b.height > 1500)) cards.push({ i, b });   // (a light card, panel or screen)
+      if ((f >= 0 && f < 0.62) || (s >= 0 && s < 0.62 && f < 0)) ink.push({ i, e, b, fill: f >= 0 && f < 0.62, line: s >= 0 && s < 0.62, mid: (f >= 0.32 && f < 0.62) || (f < 0 && s >= 0.32) });   // (dark ink - and mid greys, which go a lighter grey)
+    });
+    for (const k of ink) {
+      const cx = k.b.left + k.b.width / 2, cy = k.b.top + k.b.height / 2;
+      const onCard = cards.some(c => c.i < k.i && cx >= c.b.left && cx <= c.b.right && cy >= c.b.top && cy <= c.b.bottom);
+      if (onCard) continue;
+      if (k.fill) k.e.classList.add(k.mid ? 'dkMid' : 'dkInk'); if (k.line) k.e.classList.add(k.mid ? 'dkMidLine' : 'dkLine');
+    }
+  }
   function loadCaseDoc(page) {
     if (page._doc) return page._doc;
     const holder = page.querySelector('.csDocHolder');
@@ -4424,6 +4455,7 @@
       svg.querySelectorAll('rect[fill="white"]').forEach(r => {
         if (!r.closest('clipPath, mask, pattern, defs') && +(r.getAttribute('width') || 0) > 100) r.setAttribute('fill', 'none');
       });
+      setTimeout(() => (window.requestIdleCallback || setTimeout)(() => markDarkInk(svg)), 400);   // (for dark mode: which writing sits straight on the paper)
       svg.querySelectorAll('pattern').forEach(p => {
         const u = p.querySelector('use'), id = u && (u.getAttribute('xlink:href') || u.getAttribute('href'));
         const im = id && svg.querySelector(id);
