@@ -4604,7 +4604,7 @@
       const mids = lines.map(L => (L.x0 + L.x1) / 2), lefts = lines.map(L => L.x0);
       const spread = a => Math.max(...a) - Math.min(...a);
       const centred = lines.length > 1 && spread(mids) < spread(lefts) * 0.5;
-      jobs.push({ el, lines, words, fill: el.getAttribute('fill'), centred });
+      jobs.push({ el, lines, words: words.map(w => w.toUpperCase()), fill: el.getAttribute('fill'), centred });   // (the handwriting in capitals)
     }
     const cards = [];
     svg.querySelectorAll('rect, path').forEach(c => {
