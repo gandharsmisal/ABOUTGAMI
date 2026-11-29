@@ -768,6 +768,9 @@
   html.theme-dark .csDocHolder .dkInk { fill: #ece8dc; }
   html.theme-dark .csDocHolder .dkLine { stroke: #ece8dc; }
   html.theme-dark .csDocHolder .dkMid { fill: #a9a499; } html.theme-dark .csDocHolder .dkMidLine { stroke: #8f8b82; }
+  html.theme-dark #csLoader { background: #000; } html.theme-dark #csLoader::before { opacity: 0.12; }   /* (dark mode: the case loading on black, as the intro's) */
+  html.theme-dark #csLoader path { stroke: #F5F1E6; } html.theme-dark #csLoadPct img { filter: invert(1); }
+  html.theme-dark .csNext:hover .csNextArrow path, html.theme-dark .csNext:focus-visible .csNextArrow path { stroke: #F5F1E6; transition: stroke 0.2s ease; }   /* (previous / next: the arrow turns cream on hover, as the menu icons) */
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
