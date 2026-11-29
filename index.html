@@ -2730,6 +2730,16 @@
       .call(() => flat(true));
   }
   const flat = on => { abBook.classList.toggle('flat', on); abBook.classList.toggle('p2', on && about.page === 1); };
+  // a hidden first drawing of the open book (in idle time, never seen): the browser draws its pages, pictures and pencil once
+  // ahead, so the first real opening is as light as the later ones
+  window.__abPrewarm = () => {
+    if (about.open || about._warm) return; about._warm = true;
+    try { aboutLayout(); } catch (e) { return; }
+    const keep = aboutPage.getAttribute('style') || '';
+    aboutPage.style.visibility = 'visible'; aboutPage.style.opacity = '0.002'; aboutPage.style.pointerEvents = 'none';
+    gsap.set(abBook, { x: 0, y: 0, scale: 1, rotation: 0 }); gsap.set('#abCover', { rotationY: -180 }); gsap.set('#abBook .abHalfR, #abLeaf', { opacity: 1 });
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { if (!about.open) aboutPage.setAttribute('style', keep); }, 250)));
+  };
   // the arrow by the strap turns the page over; on the second spread it points back and turns it back
   function turnAbout(to) {
     about.page = to; flat(false);
@@ -5629,7 +5639,11 @@
 <script>
   // LIGHTER FIRST LOAD: the pictures of the other pages wait (loading="lazy"); a few seconds after the page is up they are
   // fetched quietly in the background, so they are there by the time someone opens About, Contact or a project
-  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { for (const im of document.querySelectorAll('img[loading="lazy"]')) im.loading = 'eager'; }), 6000));
+  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { for (const im of document.querySelectorAll('img[loading="lazy"]')) im.loading = 'eager';
+    // the About book's pictures decoded ahead too, so the first opening of the book doesn't stop to unpack them
+    const keep = window.__abKeep = []; let q = Promise.resolve();
+    ['assets/about/book-sharp.webp', 'assets/about/ink-2.webp', 'assets/about/spine.webp', ...[...document.querySelectorAll('#aboutPage img')].map(i => i.currentSrc || i.src)].forEach(u => { q = q.then(() => { const im = new Image(); keep.push(im); im.src = u; return im.decode().catch(() => {}); }); });
+    q.then(() => Promise.all([...document.querySelectorAll('#aboutPage img')].map(i => i.decode ? i.decode().catch(() => {}) : 0))).then(() => (window.requestIdleCallback || setTimeout)(() => window.__abPrewarm && window.__abPrewarm())); }), 6000));
 </script>
 </body>
 </html>
