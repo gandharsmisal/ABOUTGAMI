@@ -1992,7 +1992,8 @@
         if (L === Infinity) return;
         const inside = e.clientX > L - 22 && e.clientX < R + 22 && e.clientY > T - 30 && e.clientY < B + 12;
         if (inside && !on) { on = true; clearTimeout(leaveT); window.heroStandUp(); }
-        else if (!inside && on) { on = false; clearTimeout(leaveT); leaveT = setTimeout(() => { if (!on) lowerHand(); }, 700); }
+        else if (!inside && on) { on = false; clearTimeout(leaveT); gsap.killTweensOf(F, 'bubble'); gsap.to(F, { bubble: 0, duration: 0.12, ease: 'none', onUpdate: figFrame });   // (the "scroll" goes at once)
+          leaveT = setTimeout(() => { if (!on) lowerHand(); }, 250); }
       }, { passive: true }); }
     // (the lamp asks it to stand while it shows or does something, and to sit again when there is nothing to do)
     window.heroFigPose = {
