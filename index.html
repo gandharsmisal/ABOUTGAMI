@@ -4952,7 +4952,8 @@
     gsap.ticker.add(time => l.raf(time * 1000));
   });
   function caseScrollTop(page) {
-    if (page._lenis) { page._lenis.scrollTo(0, { immediate: true, force: true }); page._lenis.start(); }
+    if (page._lenis) { page._lenis.options.wheelMultiplier = document.documentElement.classList.contains("theme-dark") ? 2.8 : CASE_WHEEL;   // (dark mode: each notch a little further)
+      page._lenis.scrollTo(0, { immediate: true, force: true }); page._lenis.start(); }
     else page.scrollTop = 0;
   }
   // Light parallax: pictures drift about 12% slower than the page inside their own frames. Each picture is scaled up
@@ -5455,8 +5456,8 @@
       if (m === 'dark' && window.__darkBoilBuild) window.__darkBoilBuild();   // (the shimmer versions are made the first time the lights go off)
     };
     apply(mode);
-    let darkReady = false; const preDark = () => { if (darkReady) return; darkReady = true; for (const s in DARK) { const im = new Image(); im.src = DARK[s].href; if (im.decode) im.decode().catch(() => {}); } };   // (the drawings fetched before the switch: instant, no blank spots - but not with the page's first load)
-    { const p = document.getElementById('themePill'); if (p) { p.addEventListener('pointerenter', preDark); p.addEventListener('focus', preDark); } addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(preDark), 12000)); }
+    let darkReady = null; const preDark = () => { if (!darkReady) { const keep = []; darkReady = Promise.all(Object.keys(DARK).map(s => { const im = new Image(); keep.push(im); im.src = DARK[s].href; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); })).then(() => { window.__darkKeep = keep; }); } return darkReady; };   // (all the drawings fetched and decoded before the switch - and kept)   // (the drawings fetched before the switch: instant, no blank spots - but not with the page's first load)
+    { const p = document.getElementById('themePill'); if (p) { p.addEventListener('pointerenter', preDark); p.addEventListener('focus', preDark); } addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(preDark), 2500)); }   // (soon after the page is up, quietly)
     // DARK MODE SHIMMER (as the playground): each chalk drawing gets 2 slightly redrawn versions, made once, off the page's
     // thread (a worker), the first time the lights go off; then the 3 versions are swapped 10 times a second while the desk
     // is on screen in dark mode. Swapping ready pictures costs next to nothing; light mode does no shimmer work at all.
@@ -5578,7 +5579,8 @@
         pill.addEventListener('click', () => {
           const mv = pill.querySelector('.lampTug'), cam = document.getElementById('heroCam');   // (the tug on its own group: the hover's grow is left alone)
           gsap.timeline().to(mv, { y: 12, duration: 0.12, ease: 'power2.in' }).to(mv, { y: 0, duration: 0.6, ease: 'elastic.out(1, 0.35)' });   // (a tug)
-          gsap.killTweensOf(cam, 'opacity'); gsap.set(cam, { opacity: 1 }); apply(mode === 'dark' ? 'light' : 'dark'); label();   // (instant: the room and the desk switch at once, the page stays where it is)
+          const to = mode === 'dark' ? 'light' : 'dark', go = () => { gsap.killTweensOf(cam, 'opacity'); gsap.set(cam, { opacity: 1 }); if (mode !== to) { apply(to); label(); } };
+          if (to === 'dark') Promise.race([preDark(), new Promise(r => setTimeout(r, 2500))]).then(go); else go();   // (the first time, it waits until every drawing is ready, then switches all at once: never the light objects in the dark room)   // (instant: the room and the desk switch at once, the page stays where it is)
           pill.blur();   // (no focus left on it: the lamp goes back into the pill as soon as the pointer leaves)
         });
       } }
