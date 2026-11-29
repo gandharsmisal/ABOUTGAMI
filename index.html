@@ -1975,6 +1975,19 @@
       gsap.to(F, { sit: 0, settle: 0, idle: 0, duration: 0.9, ease: 'sine.inOut', onUpdate: figFrame });
       gsap.to(F, { down: 0, arm: 1, duration: 0.6, delay: 0.6, ease: 'sine.out', onUpdate: figFrame, onComplete: figFrame });
     };
+    // the pointer on the character (main page or Work): it stands up, raises its hand and says "scroll" again; when the pointer
+    // leaves, it puts the hand down and sits again
+    { let on = false, leaveT = null;
+      addEventListener('pointermove', e => {
+        if (!heroState.shown || walkIn.progress() < 1) return;
+        const c = document.documentElement.classList; if (c.contains('in-case') || c.contains('ab-open') || c.contains('ct-open')) return;
+        let L = Infinity, T = Infinity, R = -Infinity, B = -Infinity;
+        ['hfBody', 'hfLeg0', 'hfLeg1'].forEach(id => { const el = document.getElementById(id); if (!el) return; const b = el.getBoundingClientRect(); if (!b.width && !b.height) return; L = Math.min(L, b.left); T = Math.min(T, b.top); R = Math.max(R, b.right); B = Math.max(B, b.bottom); });
+        if (L === Infinity) return;
+        const inside = e.clientX > L - 22 && e.clientX < R + 22 && e.clientY > T - 30 && e.clientY < B + 12;
+        if (inside && !on) { on = true; clearTimeout(leaveT); window.heroStandUp(); }
+        else if (!inside && on) { on = false; clearTimeout(leaveT); leaveT = setTimeout(() => { if (!on) lowerHand(); }, 700); }
+      }, { passive: true }); }
     // (the lamp asks it to stand while it shows or does something, and to sit again when there is nothing to do)
     window.heroFigPose = {
       stand: () => { gsap.killTweensOf(F, 'sit,settle,idle'); gsap.to(F, { sit: 0, settle: 0, idle: 0.35, duration: 0.7, ease: 'sine.inOut', onUpdate: figFrame }); return 0.7; },
