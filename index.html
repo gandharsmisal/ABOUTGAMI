@@ -782,7 +782,7 @@
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
   #viewCursor text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.04em; filter: url(#crayon); }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
-  @media (hover: hover) and (pointer: fine) { html.objs-in #hpLaptop, html.objs-in #hpPhone, html.objs-in #hpBook { cursor: none; } }
+  @media (hover: hover) and (pointer: fine) { html.vc-on #hpLaptop, html.vc-on #hpPhone, html.vc-on #hpBook { cursor: none; } }
   .washi text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.05em; }
   .washi path { opacity: 0.9; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
@@ -3349,6 +3349,7 @@
     gsap.to(cam, { lift: 0, duration: 0.8, ease: 'power2.inOut', overwrite: true });
   }
   const ENT = { y: {} };
+  window.__camMoving = () => Math.abs(cam.target - cam.pos) > 0.004;   // (the desk is moving: the VIEW bubble stays away)
   window.__heroEnter = () => {
     const ids = [...Object.keys(PROPS), ...Object.keys(DESK).map(n => 'dk-' + n)].filter(id => document.getElementById(id));
     const u = 1920 / Math.max(1, innerWidth);                       // (px on screen -> the desk's units)
@@ -5704,7 +5705,7 @@
   (() => {
     const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
     // [object, word, tape colour, where on it (fraction across, down), turn, tape width as a share of the object's width]
-    const TAPES = [['hpLaptop', 'MY WORK', '#bfe0d2', 0.5, 0.2, -6, 0.42], ['hpBook', 'ABOUT ME', '#f2c6c2', 0.52, 0.3, 7, 0.55], ['hpPhone', 'LETS TALK', '#f3dc9a', 0.5, 0.3, -14, 0.95]];
+    const TAPES = [['hpLaptop', 'MY WORK', '#bfe0d2', 0.68, 0.15, 0, 0.4], ['hpBook', 'ABOUT ME', '#f2c6c2', 0.52, 0.3, 7, 0.55], ['hpPhone', 'LETS TALK', '#f3dc9a', 0.5, 0.3, -14, 0.95]];
     const edge = (x, y0, y1, dir) => { let d = '', n = 7; for (let i = 1; i <= n; i++) { const y = y0 + (y1 - y0) * i / n; d += ' L ' + (x + dir * (i % 2 ? R(4, 7) : R(0, 2))).toFixed(1) + ' ' + y.toFixed(1); } return d; };   // (torn ends)
     const place = () => TAPES.forEach(([id, word, col, fx, fy, rot, share]) => {
       const g = document.getElementById(id), im = g && g.querySelector('.hprop'); if (!im) return;
@@ -5727,15 +5728,23 @@
   (() => {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const vc = document.getElementById('viewCursor'), mx = gsap.quickTo(vc, 'x', { duration: 0.18, ease: 'power3.out' }), my = gsap.quickTo(vc, 'y', { duration: 0.18, ease: 'power3.out' });
-    let on = false, first = true;
-    addEventListener('pointermove', e => {
+    let on = false, first = true, px = -1, py = -1, inside = true;
+    // over one of the three objects - looked up at the pointer's spot, also while the pointer rests and the desk moves
+    // under it (scrolling): if the object has gone from under it, or the desk is still moving, the bubble goes
+    const check = () => {
       const c = document.documentElement.classList;
-      const over = !!window.__objectsIn && !!(e.target.closest && e.target.closest('#hpLaptop, #hpPhone, #hpBook')) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open') && !c.contains('wk-open');
-      if (first || !on) { gsap.set(vc, { x: e.clientX, y: e.clientY }); first = false; } else { mx(e.clientX); my(e.clientY); }
-      if (over !== on) { on = over; gsap.to(vc, { opacity: over ? 1 : 0, scale: over ? 1 : 0.4, duration: over ? 0.35 : 0.2, ease: over ? 'back.out(1.8)' : 'power2.in', overwrite: 'auto' }); }
+      let over = inside && px >= 0 && !!window.__objectsIn && !(window.__camMoving && window.__camMoving()) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open') && !c.contains('wk-open');
+      if (over) { const el = document.elementFromPoint(px, py); over = !!(el && el.closest && el.closest('#hpLaptop, #hpPhone, #hpBook')); }
+      if (over !== on) { on = over; document.documentElement.classList.toggle('vc-on', over); gsap.to(vc, { opacity: over ? 1 : 0, scale: over ? 1 : 0.4, duration: over ? 0.35 : 0.2, ease: over ? 'back.out(1.8)' : 'power2.in', overwrite: 'auto' }); }
+    };
+    addEventListener('pointermove', e => {
+      px = e.clientX; py = e.clientY; inside = true;
+      if (first || !on) { gsap.set(vc, { x: px, y: py }); first = false; } else { mx(px); my(py); }
+      check();
     }, { passive: true });
+    let n = 0; gsap.ticker.add(() => { if (++n % 3 === 0) check(); });   // (about 20 times a second, without the pointer moving)
     addEventListener('pointerdown', () => { if (on) gsap.fromTo(vc, { scale: 0.88 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }); });
-    document.addEventListener('mouseleave', () => { if (on) { on = false; gsap.to(vc, { opacity: 0, scale: 0.4, duration: 0.2 }); } });
+    document.addEventListener('mouseleave', () => { inside = false; check(); });
   })();
 </script>
 </body>
