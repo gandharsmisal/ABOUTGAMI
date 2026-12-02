@@ -808,6 +808,7 @@
   html.theme-dark #themePill .pcord { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.2s ease !important; }   /* (the cord keeps moving with the lamp in dark mode too) */   /* (dark mode: the menu's icons turn white under the pointer) */
   html.theme-dark #menu button:hover .pill-icon .dot, html.theme-dark #menu button:focus-visible .pill-icon .dot { fill: #F5F1E6; }
   @media (max-width: 820px) { #menu #themePill { display: none; } }
+  #menu #themePill { display: none !important; }   /* (dark mode is off for now - kept on the branch dark-mode-backup; remove this line to bring the lamp back) */
   /* the switch: the lamp hangs from the top in the middle of the screen, its shade level with the menu; a tug switches the light */
   #themeCord { display: none !important; }   /* (the pill by the menu is the switch) */
   #themeCord .pull { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -5560,7 +5561,7 @@
     };
     apply(mode);
     let darkReady = null; const preDark = () => { if (!darkReady) { const keep = []; darkReady = Promise.all(Object.keys(DARK).map(s => { const im = new Image(); keep.push(im); im.src = DARK[s].href; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); })).then(() => { window.__darkKeep = keep; }); } return darkReady; };   // (all the drawings fetched and decoded before the switch - and kept)   // (the drawings fetched before the switch: instant, no blank spots - but not with the page's first load)
-    { const p = document.getElementById('themePill'); if (p) { p.addEventListener('pointerenter', preDark); p.addEventListener('focus', preDark); } addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(preDark), 2500)); }   // (soon after the page is up, quietly)
+    { const p = document.getElementById('themePill'); if (p) { p.addEventListener('pointerenter', preDark); p.addEventListener('focus', preDark); } /* (dark mode off: the dark drawings are not fetched) */ }   // (soon after the page is up, quietly)
     // DARK MODE SHIMMER (as the playground): each chalk drawing gets 2 slightly redrawn versions, made once, off the page's
     // thread (a worker), the first time the lights go off; then the 3 versions are swapped 10 times a second while the desk
     // is on screen in dark mode. Swapping ready pictures costs next to nothing; light mode does no shimmer work at all.
