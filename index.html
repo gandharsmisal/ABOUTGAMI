@@ -778,6 +778,7 @@
   /* the "view" bubble: over the three main objects the pointer becomes a big crayon bubble saying "view" */
   #viewCursor { position: fixed; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px; z-index: 70; pointer-events: none; opacity: 0; transform: scale(0.4); will-change: transform; }
   #viewCursor svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  #viewCursor { contain: layout paint; }
   #viewCursor .vcFill { fill: #F5F1E6; }
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
   #viewCursor text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.04em; filter: url(#crayon); }
@@ -3351,7 +3352,7 @@
     gsap.to(cam, { lift: 0, duration: 0.8, ease: 'power2.inOut', overwrite: true });
   }
   const ENT = { y: {} };
-  window.__camMoving = () => Math.abs(cam.target - cam.pos) > 0.004;   // (the desk is moving: the VIEW bubble stays away)
+  window.__camMoving = () => Math.abs(cam.target - cam.pos) > 0.03;   // (nearly settled counts as stopped)   // (the desk is moving: the VIEW bubble stays away)
   window.__heroEnter = () => {
     const ids = [...Object.keys(PROPS), ...Object.keys(DESK).map(n => 'dk-' + n)].filter(id => document.getElementById(id));
     const u = 1920 / Math.max(1, innerWidth);                       // (px on screen -> the desk's units)
@@ -5737,14 +5738,15 @@
       const c = document.documentElement.classList;
       let over = inside && px >= 0 && !!window.__objectsIn && !(window.__camMoving && window.__camMoving()) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open') && !c.contains('wk-open');
       if (over) { const el = document.elementFromPoint(px, py); over = !!(el && el.closest && el.closest('#hpLaptop, #hpPhone, #hpBook')); }
-      if (over !== on) { on = over; document.documentElement.classList.toggle('vc-on', over); gsap.to(vc, { opacity: over ? 1 : 0, scale: over ? 1 : 0.4, duration: over ? 0.35 : 0.2, ease: over ? 'back.out(1.8)' : 'power2.in', overwrite: 'auto' }); }
+      if (over !== on) { on = over; document.documentElement.classList.toggle('vc-on', over); gsap.to(vc, { opacity: over ? 1 : 0, scale: over ? 1 : 0.4, duration: over ? 0.16 : 0.12, ease: over ? 'back.out(1.6)' : 'power2.in', overwrite: 'auto' }); }   // (quick)
     };
     addEventListener('pointermove', e => {
       px = e.clientX; py = e.clientY; inside = true;
-      if (first || !on) { gsap.set(vc, { x: px, y: py }); first = false; } else { mx(px); my(py); }
+      if (first || !on) { gsap.set(vc, { x: px, y: py }); first = false; } else { mx(px); my(py); }   // (kept where the pointer is, even while hidden)
       check();
     }, { passive: true });
-    let n = 0; gsap.ticker.add(() => { if (++n % 3 === 0) check(); });   // (about 20 times a second, without the pointer moving)
+    let busyT = 0, n = 0; ['wheel', 'keydown', 'touchmove'].forEach(ev => addEventListener(ev, () => { busyT = performance.now(); }, { passive: true }));
+    gsap.ticker.add(() => { if (performance.now() - busyT > 2500 || ++n % 2) return; check(); });   // (only while the desk may be moving under a resting pointer - light)
     addEventListener('pointerdown', () => { if (on) gsap.fromTo(vc, { scale: 0.88 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }); });
     document.addEventListener('mouseleave', () => { inside = false; check(); });
   })();
