@@ -67,7 +67,7 @@
   /* ---------- main page (after the lamp) ---------- */
   #hero { position: absolute; inset: 0; visibility: hidden; opacity: 0; pointer-events: none; }
   #heroSvg { display: block; width: 100%; height: 100%; }
-  #heroLine .hline { font: 400 25px var(--serif); fill: var(--pen); letter-spacing: 0.01em; }
+  #heroLine .hline { font: 400 24px var(--serif); fill: var(--pen); letter-spacing: 0.01em; }
   /* the changing word, in a loose hand like the "create" sample */
   #heroLine .hword { filter: url(#pencil); font: 400 50px "Gandhar Hand Thin", "Gandhar Hand", "Indie Flower", var(--hand); fill: #3b3a37; letter-spacing: 0.01em; stroke: none !important;
     stroke: var(--pen); stroke-width: 0.4px; }
@@ -667,7 +667,7 @@
   #menu.open .menu-toggle .cross { display: inline; }
 
   /* ---------- phones (portrait, up to ~600px wide) ---------- */
-  html.mob-main #heroLine .hline { font-size: 34px; }   /* 12px on a ~370px-wide phone */
+  html.mob-main #heroLine .hline { font-size: 33px; }   /* 12px on a ~370px-wide phone */
   #abSwipe { display: none; }
   html.mob.ab-open #abSwipe { display: block; position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); z-index: 46;
     text-align: center; font: 400 20px "Gandhar Hand", "Indie Flower", var(--hand); color: #1F1F22; opacity: 1; pointer-events: none; }   /* (dark, so it reads) */
