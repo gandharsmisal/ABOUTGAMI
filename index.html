@@ -2285,18 +2285,18 @@
   const TOP_LEN = FR.w - 2 * FR.r, ARC = Math.PI / 2 * TR, SIDE_LEN = FR.h - 2 * FR.r;
   const REST_PATH_LEN = textPathEl.getTotalLength();
   const textAt = { top: 0, side: 0, bottom: 0 };                 // where each line starts, at rest
-  const STAR = '<tspan class="wpStar" dx="12">✩</tspan>';
+  const STAR = '<tspan class="wpStar" dx="20">✩</tspan>', SG = 20;   // (a little more room either side of each star)
   function writeProject(i) {
     const p = WORK[i]; W.relayout = true;
-    $('wpTop').innerHTML = `<tspan class="wpName">${p.name}</tspan>${STAR}<tspan dx="12">${p.desc}</tspan>${STAR}<tspan dx="12" class="wpLbl">Type:</tspan><tspan dx="6" class="wpHi" style="--hi:${p.open}">${p.kind}</tspan>`;   // (the type and the role stand out, each in the hand, the type in the project's colour)
-    $('wpSide').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="12" class="wpLbl">Role:</tspan><tspan dx="6" class="wpHi wpRole">${p.role.replace('Role: ', '')}</tspan>`;
-    $('wpBottom').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="12" class="wpOpen" style="--o:${p.open};--od:${p.openDark || p.open}">Click to open project</tspan>`;
+    $('wpTop').innerHTML = `<tspan class="wpName">${p.name}</tspan>${STAR}<tspan dx="20">${p.desc}</tspan>${STAR}<tspan dx="20" class="wpLbl">Type:</tspan><tspan dx="6" class="wpHi" style="--hi:${p.open}">${p.kind}</tspan>`;   // (the type and the role stand out, each in the hand, the type in the project's colour)
+    $('wpSide').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="20" class="wpLbl">Role:</tspan><tspan dx="6" class="wpHi wpRole">${p.role.replace('Role: ', '')}</tspan>`;
+    $('wpBottom').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="20" class="wpOpen" style="--o:${p.open};--od:${p.openDark || p.open}">Click to open project</tspan>`;
     // every line ends bending round the top-right corner, like a long one does; the side and bottom lines follow
     // on after it (the measured lengths leave out the 12px gaps after the stars)
-    const topLen = $('wpTop').getComputedTextLength() + 48, topAt = isMob() ? 0 : Math.max(0, TOP_LEN + ARC * 0.85 - topLen);   // (desktop: every top line ends bending round the top-right corner)
+    const topLen = $('wpTop').getComputedTextLength() + 4 * SG + 6, topAt = isMob() ? 0 : Math.max(0, TOP_LEN + ARC * 0.85 - topLen);   // (desktop: every top line ends bending round the top-right corner)
     // one continuous line: each part starts a star's gap after the one before, round the corners
     const sideAt = Math.max(topAt + topLen + 4, TOP_LEN + ARC * 0.85);
-    const sideEnd = sideAt + $('wpSide').getComputedTextLength() + 24;
+    const sideEnd = sideAt + $('wpSide').getComputedTextLength() + 2 * SG + 6;
     textAt.top = topAt; textAt.side = sideAt;
     textAt.bottom = sideEnd + 4;
     placeText(1);
