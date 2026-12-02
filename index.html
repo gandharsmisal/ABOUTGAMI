@@ -225,6 +225,9 @@
   #wpCanvas { left: 442px; top: 182px; width: 1036px; height: 714px; }
   .wpFrame { fill: none; stroke: #111; stroke-width: 3.6px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   #wpFront text { fill: var(--pen); font: 400 20px "Noto Serif JP", serif; letter-spacing: 0.005em; }
+  #wpFront .wpHi { font: 400 30px "Gandhar Hand", "Indie Flower", var(--hand); fill: var(--hi, var(--pen)); stroke: var(--hi, var(--pen)); stroke-width: 0.5px; paint-order: stroke; letter-spacing: 0.02em; }
+  #wpFront .wpRole { --hi: #2B2925; }
+  #wpFront .wpLbl { font-style: italic; opacity: 0.6; }   /* ("Type:" / "Role:" quiet, the answers stand out) */
   #wpFront .wpName { font: 400 36px "Gandhar Hand", "Indie Flower", var(--hand); letter-spacing: 0.01em; stroke: var(--pen); stroke-width: 0.9px; paint-order: stroke; }
   #wpFront .wpStar { font-size: 19px; }
   #wpDots .wpDot { fill: none; stroke: #8f8f8f; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
@@ -2285,8 +2288,8 @@
   const STAR = '<tspan class="wpStar" dx="12">✩</tspan>';
   function writeProject(i) {
     const p = WORK[i]; W.relayout = true;
-    $('wpTop').innerHTML = `<tspan class="wpName">${p.name}</tspan>${STAR}<tspan dx="12">${p.desc}</tspan>${STAR}<tspan dx="12">${p.kind}</tspan>`;
-    $('wpSide').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="12">${p.role}</tspan>`;
+    $('wpTop').innerHTML = `<tspan class="wpName">${p.name}</tspan>${STAR}<tspan dx="12">${p.desc}</tspan>${STAR}<tspan dx="12" class="wpLbl">Type:</tspan><tspan dx="6" class="wpHi" style="--hi:${p.open}">${p.kind}</tspan>`;   // (the type and the role stand out, each in the hand, the type in the project's colour)
+    $('wpSide').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="12" class="wpLbl">Role:</tspan><tspan dx="6" class="wpHi wpRole">${p.role.replace('Role: ', '')}</tspan>`;
     $('wpBottom').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="12" class="wpOpen" style="--o:${p.open};--od:${p.openDark || p.open}">Click to open project</tspan>`;
     // every line ends bending round the top-right corner, like a long one does; the side and bottom lines follow
     // on after it (the measured lengths leave out the 12px gaps after the stars)
