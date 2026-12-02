@@ -1814,7 +1814,7 @@
   const hero = $('hero'), heroWord = $('heroWord'), figSvg = $('figSvg');   // (heroWord: the changing word, see below)
   const heroState = { shown: false, away: 0 };
   const heroIn = gsap.timeline({ paused: true });          // everything is simply there when the lights come on
-  function heroShow() { if (heroState.shown) return; heroState.shown = true; heroIn.restart(); if (window.__heroEnter) window.__heroEnter();   // (the objects come in one after another, as the reference)
+  function heroShow() { if (heroState.shown) return; heroState.shown = true; heroIn.restart(); if (window.__heroEnter) window.__heroEnter(); else window.__enterPending = true;   // (the objects come in one after another, as the reference)
   heroFigStart(); heroFrame(); wipShow(); }
   // phones (narrow or touch-only small screens): once the intro is over, the "work in progress" card, once per visit
   let wipDone = false;
@@ -2085,14 +2085,16 @@
     whiteTween.pause().progress(0); S.white = 0;
     heroReset(); render();
   }
-  lockIntro();
-  atDoor();
-  addEventListener('load', () => setTimeout(atDoor, 30));
+  // NO INTRO (as webdesign.kernjosh.com): the site opens on the main page - the character walks in while the desk loads,
+  // then the objects come in one after another
+  window.__deskReady = new Promise(res => { if (document.readyState === 'complete') res(); else addEventListener('load', () => res(), { once: true }); });
+  skipToMain();
+  addEventListener('load', () => setTimeout(() => { if (!heroState.shown) skipToMain(); }, 30));
   // the first visit's loading screen (the case studies' scribble): until the door, the figure and the rest have come in
   {
     const html = document.documentElement, path = $('csLoadPath'), pct = $('csLoadPct'), L = path.getTotalLength(), t0 = performance.now();
     // shown only when the page really is still loading (nothing for a quick or cached load)
-    let shown = 0, ready = document.readyState === 'complete';
+    let shown = 0, ready = true;   // (no loading screen now: the character walks in while the desk loads)
     addEventListener('load', () => { ready = true; });
     path.style.strokeDasharray = L;
     setTimeout(() => { if (!ready) { html.classList.add('cs-loading'); requestAnimationFrame(tick); } }, 450);
@@ -3337,12 +3339,16 @@
     const ids = [...Object.keys(PROPS), ...Object.keys(DESK).map(n => 'dk-' + n)].filter(id => document.getElementById(id));
     const u = 1920 / Math.max(1, innerWidth);                       // (px on screen -> the desk's units)
     const at = id => { const b = document.getElementById(id).getBoundingClientRect(); return Math.hypot(b.left + b.width / 2, b.top + b.height / 2 - 100); };
-    const order = ids.slice().sort((a, b) => at(a) - at(b)), tl = gsap.timeline({ onComplete: () => { ENT.y = {}; ids.forEach(id => { document.getElementById(id).style.opacity = ''; }); $('heroLine').style.opacity = ''; } });
-    order.forEach((id, i) => { const o = { y: 14 * u, a: 0 }, el = document.getElementById(id); ENT.y[id] = o.y; el.style.opacity = 0;
-      tl.to(o, { y: 0, a: 1, duration: 0.5, ease: 'power2.out', onUpdate: () => { ENT.y[id] = o.y; el.style.opacity = o.a; } }, i * 0.035); });
-    const L = { y: 12 * u, a: 0 }; ENT.y.line = L.y; $('heroLine').style.opacity = 0;
-    tl.to(L, { y: 0, a: 1, duration: 0.6, ease: 'power2.out', onUpdate: () => { ENT.y.line = L.y; $('heroLine').style.opacity = L.a; } }, 0.15);
+    ids.forEach(id => { ENT.y[id] = 14 * u; document.getElementById(id).style.opacity = 0; }); ENT.y.line = 12 * u; $('heroLine').style.opacity = 0;
+    Promise.resolve(window.__deskReady).then(() => {
+      const order = ids.slice().sort((a, b) => at(a) - at(b)), tl = gsap.timeline({ onComplete: () => { ENT.y = {}; ids.forEach(id => { document.getElementById(id).style.opacity = ''; }); $('heroLine').style.opacity = ''; } });
+      order.forEach((id, i) => { const o = { y: 14 * u, a: 0 }, el = document.getElementById(id);
+        tl.to(o, { y: 0, a: 1, duration: 0.5, ease: 'power2.out', onUpdate: () => { ENT.y[id] = o.y; el.style.opacity = o.a; } }, i * 0.035); });
+      const L = { y: 12 * u, a: 0 };
+      tl.to(L, { y: 0, a: 1, duration: 0.6, ease: 'power2.out', onUpdate: () => { ENT.y.line = L.y; $('heroLine').style.opacity = L.a; } }, 0.15);
+    });
   };
+  if (window.__enterPending) { window.__enterPending = false; window.__heroEnter(); }   // (the page opened before this was ready)
   gsap.ticker.add((time, dt) => {
     if (!heroState.shown || caseOpen || about.open || contact.open) return;   // (Work open: still drawn - the objects sit at the edges round it)   // (covered by another page: nothing to redraw)
     const f = Math.min(3, dt / 16.67);                                      // frame-rate independent easing
@@ -5233,7 +5239,7 @@
       }
     });
     window.__lenis = lenis;
-    if (!intro.entered) lenis.stop();                // no scrolling until the visitor clicks to enter
+    if (!intro.entered || document.documentElement.classList.contains('app-mode')) lenis.stop();                // no scrolling until the visitor clicks to enter
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
