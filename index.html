@@ -3352,7 +3352,7 @@
     gsap.to(cam, { lift: 0, duration: 0.8, ease: 'power2.inOut', overwrite: true });
   }
   const ENT = { y: {} };
-  window.__camMoving = () => Math.abs(cam.target - cam.pos) > 0.03;   // (nearly settled counts as stopped)   // (the desk is moving: the VIEW bubble stays away)
+  window.__camMoving = () => { if (Math.abs(cam.target - cam.pos) < 0.004) return false; const f = cam.pos - Math.floor(cam.pos); return f > 0.1 && f < 0.9; };   // (the objects ease in to each stop: within a tenth of a stop they look at rest already, so that counts as stopped)   // (the desk is moving: the VIEW bubble stays away)
   window.__heroEnter = () => {
     const ids = [...Object.keys(PROPS), ...Object.keys(DESK).map(n => 'dk-' + n)].filter(id => document.getElementById(id));
     const u = 1920 / Math.max(1, innerWidth);                       // (px on screen -> the desk's units)
