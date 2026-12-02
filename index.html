@@ -780,9 +780,11 @@
   #viewCursor svg { width: 100%; height: 100%; overflow: visible; display: block; }
   #viewCursor .vcFill { fill: #F5F1E6; }
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
-  #viewCursor text { font: 400 34px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.04em; filter: url(#crayon); }
+  #viewCursor text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.04em; filter: url(#crayon); }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
   @media (hover: hover) and (pointer: fine) { #hpLaptop, #hpPhone, #hpBook { cursor: none; } }
+  .washi text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.05em; }
+  .washi path { opacity: 0.9; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -1953,7 +1955,8 @@
       .to(F, { stride: 0, duration: 0.3, ease: 'sine.inOut' }, 1.1)
       .to(F, { arm: 1, duration: 0.4, ease: 'sine.inOut' }, 1.5)
       .to(F, { bubble: 1, duration: 0.5, ease: 'none' }, 1.95)
-      .call(() => { if (early) { early = false; walkIn.pause(); lowered = true; sitSeq(); } }, null, 1.42);   // (scrolled while it was still walking in: on arrival it sits - no "scroll")
+      .call(() => { if (early) { early = false; walkIn.pause(); lowered = true; sitSeq(); return; }
+        if (!window.__objectsIn) { walkIn.pause(); window.__resumeWalk = () => walkIn.play(); } }, null, 1.42);   // (its hand and "scroll" wait until the objects have come in)   // (scrolled while it was still walking in: on arrival it sits - no "scroll")
     // windows wider than 16:9 leave a margin beside the 1920 stage: the figure keeps to the window's real left edge
     const fig = $('heroFig');
     const hugLeft = () => {
@@ -3170,7 +3173,7 @@
   // everything moves a little quicker (it felt heavy) - the main page's glide, the book and the phone opening
   const PACE = 1.5;
   const OPEN_PACE = 2.1, BOOK_PACE = 2.9;   /* (the notebook lighter still) */   // (the notebook and the phone open and close lighter and quicker than before - 1.5)
-  const cam = { pos: 0, target: 0, vel: 0, lastIn: 0, catching: false, absorb: false, absorbSeen: false, lag: {}, lift: 0, shown: null, ex: 0, ey: 0, t: 0 };
+  const cam = { pos: 2, target: 2,   /* (the page opens on this view: the laptop between the phone and the notebook, the line below) */ vel: 0, lastIn: 0, catching: false, absorb: false, absorbSeen: false, lag: {}, lift: 0, shown: null, ex: 0, ey: 0, t: 0 };
   // the mug and the phone travel together (same pace, same bob)
   const LAG = { hpLaptop: 0.075, hpBook: 0.062, hpCup: 0.07, hpPhone: 0.07, line: 0.07, desk: 0.06 }, BOB = { hpLaptop: 0, hpBook: 2.1, hpCup: 4.2, hpPhone: 4.2 };
   for (const k in LAG) cam.lag[k] = 0;
@@ -3357,6 +3360,7 @@
         tl.to(o, { y: 0, a: 1, duration: 0.5, ease: 'power2.out', onUpdate: () => { ENT.y[id] = o.y; el.style.opacity = o.a; } }, i * 0.035); });
       const L = { y: 12 * u, a: 0 };
       tl.to(L, { y: 0, a: 1, duration: 0.6, ease: 'power2.out', onUpdate: () => { ENT.y.line = L.y; $('heroLine').style.opacity = L.a; } }, 0.15);
+      tl.call(() => { window.__objectsIn = true; if (window.__resumeWalk) { const f = window.__resumeWalk; window.__resumeWalk = null; f(); } }, null, 0.45);   // (now the character raises its hand and says "scroll")
     });
   };
   if (window.__enterPending) { window.__enterPending = false; window.__heroEnter(); }   // (the page opened before this was ready)
@@ -5695,7 +5699,28 @@
     ['assets/about/book-sharp.webp', 'assets/about/ink-2.webp', 'assets/about/spine.webp', ...[...document.querySelectorAll('#aboutPage img')].map(i => i.currentSrc || i.src)].forEach(u => { q = q.then(() => { const im = new Image(); keep.push(im); im.src = u; return im.decode().catch(() => {}); }); });
     q.then(() => Promise.all([...document.querySelectorAll('#aboutPage img')].map(i => i.decode ? i.decode().catch(() => {}) : 0))).then(() => (window.requestIdleCallback || setTimeout)(() => window.__abPrewarm && window.__abPrewarm())); }), 6000));
 </script>
-<div id="viewCursor" aria-hidden="true"><svg viewBox="0 0 132 132"><path class="vcFill" d="M66 9 C 97 8, 123 31, 122 64 C 122 97, 98 123, 65 122 C 33 122, 9 98, 10 65 C 10 33, 34 10, 66 9 Z"></path><path class="vcInk" d="M64 9 C 96 7, 123 30, 122 63 C 123 97, 99 123, 66 122 C 33 123, 9 99, 10 66 C 9 34, 33 10, 61 9 M 58 12 C 62 10, 68 9, 73 11"></path><text x="66" y="77" text-anchor="middle">VIEW</text></svg></div>
+<script>
+  // WASHI TAPE LABELS on the three main objects: a strip of tape across each one's top edge, with a word in the hand
+  (() => {
+    const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
+    const TAPES = [['hpLaptop', 'MY WORK', '#bfe0d2', -4], ['hpBook', 'ABOUT ME', '#f2c6c2', 5], ['hpPhone', 'LETS TALK', '#f3dc9a', -6]];
+    const edge = (x, y0, y1, dir) => { let d = '', n = 7; for (let i = 1; i <= n; i++) { const y = y0 + (y1 - y0) * i / n; d += ' L ' + (x + dir * (i % 2 ? R(4, 7) : R(0, 2))).toFixed(1) + ' ' + y.toFixed(1); } return d; };   // (torn ends)
+    const place = () => TAPES.forEach(([id, word, col, rot]) => {
+      const g = document.getElementById(id), im = g && g.querySelector('.hprop'); if (!im) return;
+      let w = g.querySelector('.washi'); if (!w) { w = document.createElementNS(NS, 'g'); w.setAttribute('class', 'washi'); w.innerHTML = '<path></path><text text-anchor="middle"></text>'; g.appendChild(w); }
+      const x = +im.getAttribute('x'), y = +im.getAttribute('y'), iw = +im.getAttribute('width');
+      const tw = Math.max(130, Math.min(190, iw * 0.62)), th = 40, cx = x + iw / 2, cy = y + th * 0.25;
+      const L = -tw / 2, Rr = tw / 2, T = -th / 2, B = th / 2;
+      w.querySelector('path').setAttribute('d', 'M ' + L + ' ' + T + ' L ' + Rr + ' ' + T + edge(Rr, T, B, 1) + ' L ' + L + ' ' + B + edge(L, B, T, -1) + ' Z');
+      w.querySelector('path').setAttribute('fill', col);
+      const tx = w.querySelector('text'); tx.textContent = word; tx.setAttribute('x', 0); tx.setAttribute('y', 8);
+      w.setAttribute('transform', 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') rotate(' + rot + ')');
+    });
+    place(); window.__placeTapes = place;
+    new MutationObserver(place).observe(document.getElementById('heroProps'), { attributes: true, subtree: true, attributeFilter: ['width'] });   // (re-placed when the drawings are swapped for the other mode)
+  })();
+</script>
+<div id="viewCursor" aria-hidden="true"><svg viewBox="0 0 132 132"><path class="vcFill" d="M66 9 C 97 8, 123 31, 122 64 C 122 97, 98 123, 65 122 C 33 122, 9 98, 10 65 C 10 33, 34 10, 66 9 Z"></path><path class="vcInk" d="M64 9 C 96 7, 123 30, 122 63 C 123 97, 99 123, 66 122 C 33 123, 9 99, 10 66 C 9 34, 33 10, 61 9 M 58 12 C 62 10, 68 9, 73 11"></path><text x="66" y="74" text-anchor="middle">VIEW</text></svg></div>
 <script>
   // the "view" bubble follows the pointer over the laptop, the phone and the sketchbook (desktop pointers only)
   (() => {
