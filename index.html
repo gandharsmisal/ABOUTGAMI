@@ -44,6 +44,9 @@
 
   /* ---------- intro ---------- */
   #stage { position: absolute; inset: 0; background: var(--ink); }
+  /* no intro: until the site is set on the main page, nothing of the intro (the door, the dark room) is shown - only the paper */
+  html:not(.app-mode), html:not(.app-mode) body, html:not(.app-mode) #stage { background: var(--paper); }
+  html:not(.app-mode) #stage > * { visibility: hidden !important; }
   #scene { display: block; width: 100%; height: 100%; }
   #scene .ln {
     fill: none;
@@ -772,6 +775,14 @@
   html.theme-dark #csLoader path { stroke: #F5F1E6; } html.theme-dark #csLoadPct img { filter: invert(1); }
   html.theme-dark .csNext:hover .csNextArrow path, html.theme-dark .csNext:focus-visible .csNextArrow path { stroke: #F5F1E6; transition: stroke 0.2s ease; }   /* (previous / next: the arrow turns cream on hover, as the menu icons) */
   html.theme-dark #abArrow path { stroke: #F5F1E6; }   /* (dark mode: the book's page-turn arrow in white, on the black) */
+  /* the "view" bubble: over the three main objects the pointer becomes a big crayon bubble saying "view" */
+  #viewCursor { position: fixed; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px; z-index: 70; pointer-events: none; opacity: 0; transform: scale(0.4); will-change: transform; }
+  #viewCursor svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  #viewCursor .vcFill { fill: #F5F1E6; }
+  #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
+  #viewCursor text { font: 400 34px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.04em; filter: url(#crayon); }
+  html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
+  @media (hover: hover) and (pointer: fine) { #hpLaptop, #hpPhone, #hpBook { cursor: none; } }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -3340,7 +3351,7 @@
     const u = 1920 / Math.max(1, innerWidth);                       // (px on screen -> the desk's units)
     const at = id => { const b = document.getElementById(id).getBoundingClientRect(); return Math.hypot(b.left + b.width / 2, b.top + b.height / 2 - 100); };
     ids.forEach(id => { ENT.y[id] = 14 * u; document.getElementById(id).style.opacity = 0; }); ENT.y.line = 12 * u; $('heroLine').style.opacity = 0;
-    Promise.resolve(window.__deskReady).then(() => {
+    Promise.all([window.__deskReady, new Promise(res => setTimeout(res, 1450))]).then(() => {   // (the character walks in first; then, once the desk has loaded, the objects)
       const order = ids.slice().sort((a, b) => at(a) - at(b)), tl = gsap.timeline({ onComplete: () => { ENT.y = {}; ids.forEach(id => { document.getElementById(id).style.opacity = ''; }); $('heroLine').style.opacity = ''; } });
       order.forEach((id, i) => { const o = { y: 14 * u, a: 0 }, el = document.getElementById(id);
         tl.to(o, { y: 0, a: 1, duration: 0.5, ease: 'power2.out', onUpdate: () => { ENT.y[id] = o.y; el.style.opacity = o.a; } }, i * 0.035); });
@@ -5683,6 +5694,23 @@
     const keep = window.__abKeep = []; let q = Promise.resolve();
     ['assets/about/book-sharp.webp', 'assets/about/ink-2.webp', 'assets/about/spine.webp', ...[...document.querySelectorAll('#aboutPage img')].map(i => i.currentSrc || i.src)].forEach(u => { q = q.then(() => { const im = new Image(); keep.push(im); im.src = u; return im.decode().catch(() => {}); }); });
     q.then(() => Promise.all([...document.querySelectorAll('#aboutPage img')].map(i => i.decode ? i.decode().catch(() => {}) : 0))).then(() => (window.requestIdleCallback || setTimeout)(() => window.__abPrewarm && window.__abPrewarm())); }), 6000));
+</script>
+<div id="viewCursor" aria-hidden="true"><svg viewBox="0 0 132 132"><path class="vcFill" d="M66 9 C 97 8, 123 31, 122 64 C 122 97, 98 123, 65 122 C 33 122, 9 98, 10 65 C 10 33, 34 10, 66 9 Z"></path><path class="vcInk" d="M64 9 C 96 7, 123 30, 122 63 C 123 97, 99 123, 66 122 C 33 123, 9 99, 10 66 C 9 34, 33 10, 61 9 M 58 12 C 62 10, 68 9, 73 11"></path><text x="66" y="77" text-anchor="middle">VIEW</text></svg></div>
+<script>
+  // the "view" bubble follows the pointer over the laptop, the phone and the sketchbook (desktop pointers only)
+  (() => {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const vc = document.getElementById('viewCursor'), mx = gsap.quickTo(vc, 'x', { duration: 0.18, ease: 'power3.out' }), my = gsap.quickTo(vc, 'y', { duration: 0.18, ease: 'power3.out' });
+    let on = false, first = true;
+    addEventListener('pointermove', e => {
+      const c = document.documentElement.classList;
+      const over = !!(e.target.closest && e.target.closest('#hpLaptop, #hpPhone, #hpBook')) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open') && !c.contains('wk-open');
+      if (first || !on) { gsap.set(vc, { x: e.clientX, y: e.clientY }); first = false; } else { mx(e.clientX); my(e.clientY); }
+      if (over !== on) { on = over; gsap.to(vc, { opacity: over ? 1 : 0, scale: over ? 1 : 0.4, duration: over ? 0.35 : 0.2, ease: over ? 'back.out(1.8)' : 'power2.in', overwrite: 'auto' }); }
+    }, { passive: true });
+    addEventListener('pointerdown', () => { if (on) gsap.fromTo(vc, { scale: 0.88 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }); });
+    document.addEventListener('mouseleave', () => { if (on) { on = false; gsap.to(vc, { opacity: 0, scale: 0.4, duration: 0.2 }); } });
+  })();
 </script>
 </body>
 </html>
