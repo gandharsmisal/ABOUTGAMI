@@ -5708,7 +5708,7 @@
   (() => {
     const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
     // [object, word, tape colour, where on it (fraction across, down), turn, tape width as a share of the object's width]
-    const TAPES = [['hpLaptop', 'MY WORK', '#bfe0d2', 0.72, 0.14, -8, 0.3], ['hpBook', 'ABOUT ME', '#f2c6c2', 0.52, 0.15, 7, 0.55], ['hpPhone', 'LETS TALK', '#f3dc9a', 0.5, 0.3, -14, 0.95]];
+    const TAPES = [['hpLaptop', 'MY WORK', '#bfe0d2', 0.7, 0.15, -8, 0.36], ['hpBook', 'ABOUT ME', '#f2c6c2', 0.52, 0.15, 7, 0.55], ['hpPhone', 'LETS TALK', '#f3dc9a', 0.5, 0.3, -14, 0.95]];
     const edge = (x, y0, y1, dir) => { let d = '', n = 7; for (let i = 1; i <= n; i++) { const y = y0 + (y1 - y0) * i / n; d += ' L ' + (x + dir * (i % 2 ? R(4, 7) : R(0, 2))).toFixed(1) + ' ' + y.toFixed(1); } return d; };   // (torn ends)
     const place = () => TAPES.forEach(([id, word, col, fx, fy, rot, share]) => {
       const g = document.getElementById(id), im = g && g.querySelector('.hprop'); if (!im) return;
