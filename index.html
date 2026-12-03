@@ -841,6 +841,7 @@
   html #caseClose > span:last-child, html .csNextPill { position: relative; top: 2px; }   /* (the typed letters sit a touch high, as in the menu) */
   @media (max-width: 600px) { html #caseClose, html #drawerClose, html .csNext { font-size: 17px !important; } }
   #logo .logoText { filter: url(#xeroxText); }   /* (the logo photocopied: rough edges, toner gaps) */
+  @media (hover: hover) and (pointer: fine) { html.wk-open.vc-on #workPage, html.wk-open.vc-on #workPage * { cursor: none !important; } }   /* (the Work picture: only the VIEW bubble) */
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -1931,8 +1932,8 @@
         `M ${hx - 2.5} ${854 + hy} C ${hx - 6} ${840 + hy}, ${hx - 8} ${818 + hy}, ${hx - 6} ${810 + hy} C ${hx - 4} ${801 + hy}, ${hx + 4} ${801 + hy}, ${hx + 6} ${810 + hy} C ${hx + 8} ${818 + hy}, ${hx + 6} ${840 + hy}, ${hx + 2.5} ${854 + hy} ` +
         `M ${hx - 2.5} ${854 + hy} Q ${(hx + bx - wb) / 2 - bow} ${(854 + hy + by) / 2}, ${bx - wb} ${by} L ${bx + wb} ${by} L ${hx + 2.5} ${854 + hy}`);   // the body starts right at the neck (5 wide, left open)
       // as the reference (and the intro): flipbook legs at ~2 steps a second, each pose held ~0.2 s, a natural stride; the body glides on between steps
-      const uw = Math.floor(u * 0.318 / 0.4) * 0.4;   /* (2 steps a second over the 1.4 s walk) */
-      const legs = gaitLegs(uw, F.stride, x, BY, K, 1, WALK.D, 0.6);
+      const uw = (x - X0) / (2 * 30 * K);   /* (a real walk: the planted foot stays put while the body passes over it - no gliding) */
+      const legs = gaitLegs(uw, F.stride, x, BY, K, 1, 30, 1);
       if (s > 0) {
         const G = GROUND, kick = q * Math.max(0, Math.sin(t * 0.7 + 1)) ** 6 * 3;   // now and then a foot taps
         // halfway: the legs drawn in straight under the body, feet still where they stood
@@ -2535,7 +2536,7 @@
   // Scrolling: each scroll swells the frame (fatter the more you scroll) and pours the next project's sand out
   // from the middle; stop early and it all draws back. Keep scrolling until it's full and it bursts: the sand
   // spreads over the whole frame and the frame shrinks back to its own shape. Scrolling up goes back a project.
-  const CHARGE = 430;   /* (lighter: less scrolling to move on) */                                             // wheel pixels to fill the frame up (~5 notches)
+  const CHARGE = 650;                                             // wheel pixels to fill the frame up (~5 notches)
   let lastPush = 0;
   function pushWork(dy) {
     if (!work.ready || W.trans || !dy || W.spreadIn < SAND_FULL) return;
@@ -2549,7 +2550,7 @@
     const from = W.cur, to = (from + W.dir + N) % N, fat0 = W.fat;
     W.trans = { from, to, f: 0, s0: fat0, dir: W.dir };
     W.pressure = 0;
-    gsap.to(W.trans, { f: 1, duration: 0.95, ease: 'none',
+    gsap.to(W.trans, { f: 1, duration: 1.3, ease: 'none',
       onUpdate() { W.fat = fat0 * (1 - ease(clamp01(W.trans.f / 0.9))); },
       onComplete() { W.cur = to; W.trans = null; W.fat = 0; brushReset(WORK[to]); } });
   }
@@ -2564,8 +2565,8 @@
     if ((clock.t * 20 | 0) % 2 === 0) clock.spray = ((Math.random() * MW * MH) | 0);   // new flecks land ~10x a second
     if (!W.trans) {
       if (W.pressure < 1 && performance.now() - lastPush > 380) W.pressure *= 0.975; // stopped scrolling: it relaxes back (slowly, smoothly)
-      W.fat += (W.pressure - W.fat) * 0.13;                       // the frame follows the pressure smoothly
-      if (W.pressure >= 1 && W.fat > 0.85) burst();                // full and fully swelled: it bursts
+      W.fat += (W.pressure - W.fat) * 0.08;                       // the frame follows the pressure smoothly
+      if (W.pressure >= 1 && W.fat > 0.9) burst();                // full and fully swelled: it bursts
     }
     brushStep();                                                  // grains pushed by the pointer settle back
     workRender();                                                 // every frame: the sand is alive
@@ -3551,6 +3552,8 @@
     return !!(e.target.closest && e.target.closest('#wpBottom, #wpSide, #wpTop'));
   }
   const canOpen = () => work.open && work.ready && !W.trans && W.fat < 0.2 && CASES[W.cur];
+  // the VIEW bubble on the Work page: over the picture, only once it has settled (never while scrolling / changing)
+  window.__workView = (x, y) => { if (!(work.open && work.ready && !W.trans && W.fat < 0.02 && W.spreadIn >= SAND_FULL && CASES[W.cur]) || caseOpen) return false; const r = $('wpFrame').getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
   workPage.addEventListener('pointermove', e => { workPage.style.cursor = canOpen() && overPicture(e) ? 'pointer' : ''; });
   // OPENING A CASE STUDY: the project's crayon frame swells out to the edges of the screen, and the case
   // study then scrolls up inside that crayon border (which stays round it while it is open)
@@ -5765,8 +5768,9 @@
     // under it (scrolling): if the object has gone from under it, or the desk is still moving, the bubble goes
     const check = () => {
       const c = document.documentElement.classList;
-      let over = inside && px >= 0 && !!window.__objectsIn && !(window.__camMoving && window.__camMoving()) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open') && !c.contains('wk-open');
-      if (over) { const el = document.elementFromPoint(px, py); over = !!(el && el.closest && el.closest('#hpLaptop, #hpPhone, #hpBook')); }
+      let over = inside && px >= 0 && !!window.__objectsIn && !(window.__camMoving && window.__camMoving()) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open');
+      if (over && c.contains('wk-open')) over = !!(window.__workView && window.__workView(px, py));   // (the Work page: over its picture, once settled)
+      else if (over) { const el = document.elementFromPoint(px, py); over = !!(el && el.closest && el.closest('#hpLaptop, #hpPhone, #hpBook')); }
       if (!over) clicked = false; else if (clicked) over = false;
       if (over !== on) { on = over; document.documentElement.classList.toggle('vc-on', over); if (over) { gsap.killTweensOf(vc, 'opacity,scale'); gsap.set(vc, { x: px, y: py, opacity: 1, scale: 1 }); } else gsap.to(vc, { opacity: 0, scale: 0.4, duration: 0.12, ease: 'power2.in', overwrite: 'auto' }); }   // (shown at once, right where the pointer is)
     };
@@ -5776,7 +5780,7 @@
       check();
     }, { passive: true });
     let busyT = 0, n = 0; ['wheel', 'keydown', 'touchmove'].forEach(ev => addEventListener(ev, () => { busyT = performance.now(); }, { passive: true }));
-    gsap.ticker.add(() => { if (performance.now() - busyT > 2500 || ++n % 2) return; check(); });   // (only while the desk may be moving under a resting pointer - light)
+    gsap.ticker.add(() => { if ((performance.now() - busyT > 2500 && !document.documentElement.classList.contains('wk-open')) || ++n % 2) return; check(); });   // (the Work page: watched all the while, so it comes back as soon as the picture settles)   // (only while the desk may be moving under a resting pointer - light)
     addEventListener('pointerdown', () => { if (!on) return; clicked = true; on = false; document.documentElement.classList.remove('vc-on'); gsap.to(vc, { opacity: 0, scale: 0.6, duration: 0.15, ease: 'power2.in', overwrite: 'auto' }); });   // (a click: the bubble goes at once)
     document.addEventListener('mouseleave', () => { inside = false; check(); });
   })();
