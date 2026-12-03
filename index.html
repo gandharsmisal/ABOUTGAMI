@@ -798,9 +798,9 @@
   #viewCursor svg { width: 100%; height: 100%; overflow: visible; display: block; }
   #viewCursor { contain: layout paint; }
   #viewCursor::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; background-image: var(--xerox); background-size: 150px; mix-blend-mode: multiply; opacity: 0.9; pointer-events: none; }   /* (the photocopy texture over the bubble, as the buttons and the objects) */
-  #viewCursor .vcFill { fill: #F5F1E6; fill-opacity: 0.82; }
+  #viewCursor .vcFill { fill: #F5F1E6; fill-opacity: 1; }
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
-  #viewCursor text { font: 400 21px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
+  #viewCursor text { font: 400 18px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
   @media (hover: hover) and (pointer: fine) { html.vc-on #hpLaptop, html.vc-on #hpPhone, html.vc-on #hpBook { cursor: none; } }
   .washi text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.05em; }
@@ -5712,7 +5712,7 @@
   (() => {
     const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
     // [object, word, tape colour, where on it (fraction across, down), turn, tape width as a share of the object's width]
-    const TAPES = [['hpLaptop', 'MY WORK', '#5fd3a8', 0.7, 0.15, -8, 0.36], ['hpBook', 'ABOUT ME', '#ff8a8a', 0.52, 0.15, 7, 0.55], ['hpPhone', 'LETS TALK', '#ffd23f', 0.5, 0.3, -14, 0.95]];
+    const TAPES = [['hpLaptop', 'MY WORK', '#ffd23f', 0.7, 0.15, -8, 0.36], ['hpBook', 'ABOUT ME', '#ff8a8a', 0.52, 0.15, 7, 0.55], ['hpPhone', 'LETS TALK', '#5fd3a8', 0.5, 0.3, -14, 0.95]];
     const edge = (x, y0, y1, dir) => { let d = '', n = 7; for (let i = 1; i <= n; i++) { const y = y0 + (y1 - y0) * i / n; d += ' L ' + (x + dir * (i % 2 ? R(4, 7) : R(0, 2))).toFixed(1) + ' ' + y.toFixed(1); } return d; };   // (torn ends)
     const place = () => TAPES.forEach(([id, word, col, fx, fy, rot, share]) => {
       const g = document.getElementById(id), im = g && g.querySelector('.hprop'); if (!im) return;
