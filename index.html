@@ -11,7 +11,7 @@
   :root {
     --ink: #000;
     --line: #fff;
-    --paper: #FFFFFF;   /* (the page white; was the cream #F5F1E6) */
+    --paper: #F5F1E6;   /* (the live site's paper) */
     --pen: #141414;
     --muted: #8d8d8d;
     --muted-2: #a2a2a2;
@@ -45,7 +45,7 @@
   /* ---------- intro ---------- */
   #stage { position: absolute; inset: 0; background: var(--ink); }
   /* no intro: until the site is set on the main page, nothing of the intro (the door, the dark room) is shown - only the paper */
-  html:not(.app-mode), html:not(.app-mode) body, html:not(.app-mode) #stage { background: #000; }   /* (the site is dark: black from the very first moment) */
+  html:not(.app-mode), html:not(.app-mode) body, html:not(.app-mode) #stage { background: var(--paper); }
   html:not(.app-mode) #stage > * { visibility: hidden !important; }
   #scene { display: block; width: 100%; height: 100%; }
   #scene .ln {
@@ -420,7 +420,7 @@
   /* every sketch line in crayon (same thickness as before) */
   #heroFig .hpen, #heroNotes path, .hnMobArrow, #hnLaptop path, #hnBook path, #hnMug path, .csDocHolder .csSketch, .abPage .doodle { filter: url(#crayonLine); }
   .csDocHolder { --sketch: #000; }   /* the case studies' sketches: a soft grey pencil */
-  .csDocHolder .csInkFill { fill: var(--sketch); stroke: #FFFFFF; stroke-width: 0.38px; vector-effect: non-scaling-stroke; filter: url(#crayonLine); }
+  .csDocHolder .csInkFill { fill: var(--sketch); stroke: #F5F1E6; stroke-width: 0.38px; vector-effect: non-scaling-stroke; filter: url(#crayonLine); }
   .csDocHolder .csInk { stroke: var(--sketch); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
   html.mob-doc .csDocHolder .csInk { stroke-width: 0.9px; }   /* phones: every sketch line a little thinner, all the same */
   .abResume { cursor: zoom-in; }
@@ -782,7 +782,7 @@
   #viewCursor { position: fixed; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px; z-index: 70; pointer-events: none; opacity: 0; transform: scale(0.4); will-change: transform; }
   #viewCursor svg { width: 100%; height: 100%; overflow: visible; display: block; }
   #viewCursor { contain: layout paint; }
-  #viewCursor .vcFill { fill: #FFFFFF; fill-opacity: 0.82; }
+  #viewCursor .vcFill { fill: #F5F1E6; fill-opacity: 0.82; }
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
   #viewCursor text { font: 400 24px "Gandhar Hand Thin", "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.04em; filter: url(#crayon); }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
@@ -897,7 +897,7 @@
     <path id="arm" class="ln" d="M 0 0" style="visibility:hidden"></path>
 
     <!-- light: the room turns white -->
-    <rect id="whiteout" x="-2000" y="-2000" width="6000" height="6000" fill="#FFFFFF" opacity="0"></rect>
+    <rect id="whiteout" x="-2000" y="-2000" width="6000" height="6000" fill="#F5F1E6" opacity="0"></rect>
   </svg>
 </section>
 
@@ -910,9 +910,9 @@
     <g id="heroCam">   <!-- the camera: moved and zoomed by the main-page scroll steps (set in JS) -->
     <g id="heroDecor" aria-hidden="true">   <!-- the rest of the desk, peeking in at the edges (placed in JS) -->
         <g id="dk-paper" class="deskBit"><image href="assets/photo/new/earphones.webp" x="-219.5" y="-199" width="439" height="398"></image></g>
-        <g id="dk-marker" class="deskBit"><image href="assets/photo/new/pen.webp" x="-150" y="-24" width="300" height="48"></image></g>
-        <g id="dk-scissors" class="deskBit"><image href="assets/photo/new/film-dark.webp" x="-152.2" y="-182.7" width="304.5" height="365.4"></image><g id="dkp-scissors"><image href="assets/photo/new/scissors.webp" x="-75" y="-170" width="190" height="217"></image></g></g>
-        <g id="dk-sketchbook" class="deskBit"><image href="assets/photo/new/housebook.webp" x="-176.8" y="-145.7" width="353.5" height="291.4"></image><g id="dkp-sketchbook"><image href="assets/photo/new/pencils.webp" x="60" y="-150" width="180" height="288"></image></g></g>
+        <g id="dk-marker" class="deskBit"><image href="assets/photo/new/pen.webp" x="-152" y="-23.4" width="304.9" height="48.5"></image></g>
+        <g id="dk-scissors" class="deskBit"><image href="assets/exact/desk-scissors-film-hq.webp" x="-152.2" y="-182.7" width="304.5" height="365.4"></image><g id="dkp-scissors"><image href="assets/photo/new/scissors.webp" x="-80.6" y="-158.8" width="208" height="237.5"></image></g></g>
+        <g id="dk-sketchbook" class="deskBit"><image href="assets/photo/new/housebook.webp" x="-123.7" y="-101.8" width="247.6" height="204.1"></image><g id="dkp-sketchbook"><image href="assets/photo/new/pencils.webp" x="6.7" y="-110.4" width="144.7" height="231.7"></image></g></g>
         <g id="dk-camera" class="deskBit"><image href="assets/photo/desk-camera-print.webp" x="-183.3" y="-227.6" width="366.8" height="455.3"></image></g>
     </g>
     <g id="heroProps">
@@ -921,7 +921,7 @@
       <g id="hpPhone" data-open="contact"><image class="hprop" href="assets/photo/contact-phone-off.webp" x="532.8" y="494" width="86.4" height="180" style="filter: sepia(0.2) saturate(0.95) contrast(0.9) brightness(1.06) drop-shadow(0 2px 4px rgba(40, 32, 18, 0.2))"></image></g>
       <g id="hpCup" data-open="contact" style="display: none"><image class="hprop" href="assets/photo/hero-cup-bright-hq.webp" x="462.3" y="424.3" width="178.3" height="159.3"></image></g>
       <g id="hpLaptop" data-open="work">
-        <image class="hprop" href="assets/photo/new/laptop.webp" x="754" y="351" width="410" height="329"></image>
+        <image class="hprop" href="assets/photo/new/laptop.webp" x="742.8" y="341.7" width="432.3" height="346.6"></image>
         <!-- on the laptop step its screen shows the Work page -->
         <clipPath id="heroScreenClip"><rect x="795" y="372" width="327" height="198" rx="2"></rect></clipPath>
         <g id="heroScreen" clip-path="url(#heroScreenClip)" opacity="0">
@@ -932,7 +932,7 @@
         </g>
       </g>
       <g id="hpBook" data-open="about">
-        <image class="hprop" href="assets/photo/new/notebook.webp" x="1261" y="384" width="222" height="310"></image>
+        <image class="hprop" href="assets/photo/new/notebook.webp" x="1276.2" y="405.3" width="191.7" height="267.4"></image>
       </g>
     </g>
     </g>
@@ -4421,7 +4421,7 @@
       if (t > 2.6) return;                                          // a solid shape, not a line
       if (t < INK_PX) { el.style.stroke = 'var(--sketch)'; el.style.strokeWidth = (INK_PX - t).toFixed(2) + 'px'; }
       // thicker ones are thinned, but only big shapes (thinning erased small rings: heads, gears)
-      else if (t > INK_PX + 0.15 && Math.min(b.width, b.height) * Math.hypot(m.a, m.b) > 30) { el.style.stroke = '#FFFFFF'; el.style.strokeWidth = Math.min(t - INK_PX, t * 0.4).toFixed(2) + 'px'; }
+      else if (t > INK_PX + 0.15 && Math.min(b.width, b.height) * Math.hypot(m.a, m.b) > 30) { el.style.stroke = '#F5F1E6'; el.style.strokeWidth = Math.min(t - INK_PX, t * 0.4).toFixed(2) + 'px'; }
     });
   }
   function mobStrips(page, holder, mob, shiftAt) {
@@ -5554,13 +5554,13 @@
     };
     const KEYS = ['href', 'x', 'y', 'width', 'height', 'transform', 'style'], LIGHT = {};
     for (const s in DARK) { const e = q(s); if (e) LIGHT[s] = Object.fromEntries(KEYS.map(k => [k, e.getAttribute(k)])); }
-    let mode = 'dark';   // (the site is dark now: the black room, with the desk's photos as they are - no drawings swapped in)
+    let mode = 'light';   // (light only - the live site's paper)
     const PHOTO_DARK = true;
     const apply = m => {
       mode = m; html.classList.toggle('theme-dark', m === 'dark');
       if (!PHOTO_DARK) for (const s in DARK) { const e = q(s); if (!e || !LIGHT[s]) continue; const A = m === 'dark' ? DARK[s] : LIGHT[s];
         for (const k of KEYS) { const v = A[k]; if (v === undefined || v === null) e.removeAttribute(k); else e.setAttribute(k, v); } }
-      const w = document.getElementById('whiteout'); if (w) w.setAttribute('fill', m === 'dark' ? '#000' : '#FFFFFF');
+      const w = document.getElementById('whiteout'); if (w) w.setAttribute('fill', m === 'dark' ? '#000' : '#F5F1E6');
       cord.setAttribute('aria-pressed', m === 'dark');
       if (window.__darkBoilShow) window.__darkBoilShow(m);
       if (m === 'dark' && !PHOTO_DARK && window.__darkBoilBuild) window.__darkBoilBuild();   // (the shimmer versions are made the first time the lights go off)
