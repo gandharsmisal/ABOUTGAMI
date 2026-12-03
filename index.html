@@ -804,17 +804,17 @@
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
   #viewCursor text { font: 400 18px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
-  @media (hover: hover) and (pointer: fine) { html.vc-on #hpLaptop, html.vc-on #hpPhone, html.vc-on #hpBook { cursor: none; } }
+  @media (hover: hover) and (pointer: fine) { html.objs-in #hpLaptop, html.objs-in #hpPhone, html.objs-in #hpBook { cursor: none !important; }   /* (no hand over the three objects: only the VIEW bubble) */ }
   .washi text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.05em; }
   .washi path { opacity: 0.92; }   /* (bright tape colours) */
   html.theme-dark #wpFront .wpRole { --hi: #ece8dc; }   /* (the role in light ink on the dark page) */
   html.theme-dark #dk-paper > image { filter: drop-shadow(0 0 1.2px rgba(236, 232, 220, 0.75)) drop-shadow(0 0 0.6px rgba(236, 232, 220, 0.9)) !important; }   /* (the black earphones: a fine light edge so they show on black) */
   /* the about page's words, typed: a quiet magazine page */
   .abType { position: absolute; left: 64px; top: 40px; width: 540px; font: 400 19px/1.62 "Special Elite", "Courier New", monospace; color: #2B2925; }
-  .abType .abKick { font-size: 13px; letter-spacing: 0.08em; text-align: right; opacity: 0.7; margin-bottom: 44px; }
+  .abType .abKick { font-size: 16px; letter-spacing: 0.08em; text-align: right; opacity: 0.7; margin-bottom: 44px; }
   .abType .abTitle { font-size: 30px; line-height: 1.2; text-align: center; margin-bottom: 34px; text-transform: uppercase; letter-spacing: 0.06em; }
   .abType p { margin: 0 0 20px; text-align: justify; hyphens: auto; }
-  .abType .abList { margin-top: 34px; font-size: 15px; line-height: 1.9; text-align: left; opacity: 0.85; }
+  .abType .abList { margin-top: 34px; font-size: 18px; line-height: 1.9; text-align: left; opacity: 0.85; }
   .abType .abLast { margin-top: 36px; font-style: italic; text-align: center; }
   /* THE ABOUT BOOK, PLAIN: two cream pages and a soft fold, as an open magazine */
   #abRings { display: none !important; } .abShadow { display: none !important; }
@@ -823,7 +823,7 @@
   .abLeafFront .abPage { background: linear-gradient(to right, #E3DCCB 0, #F4EFE4 7%, #F4EFE4 100%) !important; }
   .abLeafBack .abPage { background: linear-gradient(to right, #F4EFE4 0, #F4EFE4 90%, #E3DCCB 100%) !important; }
   .abPlain { position: absolute; margin: 0; filter: grayscale(1) contrast(1.05); }
-  .abCap { position: absolute; font: 400 15px "Special Elite", "Courier New", monospace; color: #2B2925; opacity: 0.8; }
+  .abCap { position: absolute; font: 400 21px/1.35 "Special Elite", "Courier New", monospace; color: #2B2925; opacity: 0.8; }
   html:not(.theme-dark) #workPage .wpFrame { stroke: none; }
   html:not(.theme-dark) #wpDots { filter: url(#xeroxInk); }   /* (the page dots photocopied; the character stays as it was) */   /* (the character and the page dots photocopied too: grainy toner round each line) */
   /* the Contact phone is the desk's phone itself, photocopied with its message printed on its screen: the live
@@ -1073,10 +1073,10 @@
             <!-- when I'm not designing: the pictures, dropped at random -->
             <figure class="abPlain" style="left: 50px; top: 10px; transform: rotate(-3deg)"><img loading="lazy" data-defer-src="assets/about/copy-typical.jpg" alt="Poster for Typical, a short film by AGR Reels" width="216" height="306" style="display:block; width:216px; height:306px; object-fit:cover"></figure>
             <figure class="abPlain" style="left: 330px; top: 40px; transform: rotate(4deg)"><img loading="lazy" data-defer-src="assets/about/copy-doorstep.jpg" alt="Poster for The Door Step, a film by AGR Reels" width="176" height="250" style="display:block; width:176px; height:250px; object-fit:cover"></figure>
-            <figure class="abPlain" style="left: 170px; top: 350px; transform: rotate(-2deg)"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="300" height="412" style="display:block; width:300px; height:412px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 170px; top: 395px; transform: rotate(-2deg)"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="300" height="412" style="display:block; width:300px; height:412px; object-fit:cover"></figure>
             <div class="abCap" style="left: 50px; top: 330px; width: 250px">Typical — a short film I wrote &amp; directed</div>
             <div class="abCap" style="left: 330px; top: 302px; width: 210px">The Door Step — a short film I wrote &amp; directed</div>
-            <div class="abCap" style="left: 190px; top: 776px; width: 300px">my sketches</div>
+            <div class="abCap" style="left: 190px; top: 818px; width: 300px">my sketches</div>
           </div>
         </div>
       </div>
@@ -1145,7 +1145,7 @@
       <div class="ctRow"><span>From:</span><span>gandharsmisal@gmail.com</span></div>
       <div class="ctRow"><span>Phone:</span><span>9545536204</span></div>
       <div class="ctRow"><span>Subject:</span><span>the only thing left unexplored is my inbox</span></div>
-      <textarea class="ctMsg" id="ctMsg" aria-label="Your contact details and message" placeholder="Hi"></textarea>
+      <textarea class="ctMsg" id="ctMsg" aria-label="Your contact details and message" placeholder="Hello"></textarea>
     </div>
   </div>
 </section>
@@ -5763,7 +5763,7 @@
       let over = inside && px >= 0 && !!window.__objectsIn && !(window.__camMoving && window.__camMoving()) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open') && !c.contains('wk-open');
       if (over) { const el = document.elementFromPoint(px, py); over = !!(el && el.closest && el.closest('#hpLaptop, #hpPhone, #hpBook')); }
       if (!over) clicked = false; else if (clicked) over = false;
-      if (over !== on) { on = over; document.documentElement.classList.toggle('vc-on', over); gsap.to(vc, { opacity: over ? 1 : 0, scale: over ? 1 : 0.4, duration: over ? 0.16 : 0.12, ease: over ? 'back.out(1.6)' : 'power2.in', overwrite: 'auto' }); }   // (quick)
+      if (over !== on) { on = over; document.documentElement.classList.toggle('vc-on', over); if (over) { gsap.killTweensOf(vc, 'opacity,scale'); gsap.set(vc, { x: px, y: py, opacity: 1, scale: 1 }); } else gsap.to(vc, { opacity: 0, scale: 0.4, duration: 0.12, ease: 'power2.in', overwrite: 'auto' }); }   // (shown at once, right where the pointer is)
     };
     addEventListener('pointermove', e => {
       px = e.clientX; py = e.clientY; inside = true;
