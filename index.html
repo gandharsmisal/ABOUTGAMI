@@ -236,7 +236,7 @@
   #wpCanvas { left: 442px; top: 182px; width: 1036px; height: 714px; }
   .wpFrame { fill: none; stroke: #111; stroke-width: 3.6px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
    /* (a torn paper edge round the picture, as the desk's cut-outs - no drawn line) */
-  #wpFront text { fill: var(--pen); font: 400 20px "Special Elite", "Courier New", monospace; letter-spacing: 0.005em; }   /* (typed, as the main page's line; the name and the type / role stay in the hand) */
+  #wpFront text { fill: var(--pen); font: 400 22px "Special Elite", "Courier New", monospace; letter-spacing: 0.005em; }   /* (typed, as the main page's line; the name and the type / role stay in the hand) */
   #wpFront .wpHi { font: 400 30px "Gandhar Hand", "Indie Flower", var(--hand); fill: var(--hi, var(--pen)); stroke: var(--hi, var(--pen)); stroke-width: 0.5px; paint-order: stroke; letter-spacing: 0.02em; }
   #wpFront .wpRole { --hi: #2B2925; }
   #wpFront .wpLbl { font-style: italic; opacity: 0.6; }   /* ("Type:" / "Role:" quiet, the answers stand out) */
@@ -695,7 +695,7 @@
     #menu-list { background: var(--paper); padding: 14px 20px 16px; border-radius: 10px; box-shadow: 0 8px 24px rgba(40, 30, 10, 0.18), 0 0 0 1px rgba(40, 30, 10, 0.08); }
     #menu-list::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.06; background-image: var(--grain); }
   }
-  html.mob #wpFront text { font-size: 22px; } html.mob #wpFront text .wpName { font-size: 32px; } html.mob #wpFront text .wpStar { font-size: 19px; }   /* (a phone: a little smaller than before) */
+  html.mob #wpFront text { font-size: 24px; } html.mob #wpFront text .wpName { font-size: 32px; } html.mob #wpFront text .wpStar { font-size: 19px; }   /* (a phone: a little smaller than before) */
   /* the case study's first screen on a phone: the picture across the width, the title under it, then the story */
   html.mob-case .csHero { height: auto; padding-bottom: 72px; }
   html.mob-case .csPicBox { margin-top: 96px; width: calc(100% - 24px); }
@@ -843,10 +843,10 @@
   #logo .logoText { filter: url(#xeroxText); }   /* (the logo photocopied: rough edges, toner gaps) */
   @media (hover: hover) and (pointer: fine) { html.wk-open.vc-on #workPage, html.wk-open.vc-on #workPage * { cursor: none !important; } }   /* (the Work picture: only the VIEW bubble) */
   /* the Work page: the handwritten words typed instead, the description in Inter */
-  #wpFront .wpName { font: 400 27px "Special Elite", "Courier New", monospace !important; stroke-width: 0.35px !important; letter-spacing: 0.01em !important; }
-  #wpFront .wpHi { font: 400 21px "Special Elite", "Courier New", monospace !important; stroke-width: 0.3px !important; letter-spacing: 0.01em !important; }
-  #wpFront .wpDesc { font: 400 18px "Inter", system-ui, sans-serif; letter-spacing: 0; }
-  html.mob #wpFront .wpName { font-size: 25px !important; } html.mob #wpFront .wpHi { font-size: 20px !important; } html.mob #wpFront .wpDesc { font-size: 19px; }
+  #wpFront .wpName { font: 400 30px "Special Elite", "Courier New", monospace !important; stroke-width: 0.35px !important; letter-spacing: 0.01em !important; }
+  #wpFront .wpHi { font: 400 23px "Special Elite", "Courier New", monospace !important; stroke-width: 0.3px !important; letter-spacing: 0.01em !important; }
+  #wpFront .wpDesc { font: 400 20px "Inter", system-ui, sans-serif; letter-spacing: 0; }
+  html.mob #wpFront .wpName { font-size: 27px !important; } html.mob #wpFront .wpHi { font-size: 22px !important; } html.mob #wpFront .wpDesc { font-size: 21px; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
