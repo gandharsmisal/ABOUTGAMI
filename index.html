@@ -811,6 +811,14 @@
   .abType .abTitle { font-size: 30px; line-height: 1.2; text-align: center; margin-bottom: 34px; text-transform: uppercase; letter-spacing: 0.06em; }
   .abType p { margin: 0 0 20px; text-align: justify; hyphens: auto; }
   .abType .abLast { margin-top: 36px; font-style: italic; text-align: center; }
+  /* THE ABOUT BOOK, PLAIN: two cream pages and a soft fold, as an open magazine */
+  #abRings { display: none !important; } .abShadow { display: none !important; }
+  .abBack { background: linear-gradient(to right, #F4EFE4 0, #F4EFE4 90%, #E3DCCB 100%) no-repeat 292px 71px / 746px 1061px !important; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.18)); }
+  .abHalfR { background: linear-gradient(to right, #E3DCCB 0, #F4EFE4 7%, #F4EFE4 100%) no-repeat 0 71px / 746px 1061px !important; }   /* (the same width as the left page) */
+  .abLeafFront .abPage { background: linear-gradient(to right, #E3DCCB 0, #F4EFE4 7%, #F4EFE4 100%) !important; }
+  .abLeafBack .abPage { background: linear-gradient(to right, #F4EFE4 0, #F4EFE4 90%, #E3DCCB 100%) !important; }
+  .abPlain { position: absolute; margin: 0; filter: grayscale(1) contrast(1.05); }
+  .abCap { position: absolute; font: 400 15px "Special Elite", "Courier New", monospace; color: #2B2925; opacity: 0.8; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -1078,14 +1086,11 @@
         <div class="abFace abFront"><div class="abStrap" aria-hidden="true"></div></div>
         <div class="abFace abBack">
           <div class="abPage">
-            <!-- all the photos of me -->
-            <figure class="abCopy" style="left: 70px; top: 10px; transform: rotate(-3deg)"><div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-sit2.jpg?v=8" alt="Gandhar in glasses, a passport photo, as a grainy photocopy" width="270" height="358"></div></figure>
-            <span class="abTape" style="left: 170px; top: 0px; transform: rotate(-4deg)"></span>
-            <figure class="abCopy" style="left: 380px; top: 200px; transform: rotate(5deg)"><div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-mirror.jpg?v=2" alt="Gandhar taking a mirror selfie, double exposed" width="240" height="270"></div></figure>
-            <span class="abTape" style="left: 450px; top: 190px; width: 70px; transform: rotate(9deg)"></span>
-            <figure class="abCopy" style="left: 110px; top: 470px; transform: rotate(-5deg)"><div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-me.jpg?v=5" alt="Gandhar smiling, a selfie, as a halftone photocopy" width="250" height="250"></div></figure>
-            <span class="abTape" style="left: 180px; top: 460px; width: 70px; transform: rotate(6deg)"></span>
-            <div class="abNote" style="left: 420px; top: 600px; width: 200px; transform: rotate(-3deg)">that’s me!</div>
+            <!-- all the photos of me, set straight like a magazine page -->
+            <figure class="abPlain" style="left: 70px; top: 30px"><img loading="lazy" data-defer-src="assets/about/copy-sit2.jpg?v=8" alt="Gandhar in glasses, a passport photo" width="300" height="398" style="display:block; width:300px; height:398px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 400px; top: 30px"><img loading="lazy" data-defer-src="assets/about/copy-mirror.jpg?v=2" alt="Gandhar taking a mirror selfie" width="230" height="259" style="display:block; width:230px; height:259px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 400px; top: 315px"><img loading="lazy" data-defer-src="assets/about/copy-me.jpg?v=5" alt="Gandhar smiling, a selfie" width="230" height="230" style="display:block; width:230px; height:230px; object-fit:cover"></figure>
+            <div class="abCap" style="left: 70px; top: 448px">that’s me — then, there, and now.</div>
          </div>
         </div>
       </div>
@@ -1128,7 +1133,7 @@
       <feMerge><feMergeNode in="paper"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
     </filter></svg>
     <!-- cut out round its edge like a paper scrap, grained like the rest of the site, taped down -->
-    <img loading="lazy" data-defer-src="assets/photo/xerox/contact-phone.webp" alt="" width="619" height="1289" style="filter: drop-shadow(0 0 28px rgba(45, 38, 26, 0.36)) drop-shadow(0 4px 7px rgba(40, 32, 18, 0.2))">
+    <img loading="lazy" data-defer-src="assets/photo/contact-phone.webp?v=7" alt="" width="619" height="1289" style="filter: drop-shadow(0 0 28px rgba(45, 38, 26, 0.36)) drop-shadow(0 4px 7px rgba(40, 32, 18, 0.2))">
     <!-- wear: scratches and scuffs over the body and keys (drawn in JS), kept inside the phone's own outline -->
     <svg class="ctWear" id="ctWear" viewBox="0 0 619 1289" preserveAspectRatio="none" aria-hidden="true"></svg>
     <span class="abTape" style="left: 8%; top: 3%; transform: rotate(-24deg)"></span>
