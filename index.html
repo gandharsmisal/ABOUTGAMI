@@ -674,7 +674,7 @@
     display: block; mix-blend-mode: difference; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   #logo { text-decoration: none; }
-  #logo .logoText { display: block; font: 400 27px/1 "Cutive Mono", "Special Elite", "Courier New", monospace;   /* (a thinner typewriter face) */ letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
+  #logo .logoText { display: block; font: 400 27px/1 "Cutive Mono", "Special Elite", "Courier New", monospace; letter-spacing: -0.08em !important;   /* (a thinner typewriter face) */ letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
   #logo img { display: block; height: 28px; width: auto; user-select: none; -webkit-user-drag: none; filter: url(#pencil) opacity(0.82); }   /* in pencil, like the word in the line */
   #logo:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
   /* the phone menu icon: three wobbly pen lines, which turn into a hand-drawn cross while the menu is open */
@@ -833,6 +833,8 @@
   #contactPage .ctScreen { left: 10.2% !important; top: 11.9% !important; width: 76.4% !important; height: 37.8% !important; filter: none !important; background: #F3F0E7 !important; color: #2B2925 !important; }
   #contactPage .ctScreen::before, #contactPage .ctScreen::after, #contactPage .ctGrime, #contactPage .ctCracks { display: none !important; }
   #contactPage .ctScreen .ctStatus, #contactPage .ctScreen .ctHead b, #contactPage .ctScreen .ctRow span { color: #2B2925 !important; }
+  #contactPage .ctRow span:first-child { width: 19cqw; }   /* (room after "Subject:" - the typed letters are wider) */
+  #contactPage .ctRow { gap: 3cqw; }
   #contactPage .ctPhone::after { display: none !important; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
@@ -1143,7 +1145,7 @@
       <div class="ctRow"><span>From:</span><span>gandharsmisal@gmail.com</span></div>
       <div class="ctRow"><span>Phone:</span><span>9545536204</span></div>
       <div class="ctRow"><span>Subject:</span><span>the only thing left unexplored is my inbox</span></div>
-      <textarea class="ctMsg" id="ctMsg" aria-label="Your contact details and message" placeholder="Your name, email or phone, and what you have in mind..."></textarea>
+      <textarea class="ctMsg" id="ctMsg" aria-label="Your contact details and message" placeholder="Hi"></textarea>
     </div>
   </div>
 </section>
