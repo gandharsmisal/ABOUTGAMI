@@ -244,7 +244,7 @@
   #wpFront .wpStar { font-size: 19px; }
   #wpDots .wpDot { fill: none; stroke: #8f8f8f; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
   #wpDots .wpDot.on { stroke: var(--pen); }
-  #wpDots .wpX { fill: none; stroke: var(--pen); stroke-width: 1.4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  #wpDots .wpX { fill: none; stroke: var(--pen); stroke-width: 2.1px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
   @font-face { font-family: "Gandhar Hand"; src: url(assets/fonts/gandhar-hand.otf?v=6) format("opentype"); font-display: swap; }
   @font-face { font-family: "Gandhar Hand Thin"; src: url(assets/fonts/gandhar-hand-thin.otf?v=6) format("opentype"); font-display: swap; }   /* the same hand, a fine pen */
@@ -810,11 +810,11 @@
   html.theme-dark #wpFront .wpRole { --hi: #ece8dc; }   /* (the role in light ink on the dark page) */
   html.theme-dark #dk-paper > image { filter: drop-shadow(0 0 1.2px rgba(236, 232, 220, 0.75)) drop-shadow(0 0 0.6px rgba(236, 232, 220, 0.9)) !important; }   /* (the black earphones: a fine light edge so they show on black) */
   /* the about page's words, typed: a quiet magazine page */
-  .abType { position: absolute; left: 64px; top: 40px; width: 540px; font: 400 19px/1.62 "Special Elite", "Courier New", monospace; color: #2B2925; }
+  .abType { position: absolute; left: 64px; top: 40px; width: 540px; font: 400 19px/1.62 "Special Elite", "Courier New", monospace; color: #141311; -webkit-text-stroke: 0.25px #141311; }   /* (darker, easy to read) */
   .abType .abKick { font-size: 16px; letter-spacing: 0.08em; text-align: right; opacity: 0.7; margin-bottom: 44px; }
   .abType .abTitle { font-size: 30px; line-height: 1.2; text-align: center; margin-bottom: 34px; text-transform: uppercase; letter-spacing: 0.06em; }
   .abType p { margin: 0 0 20px; text-align: justify; hyphens: auto; }
-  .abType .abList { margin-top: 34px; font-size: 18px; line-height: 1.9; text-align: left; opacity: 0.85; }
+  .abType .abList { margin-top: 34px; font-size: 18px; line-height: 1.9; text-align: left; opacity: 1; }
   .abType .abLast { margin-top: 36px; font-style: italic; text-align: center; }
   /* THE ABOUT BOOK, PLAIN: two cream pages and a soft fold, as an open magazine */
   #abRings { display: none !important; } .abShadow { display: none !important; }
@@ -825,7 +825,6 @@
   .abPlain { position: absolute; margin: 0; filter: grayscale(1) contrast(1.05); }
   .abCap { position: absolute; font: 400 21px/1.35 "Special Elite", "Courier New", monospace; color: #2B2925; opacity: 0.8; }
   html:not(.theme-dark) #workPage .wpFrame { stroke: none; }
-  html:not(.theme-dark) #wpDots { filter: url(#xeroxInk); }   /* (the page dots photocopied; the character stays as it was) */   /* (the character and the page dots photocopied too: grainy toner round each line) */
   /* the Contact phone is the desk's phone itself, photocopied with its message printed on its screen: the live
      screen, the extra tapes, wear and shading are not laid over it */
   #contactPage .ctWear, #contactPage .ctPhone > .abTape { display: none !important; }
@@ -1073,10 +1072,10 @@
             <!-- when I'm not designing: the pictures, dropped at random -->
             <figure class="abPlain" style="left: 50px; top: 10px; transform: rotate(-3deg)"><img loading="lazy" data-defer-src="assets/about/copy-typical.jpg" alt="Poster for Typical, a short film by AGR Reels" width="216" height="306" style="display:block; width:216px; height:306px; object-fit:cover"></figure>
             <figure class="abPlain" style="left: 330px; top: 40px; transform: rotate(4deg)"><img loading="lazy" data-defer-src="assets/about/copy-doorstep.jpg" alt="Poster for The Door Step, a film by AGR Reels" width="176" height="250" style="display:block; width:176px; height:250px; object-fit:cover"></figure>
-            <figure class="abPlain" style="left: 170px; top: 395px; transform: rotate(-2deg)"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="300" height="412" style="display:block; width:300px; height:412px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 170px; top: 440px; transform: rotate(-2deg)"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="300" height="412" style="display:block; width:300px; height:412px; object-fit:cover"></figure>
             <div class="abCap" style="left: 50px; top: 330px; width: 250px">Typical — a short film I wrote &amp; directed</div>
             <div class="abCap" style="left: 330px; top: 302px; width: 210px">The Door Step — a short film I wrote &amp; directed</div>
-            <div class="abCap" style="left: 190px; top: 818px; width: 300px">my sketches</div>
+            <div class="abCap" style="left: 190px; top: 863px; width: 300px">my sketches</div>
           </div>
         </div>
       </div>
