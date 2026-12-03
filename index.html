@@ -671,7 +671,7 @@
     display: block; mix-blend-mode: difference; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   #logo { text-decoration: none; }
-  #logo .logoText { display: block; font: 400 30px/1 "Special Elite", "Courier New", monospace; letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
+  #logo .logoText { display: block; font: 400 25px/1 "Special Elite", "Courier New", monospace; letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
   #logo img { display: block; height: 28px; width: auto; user-select: none; -webkit-user-drag: none; filter: url(#pencil) opacity(0.82); }   /* in pencil, like the word in the line */
   #logo:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
   /* the phone menu icon: three wobbly pen lines, which turn into a hand-drawn cross while the menu is open */
@@ -733,7 +733,7 @@
     #menu { top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; }
     #menu .menu-toggle { display: inline-flex; }
     #logo { left: 14px; top: calc(env(safe-area-inset-top, 0px) + 20px); }
-    #logo img { height: 22px; } #logo .logoText { font-size: 24px; }
+    #logo img { height: 22px; } #logo .logoText { font-size: 21px; }
     #menu-list {
       display: none; position: absolute; top: 54px; right: 0;
       flex-direction: column; align-items: flex-end; gap: 8px;
@@ -798,7 +798,7 @@
   #viewCursor::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; background-image: var(--xerox); background-size: 150px; mix-blend-mode: multiply; opacity: 0.9; pointer-events: none; }   /* (the photocopy texture over the bubble, as the buttons and the objects) */
   #viewCursor .vcFill { fill: #F5F1E6; fill-opacity: 0.82; }
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
-  #viewCursor text { font: 400 25px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
+  #viewCursor text { font: 400 21px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
   @media (hover: hover) and (pointer: fine) { html.vc-on #hpLaptop, html.vc-on #hpPhone, html.vc-on #hpBook { cursor: none; } }
   .washi text { font: 400 24px "Gandhar Hand", "Indie Flower", cursive; fill: #2B2925; letter-spacing: 0.05em; }
