@@ -159,7 +159,7 @@
   .case.sand .csHeroImg { visibility: hidden; }
   .csTitle { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -1.3em); margin: 0;
     display: flex; flex-direction: column; align-items: center; gap: 0.15em;
-    font: 400 clamp(18px, 2vw, 40px) / 1.1 "Gandhar Hand", "Indie Flower", var(--hand); color: var(--cs);
+    font: 400 clamp(18px, 2vw, 40px) / 1.1 "Special Elite", "Courier New", monospace; color: var(--cs);
     text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; pointer-events: none; }
   .csTitle span { display: block; }
   /* a dark title (HobbyHop) would vanish on its dark picture: it sits just under the picture instead */
@@ -420,9 +420,9 @@
   .abWord { display: inline-block; }
   @media (max-width: 600px) { #aboutPage .abSticky, #aboutPage .abLined, #aboutPage .abNote, #aboutPage .abText, #aboutPage .abPage p { color: #1F1F22; -webkit-text-stroke: 0.35px currentColor; } }   /* phones: readable at the small size */
   /* the clean, even pen version of his hand, thickened evenly to heading weight (stroke in its own colour) */
-  .csHand.csCrayon { filter: url(#crayon); }
+  .csHand.csCrayon { filter: none; }
   .csHand.csCrayon text { font-family: "Special Elite", "Courier New", monospace; }
-  .csHand text { font-family: "Special Elite", "Courier New", monospace; stroke-width: 0.012em !important;   /* (typed, as the rest of the site; a hair of ink only) */ stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; }
+  .csHand text { font-family: "Special Elite", "Courier New", monospace; stroke: none !important;   /* (typed, as the rest of the site; a hair of ink only) */ stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; }
   /* the stick figures and the case studies' sketches drawn by hand */
   /* the stick figures and the case studies' sketches: one thin, dark pen line */
   #figSvg .hpen, #hero .hpen { stroke: #000; stroke-width: 1.2px; }
@@ -443,7 +443,7 @@
   #abZoom.on { display: flex; }
   #abZoom img { max-height: 94vh; max-width: 92vw; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4); }
   /* the same pencil on all the hand lettering of the site */
-  .csTitle { filter: url(#crayon); }
+  .csTitle { filter: none; text-transform: none !important; letter-spacing: 0.01em !important; }
   .wipPaper h2 { filter: url(#pencil); }
   /* the menu is written in a fine pen: solid ink, thin lines */
   #menu .label { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; font-size: 19px; }   /* (typed, as the main page's line) */
@@ -4705,7 +4705,7 @@
       const mids = lines.map(L => (L.x0 + L.x1) / 2), lefts = lines.map(L => L.x0);
       const spread = a => Math.max(...a) - Math.min(...a);
       const centred = lines.length > 1 && spread(mids) < spread(lefts) * 0.5;
-      jobs.push({ el, lines, words: words.map(w => w.toUpperCase()), fill: el.getAttribute('fill'), centred });   // (the handwriting in capitals)
+      jobs.push({ el, lines, words: (s => s.replace(/[a-z]/, c => c.toUpperCase()))(words.join('\n').toLowerCase()).split('\n'), fill: el.getAttribute('fill'), centred });   // (the handwriting in capitals)
     }
     const cards = [];
     svg.querySelectorAll('rect, path').forEach(c => {
