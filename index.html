@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GA.MI Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500&family=Cutive+Mono&family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600&family=Cutive+Mono&family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
 <style>
   /* Layout: one pinned full-screen intro; scroll distance drives its scrubbed timeline. */
   :root {
@@ -847,6 +847,7 @@
   #wpFront .wpHi { font: 400 23px "Special Elite", "Courier New", monospace !important; stroke-width: 0.3px !important; letter-spacing: 0.01em !important; }
   #wpFront .wpDesc { font: 400 20px "Inter", system-ui, sans-serif; letter-spacing: 0; }
   html.mob #wpFront .wpName { font-size: 27px !important; } html.mob #wpFront .wpHi { font-size: 22px !important; } html.mob #wpFront .wpDesc { font-size: 21px; }
+  .csBody text { font-family: "Inter", system-ui, sans-serif; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -4587,7 +4588,7 @@
         mobStrips(page, holder, mob, shiftAt); docParallax(page, svg);
       }
       else if (MOB_CASE && isMob()) mobileCase(page, svg);              // (off: phones show the design exactly as on desktop, scaled)
-      else { bodyText(svg); docParallax(page, svg); }
+      else { bodyType(svg, page.id); bodyText(svg); docParallax(page, svg); }   // (the running text re-typed in Inter, once the design is settled)
     }).catch(e => console.error(e));
     return page._doc;
   }
@@ -4681,6 +4682,51 @@
       1883: 'PROJECT OVERVIEW', 2298: 'IHM PROJECT OVERVIEW', 2431: 'VESSEL DECKS', 2668: 'VESSEL DECK MANAGEMENT', 2915: 'REPORTS',
       3419: 'THREE ROUNDS WITH\nMY MANAGER', 3422: 'ROUND 1 · FULL PASS', 3426: 'ROUND 2 · SCOPE CUT', 3430: 'ROUND 3 · PLAIN WORDS',
       3432: '“A system can be consistent in\nstructure and still fail at\nthe level of words.”', 3433: 'TAKEAWAYS' };
+  // THE BODY TEXT IN INTER: the design's running text is outlined letter shapes (no words in the file), so each
+  // paragraph's words are written out here (line by line, **bold** marked) and typed over its own lines in Inter,
+  // each line stretched to the width the original line had; the outlines are hidden. A paragraph whose lines can't be
+  // matched is left as drawn.
+  const BODY_TEXT = { caseCyber: {"2":["Industry Project — Maritime Tech, Enterprise SaaS"],"4":["Sole UI/UX Designer — Research, Information Architecture, Design System, Handover"],"6":["3 Months"],"8":["Cybersmart is an operational platform for managing ship inspections, tasks and workflows. Its Smart Inspection module lacked a consistent","design system, with fragmented layouts and interactions. As the sole UI/UX designer, I benchmarked competitors, conducted a SWOT analysis","and established a shared foundation of grids, typography and reusable components. This case study focuses on the Smart Inspection screens I","can share, reflecting the design principles I applied across the platform."],"11":["Cybersmart’s Smart Inspection module lacked a unified design system,","making every screen behave differently. The goal was to create a","scalable system that made every screen consistent and predictable."],"291":["**Inspections loading**…","The **vessel** is **waiting**.","You keep scrolling through a table of 48 rows, hoping one of them says done.","**Once**. **Twice**... Is Deck 3 **finished or not**?"],"292":["Field teams rely on Cybersmart to","Most days, the dashboard fades into the background."],"293":["**manage inspections, track tasks, and monitor**","**shipboard workflows.**","**Until something goes wrong.**"],"301":["The Smart Inspection module had inconsistent layouts and behaviours, with no unified design system."],"302":["→ Sometimes it's helpful."],"303":["→ Sometimes it's confusing."],"304":["→ Sometimes it just stays silent."],"305":["And that got me thinking about"],"307":["→ If Cybersmart were a person, why would it behave","differently in every room?"],"308":["So instead of only auditing screens and flows, I looked at the module as","if it were a colleague on board."],"309":["→ Every **inconsistent action** became **a habit.**"],"310":["→ Every **missing status** became **a silence.**"],"311":["→ Every **cluttered screen** became a **personality trait.**"],"332":["Checks inspections deck by deck, often mid-task.","Needs to know **what's done and what isn't**, at a glance,","without reading every row."],"336":["Is the inspection on Deck 3 done?"],"340":["Here's a table with 48 rows."],"344":["...Is that a yes?"],"348":["The status is in column 9. In text."],"352":["And this attachment, why is it here?"],"356":["It's an attachment."],"371":["Manages projects and vessel data. Uploads, edits and","deletes decks, and needs to **trust that it worked.**"],"375":["I just deleted a deck. Did it work?"],"383":["Hello?"],"387":["I don't really do notifications."],"391":["Why does delete look different here?"],"395":["Different screen, different rules."],"398":["A domain-savvy inspection officer helping teams manage inspections, track tasks, and keep vessels on schedule.","It knows the ship inside out. It just never agreed on how to communicate."],"436":["Captain’s cap: knows the","ship inside out"],"437":["Zipped up: never says","what just happened"],"438":["A mountain of papers:","every piece of data,","no hierarchy"],"439":["A clipboard of dry text:","status you have to read"],"440":["Odd shoes: same action,","different rules on every screen"],"443":["Domain expert"],"446":["Knows a lot, and shows all of it"],"449":["Talks in tables"],"452":["Inconsistent"],"455":["Keeps things to itself"],"458":["Buries the important stuff"],"461":["Never says what happened"],"464":["Hard work on a busy day"],"466":["Every odd behaviour had the same shape. Underneath each one was a rule the module never had."],"469":["No breadcrumbs, no clear navigation","hierarchy."],"476":["No visual view of inspection progress or","trends."],"483":["Critical data was hard to find quickly."],"490":["Dense, text-heavy layouts when you","needed a glance."],"497":["The same action looked and behaved","differently."],"504":["No notifications, status cues or","workflow visibility."],"510":["→ Benchmarking Normec and CFM, alongside a SWOT analysis, revealed","strong domain data but weak hierarchy and actionability. **The solution was**","**a shared visual language, not six isolated fixes.**"],"515":["Before redesigning screens, I established shared foundations and reusable","components, each built to address one of Cybersmart’s six behavioural","inconsistencies."],"589":["Title, then the key information, then","status. Learn one card and you can read","all of them."],"594":["I designed the first status indicators like a progress bar: one step after another, always forward. Then","the real requirement surfaced."],"617":["**Status isn't a progress bar. It's a position on a loop.**"],"619":["With shared rules in place, new screens became faster to design and more","consistent, built from reusable components instead of one-off solutions."],"623":["Every screen below is assembled from the same foundations and component families. Nothing new was invented","for any single screen."],"624":["KPI cards and KPI trend","cards for projects, vessels","and CO₂ at a glance"],"625":["Charts on the 12-column","grid instead of dense tables"],"626":["Status indicators (Ongoing ·","Pending · Completed)","instead of status written in","text"],"627":["Statuses can move backward","when a deficiency is","reported"],"1185":["Notification panel: deficiency","alerts and completions, with","time stamps"],"1186":["Status cues show what's still","pending, whats completed"],"1190":["Tabs to switch between All,","IHM and FSI projects"],"1191":["Table rows with status","badges, plus pagination"],"1192":["The same KPI cards as the","dashboard"],"2454":["Survey cards with the same","status badges"],"2456":["Details panels for general,","survey and lab details"],"2459":["Search and filter controls up","front"],"2695":["The same status language as","the dashboard"],"2942":["Save / Cancel always in the","same place"],"2944":["One action modal for ship","particulars, attachments and","deck uploads"],"2947":["Report cards: name,","version, date and status"],"3447":["Built from same card shape","family"],"3450":["Hierarchy from the shared","type scale"],"3458":["The whole system applied across all five screens, presented as one complete pass."],"3462":["Scope focused on core screens and reusable components, leaving broader screen","coverage and system refinement for future iterations."],"3466":["Words, not visuals. Labels on status states and report categories leaned on internal","terms like [ __ e.g. FSI with no explanation ] that made sense to engineers, not to","field users. I rewrote them in plain language and tightened the cards sized around","the longer labels."],"3481":["Approved after three rounds of manager review"],"3485":["One component language across five screens, instead of five separate treatments"],"3489":["A status system that supports loops, not just forward progress"],"3493":["A foundation (grid, type, components, states) that extends to future modules","without starting over"],"3494":["Deck cards with plan","previews"]} };
+  function bodyType(svg, id) {
+    const map = BODY_TEXT[id]; if (!map) return;
+    const NS = 'http://www.w3.org/2000/svg', paths = [...svg.querySelectorAll('path')];
+    for (const k in map) {
+      const el = paths[k]; if (!el || el.getAttribute('display') === 'none') continue;
+      const words = map[k], N = words.length;
+      // measured from the letters as drawn: the paragraph painted small, its ink row by row, cut into its N lines where
+      // the ink is thinnest; each line's ends, baseline and letter height read off its own rows
+      let bb; try { bb = el.getBBox(); } catch (e) { continue; } if (!bb.width) continue;
+      const S = Math.min(3, 4000 / bb.width), cw = Math.ceil(bb.width * S) + 4, ch = Math.ceil(bb.height * S) + 4, cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+      const cx = cv.getContext('2d', { willReadFrequently: true }); cx.setTransform(S, 0, 0, S, -bb.x * S + 2, -bb.y * S + 2); cx.fill(new Path2D(el.getAttribute('d')));
+      const px = cx.getImageData(0, 0, cw, ch).data, row = new Float32Array(ch); for (let y = 0; y < ch; y++) { let s = 0; for (let x = 0; x < cw; x++) s += px[(y * cw + x) * 4 + 3] > 100; row[y] = s; }
+      let ra = 0, rb = ch - 1; while (ra < ch && !row[ra]) ra++; while (rb > 0 && !row[rb]) rb--;
+      // the gaps with no ink between bands of letters; the N - 1 widest are the gaps between lines
+      const gaps = []; for (let y = ra; y <= rb; ) { if (row[y]) { y++; continue; } let e = y; while (e <= rb && !row[e]) e++; gaps.push([y, e - y]); y = e; }
+      let cuts;
+      if (gaps.length >= N - 1) cuts = [ra, ...gaps.slice().sort((p, q) => q[1] - p[1]).slice(0, N - 1).map(g => g[0] + (g[1] >> 1)).sort((p, q) => p - q)];
+      else { cuts = [ra];
+      for (let c = 1; c < N; c++) { const mid = ra + (c / N) * (rb - ra), span = (rb - ra) / N * 0.45; let best = Math.round(mid), bv = Infinity;
+        for (let y = Math.round(mid - span); y <= Math.round(mid + span); y++) if (row[y] < bv) { bv = row[y]; best = y; } cuts.push(best); } }
+      cuts.push(rb + 1);
+      const U = v => bb.y + (v - 2) / S, UX = v => bb.x + (v - 2) / S, lines = [];
+      for (let i = 0; i < N; i++) { let y0 = cuts[i], y1 = cuts[i + 1] - 1; while (y0 < y1 && !row[y0]) y0++; while (y1 > y0 && !row[y1]) y1--;
+        let mx = 0; for (let y = y0; y <= y1; y++) mx = Math.max(mx, row[y]);
+        let base = y1; while (base > y0 && row[base] < mx * 0.3) base--;                     // the baseline: below it only the descenders
+        let x0 = cw, x1 = 0; for (let y = y0; y <= y1; y++) for (let x = 0; x < cw; x++) if (px[(y * cw + x) * 4 + 3] > 100) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+        if (x1 <= x0) { lines.length = 0; break; }
+        lines.push({ x0: UX(x0), x1: UX(x1 + 1), base: U(base + 1), top: U(y0) }); }
+      if (lines.length !== words.length) { console.warn('body text: lines differ', id, k, lines.length, words.length); continue; }
+      const fill = el.getAttribute('fill') || '#2A2A2A', g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'csBody'); if (el.getAttribute('transform')) g.setAttribute('transform', el.getAttribute('transform'));
+      words.forEach((w, i) => {
+        const L = lines[i], base = L.base, fs = Math.max(4, (base - L.top) / 0.74), tx = document.createElementNS(NS, 'text');
+        tx.setAttribute('x', L.x0); tx.setAttribute('y', base); tx.setAttribute('font-size', fs.toFixed(2)); tx.setAttribute('fill', fill);
+        w.split('**').forEach((s, j) => { if (!s) return; const sp = document.createElementNS(NS, 'tspan'); sp.textContent = s; if (j % 2) sp.setAttribute('font-weight', '600'); tx.appendChild(sp); });
+        g.appendChild(tx);
+        tx.setAttribute('textLength', (L.x1 - L.x0).toFixed(1)); tx.setAttribute('lengthAdjust', 'spacing');
+      });
+      el.parentNode.insertBefore(g, el); el.setAttribute('display', 'none');
+    }
+  }
   function handLetter(svg, id, opts) {
     const map = HAND_TEXT[id]; if (!map) return;
     const small = !!(opts && opts.small);                           // (HobbyHop's phone design: its own sizes, no re-wrapping into cards)
