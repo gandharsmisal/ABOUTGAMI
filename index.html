@@ -111,7 +111,7 @@
     cursor: pointer; font: 400 26px "Gandhar Hand Thin", "Gandhar Hand", "Indie Flower", var(--hand); color: var(--pen);
     transition: background-color 0.3s ease; }
   /* the hover: a warm, mottled paper pill (Previous, Next and back) */
-  .csNext:hover, .csNext:focus-visible { background-color: #C2B287; background-image: var(--mottle), var(--grain); background-size: 120px, 180px; }
+  .csNext:hover, .csNext:focus-visible { background-color: #C2B287; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px; }
   /* the hover fills carry the page's grain too (a grain layer inside the shape, shown with the fill) */
   .csNext, #caseClose .badge { position: relative; isolation: isolate; }
   .csNext::before, #caseClose .badge::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
@@ -136,7 +136,7 @@
   /* desktop: "back" as one of the menu's pills - the same height, type and fill (its hover is the menu's beige) */
   @media (min-width: 601px) {
     #pageBack { min-height: 44px; padding: 0 21px 0 16px; box-sizing: border-box; font: 600 18px/1 "Noto Serif JP", serif; text-transform: lowercase;
-      background-color: #EAE0C5; background-image: var(--mottle), var(--grain); background-size: 120px, 180px; transition: background-color 0.18s ease; }   /* (a beige pill like the menu's; olive on hover) */
+      background-color: #EAE0C5; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px; transition: background-color 0.18s ease; }   /* (a beige pill like the menu's; olive on hover) */
     #pageBack:hover, #pageBack:focus-visible { background-color: #C2B287; }   /* (the same hover fill as the menu's pills) */
   }
   html.ab-open #pageBack, html.ct-open #pageBack, html.wk-open #pageBack { display: inline-flex; }
@@ -176,14 +176,14 @@
     font: 400 22px "Gandhar Hand Thin", "Gandhar Hand", "Indie Flower", var(--hand); color: var(--pen); text-transform: lowercase; letter-spacing: 0.04em; }
   #caseClose .badge { width: 42px; height: 42px; border-radius: 50%; background: transparent; display: grid; place-items: center;
     transition: transform 0.25s ease, background-color 0.3s ease; }
-  #caseClose:hover .badge, #caseClose:focus-visible .badge { background-color: #C2B287; background-image: var(--mottle), var(--grain); background-size: 120px, 180px; }   /* (the same khaki paper as Previous / Next) */
+  #caseClose:hover .badge, #caseClose:focus-visible .badge { background-color: #C2B287; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px; }   /* (the same khaki paper as Previous / Next) */
   #caseClose svg { width: 20px; height: 20px; }
   #caseClose path { fill: none; stroke: #1F1D1A; stroke-width: 2.2px; stroke-linecap: round; }
   #caseClose:hover .badge { transform: rotate(90deg); }
   /* desktop: "close" as one of the menu's pills - beige, the cross and the word in Noto Serif JP; olive with texture on hover */
   @media (min-width: 601px) {
     #caseClose { height: 44px; top: calc(env(safe-area-inset-top, 0px) + 24px); right: 34px; gap: 10px; padding: 0 21px 0 17px; border-radius: 999px; isolation: isolate;   /* (the menu pills' size) */
-      background-color: #EAE0C5; background-image: var(--mottle), var(--grain); background-size: 120px, 180px; transition: background-color 0.3s ease;
+      background-color: #EAE0C5; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px; transition: background-color 0.3s ease;
       font: 600 18px/1 "Noto Serif JP", serif; text-transform: lowercase; letter-spacing: 0; color: #141210; }
     #caseClose::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
       background-image: var(--mottle), var(--grain), var(--mottle); background-size: 90px, 140px, 210px; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.3s ease; }
@@ -536,7 +536,7 @@
   #menuBtn, #drawer, #drawerShade { display: none; }
   .mPill { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; cursor: pointer; color: #141210;
     font: 400 20px/1 "Gandhar Hand Thin", "Gandhar Hand", "Indie Flower", var(--hand); text-transform: lowercase; letter-spacing: 0.04em;
-    background-color: #EAE0C5; background-image: var(--mottle), var(--grain); background-size: 120px, 180px; -webkit-tap-highlight-color: transparent; }
+    background-color: #EAE0C5; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px; -webkit-tap-highlight-color: transparent; }
   .mPill .pill-icon { width: 22px; height: 22px; flex: none; overflow: visible; }
   @media (max-width: 600px) { .mPill { font-family: "Gandhar Hand", "Indie Flower", var(--hand); -webkit-text-stroke: 0.85px currentColor; } .mPill .pill-icon .ink { stroke-width: 2.8px; }   /* phones: the thicker hand, heavier */
     .mPill .label, .mPill .pill-icon { filter: url(#crayon); }   /* (the menu in crayon) */
@@ -567,7 +567,7 @@
   #menu button {
     position: relative; display: inline-flex; align-items: center; gap: 10px;
     min-height: 44px; padding: 0 21px 0 17px;   /* (the reference's size: taller pills, bigger words and icons) */ border: 0; border-radius: 999px; color: inherit; cursor: pointer;
-    background-color: #EAE0C5; background-image: var(--mottle), var(--grain); background-size: 120px, 180px; transition: background-color 0.18s ease;
+    background-color: #EAE0C5; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px; transition: background-color 0.18s ease;
     font: 600 18px/1 "Noto Serif JP", serif; text-transform: lowercase; letter-spacing: 0;
     -webkit-tap-highlight-color: transparent;
   }
@@ -638,25 +638,25 @@
   .mPill:active, #drawerList .mPill:active, #menuBtn:active, #drawerClose:active, #caseClose:active, .csNext:active, #menu button:active { background-color: #C2B287 !important; }
   .csNext:active::before, #menu button:active::before, #caseClose:active::before { opacity: 0.55; }
   /* Previous / Next (and back): beige pills at rest too */
-  .csNext { min-height: 44px; padding: 0 24px; box-sizing: border-box; background-color: #EAE0C5; background-image: var(--mottle), var(--grain); background-size: 120px, 180px;
+  .csNext { min-height: 44px; padding: 0 24px; box-sizing: border-box; background-color: #EAE0C5; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px;
     font: 600 18px/1 "Noto Serif JP", serif; text-transform: lowercase; color: #141210; }
   @media (max-width: 600px) {
     #menuBtn { height: 44px; padding: 0 20px 0 15px !important; gap: 9px; font-size: 18px;
-      background-color: #EAE0C5 !important; background-image: var(--mottle), var(--grain) !important; background-size: 120px, 180px !important; box-shadow: 0 2px 8px rgba(40, 32, 18, 0.12); }
+      background-color: #EAE0C5 !important; background-image: var(--xerox), var(--mottle), var(--grain) !important; background-size: 150px, 120px, 180px !important; box-shadow: 0 2px 8px rgba(40, 32, 18, 0.12); }
     html.intro-locked #menuBtn { color: #141210; }
     #drawerClose { height: 44px; padding: 0 20px 0 14px; gap: 8px; border-radius: 999px; color: #141210;
-      background-color: #D6C59D; background-image: var(--mottle), var(--grain); background-size: 120px, 180px;
+      background-color: #D6C59D; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px;
       font: 600 18px/1 "Noto Serif JP", serif !important; -webkit-text-stroke: 0 !important; letter-spacing: 0; }
     #drawerClose .badge { width: 20px; height: 20px; }
     #drawerClose svg { width: 17px; height: 17px; }
     #drawerClose path { stroke: #141210; stroke-width: 2.6px !important; }
     #drawerList { gap: 12px; margin-top: 22px; }
     #drawerList .mPill { height: 54px; padding: 0 22px; gap: 14px; font-size: 19px;
-      background-color: #EAE0C5 !important; background-image: var(--mottle), var(--grain) !important; background-size: 120px, 180px !important; }
+      background-color: #EAE0C5 !important; background-image: var(--xerox), var(--mottle), var(--grain) !important; background-size: 150px, 120px, 180px !important; }
     #drawerList .mPill .pill-icon { width: 24px; height: 24px; }
     #drawerList .scribble { display: none; }
     #caseClose { height: 40px; padding: 0 16px 0 12px; gap: 7px; border-radius: 999px; color: #141210;
-      background-color: #EAE0C5; background-image: var(--mottle), var(--grain); background-size: 120px, 180px;
+      background-color: #EAE0C5; background-image: var(--xerox), var(--mottle), var(--grain); background-size: 150px, 120px, 180px;
       font: 600 16px/1 "Noto Serif JP", serif !important; -webkit-text-stroke: 0 !important; letter-spacing: 0; }
     #caseClose .badge { width: 20px; height: 20px; background: none !important; }
     #caseClose svg { width: 16px; height: 16px; }
@@ -1433,7 +1433,16 @@
         mg.fillStyle = v > 0.8 ? `rgba(95,88,72,${0.035 + R() * 0.04})` : `rgba(255,252,244,${0.025 + R() * 0.035})`;
         mg.fillRect(x, y, R() < 0.5 ? 2 : 3, R() < 0.5 ? 2 : 3);
       }
-      document.documentElement.style.setProperty('--mottle', `url(${m.toDataURL('image/png')})`);   // the case studies' own grain, behind the pictures
+      document.documentElement.style.setProperty('--mottle', `url(${m.toDataURL('image/png')})`);
+      // the photocopy texture for the beige buttons (as the desk's objects): a coarse dot screen that comes and goes in
+      // blotches, and stray toner specks
+      { const x = document.createElement('canvas'), xn = 150; x.width = x.height = xn; const xg = x.getContext('2d');
+        const B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]], blob = [];
+        for (let k = 0; k < 8; k++) blob.push([R() * xn, R() * xn, 16 + R() * 26, 0.06 + R() * 0.16]);
+        const dens = (px, py) => { let d = 0.03; for (const [bx, by, br, bv] of blob) for (const ox of [-xn, 0, xn]) for (const oy of [-xn, 0, xn]) { const q = Math.hypot(px - bx - ox, py - by - oy) / br; if (q < 1) d += bv * (1 - q * q); } return d; };
+        for (let y = 0; y < xn; y += 2) for (let px = 0; px < xn; px += 2) { const th = (B[(y / 2) % 4][(px / 2) % 4] + 0.5) / 16; if (dens(px, y) > th) { xg.fillStyle = 'rgba(30,26,22,' + (0.16 + R() * 0.16).toFixed(2) + ')'; xg.fillRect(px, y, 1, 1); } }
+        for (let k = 0; k < 60; k++) { xg.fillStyle = 'rgba(25,22,18,' + (0.25 + R() * 0.35).toFixed(2) + ')'; xg.fillRect(R() * xn | 0, R() * xn | 0, 1 + (R() < 0.3), 1); }
+        document.documentElement.style.setProperty('--xerox', 'url(' + x.toDataURL('image/png') + ')'); }   // the case studies' own grain, behind the pictures
     } catch (e) {}
   })();
 </script>
