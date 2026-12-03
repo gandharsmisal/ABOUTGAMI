@@ -845,7 +845,7 @@
   /* the Work page: the handwritten words typed instead, the description in Inter */
   #wpFront .wpName { font: 400 30px "Special Elite", "Courier New", monospace !important; stroke-width: 0.35px !important; letter-spacing: 0.01em !important; }
   #wpFront .wpHi { font: 400 23px "Special Elite", "Courier New", monospace !important; stroke-width: 0.3px !important; letter-spacing: 0.01em !important; }
-  #wpFront .wpDesc { font: 400 20px "Inter", system-ui, sans-serif; letter-spacing: 0; }
+  #wpFront .wpDesc { font: 400 20px "Noto Serif JP", "Source Serif 4", Georgia, serif; letter-spacing: 0; }   /* (the case studies' own body face) */
   html.mob #wpFront .wpName { font-size: 27px !important; } html.mob #wpFront .wpHi { font-size: 22px !important; } html.mob #wpFront .wpDesc { font-size: 21px; }
   .csBody text { font-family: "Inter", system-ui, sans-serif; }
   .csLbl text { font-family: "Special Elite", "Courier New", monospace; stroke: currentColor; stroke-width: 0; }
@@ -4475,6 +4475,8 @@
   }
   // the loading screen: shown until the case study is ready; the scribble draws itself round and round, the number counts up
   // the loader's number in Gandhar's handwritten digits (the handwriting font has none)
+  // its handwritten digits fetched early, so the loading screen itself never waits to load
+  addEventListener('load', () => setTimeout(() => { for (let d = 0; d < 10; d++) new Image().src = 'assets/digits/digit-' + d + '.png'; }, 1500));
   function setPct(el, n) {
     if (el._n === n) return; el._n = n;
     el.innerHTML = String(n).split('').map(d => `<img src="assets/digits/digit-${d}.png" alt="">`).join('');
@@ -4484,14 +4486,14 @@
     let shown = 0, ready = false, showing = false;
     const img = page.querySelector('.csHeroImg'), imgOk = img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; });
     if (page._ready) { done(); return; }
-    // the loading screen only when it is really needed: a case study that is ready within 0.35 s just opens
+    // the loading screen only when it is really needed: a case study that is already here just opens
     Promise.all([page._doc, imgOk]).then(() => { ready = true; if (!showing && caseOpen === page) { clearTimeout(wait); page._ready = true; done(); } });
-    const wait = setTimeout(() => { if (ready || caseOpen !== page) return; showing = true; html.classList.add('cs-loading'); path.style.strokeDasharray = L; requestAnimationFrame(tick); }, 350);
+    const wait = setTimeout(() => { if (ready || caseOpen !== page) return; showing = true; html.classList.add('cs-loading'); path.style.strokeDasharray = L; requestAnimationFrame(tick); }, 0);   // (only when the case study is not ready yet, and then at once)
     const t0 = performance.now();
     const tick = now => {
       if (caseOpen !== page) { html.classList.remove('cs-loading'); return; }
       const want = ready ? 100 : Math.min(95, Math.max(8 + (page._got || 0) * 80, 92 * (1 - Math.exp(-(now - t0) / 4000))));   // (by the file, or by time when its size is not told)
-      shown += (want - shown) * (ready ? 0.35 : 0.12); setPct(pct, Math.round(shown));   // (once it is ready, the count finishes quickly)
+      shown += (want - shown) * (ready ? 0.6 : 0.12); setPct(pct, Math.round(shown));   // (once it is ready, the count finishes quickly)
       path.style.strokeDashoffset = L * (1 - ((now - t0) / 1600 % 1));     // draws round and round
       if (ready && shown > 99) { page._ready = true; setPct(pct, 100);
         gsap.to('#csLoader', { autoAlpha: 0, duration: 0.35, onComplete: () => { html.classList.remove('cs-loading'); gsap.set('#csLoader', { clearProps: 'all' }); } });
