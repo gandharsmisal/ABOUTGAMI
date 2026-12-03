@@ -805,7 +805,7 @@
   #viewCursor text { font: 400 18px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
   @media (hover: hover) and (pointer: fine) { html.objs-in #hpLaptop, html.objs-in #hpPhone, html.objs-in #hpBook { cursor: none !important; }   /* (no hand over the three objects: only the VIEW bubble) */ }
-  .washi text { font: 400 27px "Special Elite", "Courier New", monospace; fill: #1F1D1A; letter-spacing: 0.04em; }   /* (typed, a little bigger) */
+  .washi text { font: 400 25px "Special Elite", "Courier New", monospace; fill: #1F1D1A; letter-spacing: 0.04em; }   /* (typed, a little bigger) */
   .washi path { opacity: 0.92; }   /* (bright tape colours) */
   html.theme-dark #wpFront .wpRole { --hi: #ece8dc; }   /* (the role in light ink on the dark page) */
   html.theme-dark #dk-paper > image { filter: drop-shadow(0 0 1.2px rgba(236, 232, 220, 0.75)) drop-shadow(0 0 0.6px rgba(236, 232, 220, 0.9)) !important; }   /* (the black earphones: a fine light edge so they show on black) */
@@ -836,8 +836,10 @@
   #contactPage .ctRow { gap: 3cqw; }
   #contactPage .ctPhone::after { display: none !important; }
   /* back, close, next and previous: typed, as the menu */
-  html #caseClose, html #drawerClose, html .csNext { font-family: "Special Elite", "Courier New", monospace !important; -webkit-text-stroke: 0 !important; letter-spacing: 0.02em !important; }
-  html #caseClose, html #drawerClose { font-size: 19px !important; } html .csNext { font-size: 21px !important; }
+  html #caseClose, html #drawerClose, html .csNext { font-family: "Special Elite", "Courier New", monospace !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; letter-spacing: 0 !important; text-transform: lowercase !important; color: #141210 !important; line-height: 1 !important; }   /* (exactly as the menu words) */
+  html #caseClose, html #drawerClose, html .csNext { font-size: 19px !important; }
+  html #caseClose > span:last-child, html .csNextPill { position: relative; top: 2px; }   /* (the typed letters sit a touch high, as in the menu) */
+  @media (max-width: 600px) { html #caseClose, html #drawerClose, html .csNext { font-size: 17px !important; } }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -5734,7 +5736,7 @@
   (() => {
     const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
     // [object, word, tape colour, where on it (fraction across, down), turn, tape width as a share of the object's width]
-    const TAPES = [['hpLaptop', 'MY WORK', '#ffd23f', 0.68, 0.15, -8, 0.42], ['hpBook', 'ABOUT ME', '#ff8a8a', 0.52, 0.15, 7, 0.64], ['hpPhone', 'LETS TALK', '#5fd3a8', 0.5, 0.3, -14, 1.08]];   // (a little bigger)
+    const TAPES = [['hpLaptop', 'my work', '#ffd23f', 0.7, 0.15, -8, 0.34], ['hpBook', 'about me', '#ff8a8a', 0.52, 0.15, 7, 0.52], ['hpPhone', 'lets talk', '#5fd3a8', 0.5, 0.3, -14, 0.9]];   // (small letters, a little smaller)
     const edge = (x, y0, y1, dir) => { let d = '', n = 7; for (let i = 1; i <= n; i++) { const y = y0 + (y1 - y0) * i / n; d += ' L ' + (x + dir * (i % 2 ? R(4, 7) : R(0, 2))).toFixed(1) + ' ' + y.toFixed(1); } return d; };   // (torn ends)
     const place = () => TAPES.forEach(([id, word, col, fx, fy, rot, share]) => {
       const g = document.getElementById(id), im = g && g.querySelector('.hprop'); if (!im) return;
@@ -5744,7 +5746,7 @@
       const L = -tw / 2, Rr = tw / 2, T = -th / 2, B = th / 2;
       w.querySelector('path').setAttribute('d', 'M ' + L + ' ' + T + ' L ' + Rr + ' ' + T + edge(Rr, T, B, 1) + ' L ' + L + ' ' + B + edge(L, B, T, -1) + ' Z');
       w.querySelector('path').setAttribute('fill', col);
-      const tx = w.querySelector('text'); tx.textContent = word; tx.setAttribute('x', 0); tx.setAttribute('y', 8); tx.setAttribute('textLength', tw - 26); tx.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      const tx = w.querySelector('text'); tx.textContent = word; tx.setAttribute('x', 0); tx.setAttribute('y', 8); tx.removeAttribute('textLength');   // (the typed letters at their own width)
       w.setAttribute('transform', (im.getAttribute('transform') || '') + ' translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') rotate(' + rot + ') scale(' + k.toFixed(3) + ')');   // (turned with the picture under it)
     });
     place(); window.__placeTapes = place;
