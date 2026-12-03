@@ -2535,7 +2535,7 @@
   // Scrolling: each scroll swells the frame (fatter the more you scroll) and pours the next project's sand out
   // from the middle; stop early and it all draws back. Keep scrolling until it's full and it bursts: the sand
   // spreads over the whole frame and the frame shrinks back to its own shape. Scrolling up goes back a project.
-  const CHARGE = 650;                                             // wheel pixels to fill the frame up (~5 notches)
+  const CHARGE = 430;   /* (lighter: less scrolling to move on) */                                             // wheel pixels to fill the frame up (~5 notches)
   let lastPush = 0;
   function pushWork(dy) {
     if (!work.ready || W.trans || !dy || W.spreadIn < SAND_FULL) return;
@@ -2549,7 +2549,7 @@
     const from = W.cur, to = (from + W.dir + N) % N, fat0 = W.fat;
     W.trans = { from, to, f: 0, s0: fat0, dir: W.dir };
     W.pressure = 0;
-    gsap.to(W.trans, { f: 1, duration: 1.3, ease: 'none',
+    gsap.to(W.trans, { f: 1, duration: 0.95, ease: 'none',
       onUpdate() { W.fat = fat0 * (1 - ease(clamp01(W.trans.f / 0.9))); },
       onComplete() { W.cur = to; W.trans = null; W.fat = 0; brushReset(WORK[to]); } });
   }
@@ -2564,8 +2564,8 @@
     if ((clock.t * 20 | 0) % 2 === 0) clock.spray = ((Math.random() * MW * MH) | 0);   // new flecks land ~10x a second
     if (!W.trans) {
       if (W.pressure < 1 && performance.now() - lastPush > 380) W.pressure *= 0.975; // stopped scrolling: it relaxes back (slowly, smoothly)
-      W.fat += (W.pressure - W.fat) * 0.08;                       // the frame follows the pressure smoothly
-      if (W.pressure >= 1 && W.fat > 0.9) burst();                // full and fully swelled: it bursts
+      W.fat += (W.pressure - W.fat) * 0.13;                       // the frame follows the pressure smoothly
+      if (W.pressure >= 1 && W.fat > 0.85) burst();                // full and fully swelled: it bursts
     }
     brushStep();                                                  // grains pushed by the pointer settle back
     workRender();                                                 // every frame: the sand is alive
@@ -4471,23 +4471,23 @@
   }
   function caseLoading(page, done) {
     const html = document.documentElement, path = $('csLoadPath'), pct = $('csLoadPct'), L = path.getTotalLength();
-    let shown = 0, ready = false;
+    let shown = 0, ready = false, showing = false;
     const img = page.querySelector('.csHeroImg'), imgOk = img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; });
-    Promise.all([page._doc, imgOk]).then(() => { ready = true; });
     if (page._ready) { done(); return; }
-    html.classList.add('cs-loading'); path.style.strokeDasharray = L;
+    // the loading screen only when it is really needed: a case study that is ready within 0.35 s just opens
+    Promise.all([page._doc, imgOk]).then(() => { ready = true; if (!showing && caseOpen === page) { clearTimeout(wait); page._ready = true; done(); } });
+    const wait = setTimeout(() => { if (ready || caseOpen !== page) return; showing = true; html.classList.add('cs-loading'); path.style.strokeDasharray = L; requestAnimationFrame(tick); }, 350);
     const t0 = performance.now();
     const tick = now => {
       if (caseOpen !== page) { html.classList.remove('cs-loading'); return; }
       const want = ready ? 100 : Math.min(95, Math.max(8 + (page._got || 0) * 80, 92 * (1 - Math.exp(-(now - t0) / 4000))));   // (by the file, or by time when its size is not told)
-      shown += (want - shown) * 0.12; setPct(pct, Math.round(shown));
+      shown += (want - shown) * (ready ? 0.35 : 0.12); setPct(pct, Math.round(shown));   // (once it is ready, the count finishes quickly)
       path.style.strokeDashoffset = L * (1 - ((now - t0) / 1600 % 1));     // draws round and round
       if (ready && shown > 99) { page._ready = true; setPct(pct, 100);
         gsap.to('#csLoader', { autoAlpha: 0, duration: 0.35, onComplete: () => { html.classList.remove('cs-loading'); gsap.set('#csLoader', { clearProps: 'all' }); } });
         done(); return; }
       requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
   }
   // a band of a case study's design taken out (design units, top to bottom): what lies inside is hidden, everything below
   // moves up to close the gap, and the page gets that much shorter
