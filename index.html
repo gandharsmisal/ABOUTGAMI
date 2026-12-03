@@ -235,6 +235,7 @@
   .wpBody { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 539px; will-change: transform; }
   #wpCanvas { left: 442px; top: 182px; width: 1036px; height: 714px; }
   .wpFrame { fill: none; stroke: #111; stroke-width: 3.6px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  html:not(.theme-dark) #workPage .wpFrame { stroke: #F7F3EA; stroke-width: 18px; filter: url(#wpTear); }   /* (a torn paper edge round the picture, as the desk's cut-outs - no drawn line) */
   #wpFront text { fill: var(--pen); font: 400 20px "Special Elite", "Courier New", monospace; letter-spacing: 0.005em; }   /* (typed, as the main page's line; the name and the type / role stay in the hand) */
   #wpFront .wpHi { font: 400 30px "Gandhar Hand", "Indie Flower", var(--hand); fill: var(--hi, var(--pen)); stroke: var(--hi, var(--pen)); stroke-width: 0.5px; paint-order: stroke; letter-spacing: 0.02em; }
   #wpFront .wpRole { --hi: #2B2925; }
@@ -799,7 +800,7 @@
   #viewCursor { contain: layout paint; }
   #viewCursor::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; background-image: var(--xerox); background-size: 150px; mix-blend-mode: multiply; opacity: 0.9; pointer-events: none; }   /* (the photocopy texture over the bubble, as the buttons and the objects) */
   #viewCursor .vcInk { display: none; }   /* (no outline: a plain beige bubble, as the menu buttons) */
-  #viewCursor .vcFill { fill: #EAE0C5; fill-opacity: 0.85; }   /* (the menu buttons' beige) */
+  #viewCursor .vcFill { fill: #EAE0C5; fill-opacity: 0.9; }   /* (the menu buttons' beige) */
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
   #viewCursor text { font: 400 18px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
@@ -1108,7 +1109,7 @@
 <section id="contactPage" aria-label="Contact">
   <div class="ctBg"></div>
   <div class="ctPhone" id="ctPhone">
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="paperCut" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wpTear" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="torn"></feDisplacementMap><feDropShadow in="torn" dx="0" dy="2" stdDeviation="2.5" flood-color="#2d261a" flood-opacity="0.22"></feDropShadow></filter><filter id="paperCut" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
       <feMorphology in="SourceAlpha" operator="dilate" radius="11" result="grown"></feMorphology>
       <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="tear"></feTurbulence>
       <feDisplacementMap in="grown" in2="tear" scale="9" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
@@ -1954,12 +1955,12 @@
     }
     const walkIn = gsap.timeline({ paused: true, onUpdate: figFrame })
       // (a brisker walk than the intro figure: ~6.3 steps a second)
-      .fromTo(F, { x: X0, stride: 1, arm: 0, bubble: 0 }, { x: HX, duration: 1.4, ease: 'none' }, 0)
-      .to(F, { stride: 0, duration: 0.3, ease: 'sine.inOut' }, 1.1)
-      .to(F, { arm: 1, duration: 0.4, ease: 'sine.inOut' }, 1.5)
-      .to(F, { bubble: 1, duration: 0.5, ease: 'none' }, 1.95)
+      .fromTo(F, { x: X0, stride: 1, arm: 0, bubble: 0 }, { x: HX, duration: 1.9, ease: 'none' }, 0)
+      .to(F, { stride: 0, duration: 0.35, ease: 'sine.inOut' }, 1.55)
+      .to(F, { arm: 1, duration: 0.4, ease: 'sine.inOut' }, 2.0)
+      .to(F, { bubble: 1, duration: 0.5, ease: 'none' }, 2.45)
       .call(() => { if (early) { early = false; walkIn.pause(); lowered = true; sitSeq(); return; }
-        if (!window.__objectsIn) { walkIn.pause(); window.__resumeWalk = () => walkIn.play(); } }, null, 1.42);   // (its hand and "scroll" wait until the objects have come in)   // (scrolled while it was still walking in: on arrival it sits - no "scroll")
+        if (!window.__objectsIn) { walkIn.pause(); window.__resumeWalk = () => walkIn.play(); } }, null, 1.92);   // (its hand and "scroll" wait until the objects have come in)   // (scrolled while it was still walking in: on arrival it sits - no "scroll")
     // windows wider than 16:9 leave a margin beside the 1920 stage: the figure keeps to the window's real left edge
     const fig = $('heroFig');
     const hugLeft = () => {
@@ -1986,7 +1987,7 @@
     }
     function lowerHand() {
       if (lowered || !heroState.shown) return;
-      if (walkIn.time() < 1.42) { early = true; return; }   // (still walking in: it sits as soon as it arrives)
+      if (walkIn.time() < 1.92) { early = true; return; }   // (still walking in: it sits as soon as it arrives)
       lowered = true; sitSeq();
     }
     // back on its feet (opening Work): stands up, raises the hand, and the "scroll" bubble comes back
@@ -2002,7 +2003,7 @@
     // leaves, it puts the hand down and sits again
     { let on = false, leaveT = null;
       addEventListener('pointermove', e => {
-        if (!heroState.shown || walkIn.time() < 1.42) return;
+        if (!heroState.shown || walkIn.time() < 1.92) return;
         const c = document.documentElement.classList; if (c.contains('in-case') || c.contains('ab-open') || c.contains('ct-open')) return;
         let L = Infinity, T = Infinity, R = -Infinity, B = -Infinity;
         ['hfBody', 'hfLeg0', 'hfLeg1'].forEach(id => { const el = document.getElementById(id); if (!el) return; const b = el.getBoundingClientRect(); if (!b.width && !b.height) return; L = Math.min(L, b.left); T = Math.min(T, b.top); R = Math.max(R, b.right); B = Math.max(B, b.bottom); });
@@ -3359,12 +3360,15 @@
     const u = 1920 / Math.max(1, innerWidth);                       // (px on screen -> the desk's units)
     const at = id => { const b = document.getElementById(id).getBoundingClientRect(); return Math.hypot(b.left + b.width / 2, b.top + b.height / 2 - 100); };
     ids.forEach(id => { ENT.y[id] = 14 * u; document.getElementById(id).style.opacity = 0; }); ENT.y.line = 12 * u; $('heroLine').style.opacity = 0;
-    Promise.all([window.__deskReady, new Promise(res => setTimeout(res, 1000))]).then(() => {   // (the character walks in first; then, once the desk has loaded, the objects)
+    const chrome = [document.getElementById('logo'), ...document.querySelectorAll('#menu > button, #menu-list > button')].filter(el => el && el.getClientRects().length);   // (shown ones only - the logo is fixed, so not offsetParent)
+    gsap.set(chrome, { opacity: 0, y: 14 });   // (the logo and the menu wait too)
+    Promise.all([window.__deskReady, new Promise(res => setTimeout(res, 1500))]).then(() => {   // (the character walks in first; then, once the desk has loaded, the objects)
       const order = ids.slice().sort((a, b) => at(a) - at(b)), tl = gsap.timeline({ onComplete: () => { ENT.y = {}; ids.forEach(id => { document.getElementById(id).style.opacity = ''; }); $('heroLine').style.opacity = ''; } });
       order.forEach((id, i) => { const o = { y: 14 * u, a: 0 }, el = document.getElementById(id);
         tl.to(o, { y: 0, a: 1, duration: 0.5, ease: 'power2.out', onUpdate: () => { ENT.y[id] = o.y; el.style.opacity = o.a; } }, i * 0.035); });
       const L = { y: 12 * u, a: 0 };
       tl.to(L, { y: 0, a: 1, duration: 0.6, ease: 'power2.out', onUpdate: () => { ENT.y.line = L.y; $('heroLine').style.opacity = L.a; } }, 0.15);
+      tl.to(chrome, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.06, clearProps: 'opacity,transform' }, order.length * 0.035 + 0.1);   // (then the logo and the menu, one by one, the same way)
       tl.call(() => { window.__objectsIn = true; document.documentElement.classList.add('objs-in'); if (window.__resumeWalk) { const f = window.__resumeWalk; window.__resumeWalk = null; f(); } }, null, 0.45);   // (now the character raises its hand and says "scroll")
     });
   };
@@ -5736,13 +5740,14 @@
   (() => {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const vc = document.getElementById('viewCursor'), mx = gsap.quickTo(vc, 'x', { duration: 0.18, ease: 'power3.out' }), my = gsap.quickTo(vc, 'y', { duration: 0.18, ease: 'power3.out' });
-    let on = false, first = true, px = -1, py = -1, inside = true;
+    let on = false, first = true, px = -1, py = -1, inside = true, clicked = false;   // (clicked: an object was clicked - the bubble stays away until the pointer has left it)
     // over one of the three objects - looked up at the pointer's spot, also while the pointer rests and the desk moves
     // under it (scrolling): if the object has gone from under it, or the desk is still moving, the bubble goes
     const check = () => {
       const c = document.documentElement.classList;
       let over = inside && px >= 0 && !!window.__objectsIn && !(window.__camMoving && window.__camMoving()) && !c.contains('in-case') && !c.contains('ab-open') && !c.contains('ct-open') && !c.contains('wk-open');
       if (over) { const el = document.elementFromPoint(px, py); over = !!(el && el.closest && el.closest('#hpLaptop, #hpPhone, #hpBook')); }
+      if (!over) clicked = false; else if (clicked) over = false;
       if (over !== on) { on = over; document.documentElement.classList.toggle('vc-on', over); gsap.to(vc, { opacity: over ? 1 : 0, scale: over ? 1 : 0.4, duration: over ? 0.16 : 0.12, ease: over ? 'back.out(1.6)' : 'power2.in', overwrite: 'auto' }); }   // (quick)
     };
     addEventListener('pointermove', e => {
@@ -5752,7 +5757,7 @@
     }, { passive: true });
     let busyT = 0, n = 0; ['wheel', 'keydown', 'touchmove'].forEach(ev => addEventListener(ev, () => { busyT = performance.now(); }, { passive: true }));
     gsap.ticker.add(() => { if (performance.now() - busyT > 2500 || ++n % 2) return; check(); });   // (only while the desk may be moving under a resting pointer - light)
-    addEventListener('pointerdown', () => { if (on) gsap.fromTo(vc, { scale: 0.88 }, { scale: 1, duration: 0.3, ease: 'back.out(2)' }); });
+    addEventListener('pointerdown', () => { if (!on) return; clicked = true; on = false; document.documentElement.classList.remove('vc-on'); gsap.to(vc, { opacity: 0, scale: 0.6, duration: 0.15, ease: 'power2.in', overwrite: 'auto' }); });   // (a click: the bubble goes at once)
     document.addEventListener('mouseleave', () => { inside = false; check(); });
   })();
 </script>
