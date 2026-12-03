@@ -805,6 +805,12 @@
   .washi path { opacity: 0.92; }   /* (bright tape colours) */
   html.theme-dark #wpFront .wpRole { --hi: #ece8dc; }   /* (the role in light ink on the dark page) */
   html.theme-dark #dk-paper > image { filter: drop-shadow(0 0 1.2px rgba(236, 232, 220, 0.75)) drop-shadow(0 0 0.6px rgba(236, 232, 220, 0.9)) !important; }   /* (the black earphones: a fine light edge so they show on black) */
+  /* the about page's words, typed: a quiet magazine page */
+  .abType { position: absolute; left: 64px; top: 40px; width: 540px; font: 400 19px/1.62 "Special Elite", "Courier New", monospace; color: #2B2925; }
+  .abType .abKick { font-size: 13px; letter-spacing: 0.08em; text-align: right; opacity: 0.7; margin-bottom: 44px; }
+  .abType .abTitle { font-size: 30px; line-height: 1.2; text-align: center; margin-bottom: 34px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .abType p { margin: 0 0 20px; text-align: justify; hyphens: auto; }
+  .abType .abLast { margin-top: 36px; font-style: italic; text-align: center; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -1014,19 +1020,30 @@
       <div class="abHalf abHalfR">
         <div class="abStrap" aria-hidden="true"></div>
         <div class="abPage">
-          <div class="abSoft">
-            <img loading="lazy" data-defer-src="assets/about/software2.webp" alt="My software: an old computer with Claude Code, Figma, Notion, Canva, Framer and Figma Make on its desktop" width="440" height="697">
-            <svg viewBox="0 0 40 40" style="left: 76.7%; top: 41.03%" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1F1E1C"/><g stroke="#D97757" stroke-width="2.4" stroke-linecap="round"><path d="M14 7v12M8 13h12M9.8 8.8l8.4 8.4M18.2 8.8l-8.4 8.4"/><path d="M11 24l5 3.5-5 3.5" fill="none" stroke-linejoin="round"/><path d="M19 31h10"/></g></svg>
-            <svg viewBox="0 0 40 40" style="left: 76.7%; top: 45.05%" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1E1E1E"/><g transform="translate(20 20) scale(1.25) translate(-20 -16.5)"><path d="M20 6h-3.5a3.5 3.5 0 0 0 0 7H20z" fill="#F24E1E"/><path d="M20 6h3.5a3.5 3.5 0 0 1 0 7H20z" fill="#FF7262"/><path d="M20 13h-3.5a3.5 3.5 0 0 0 0 7H20z" fill="#A259FF"/><circle cx="23.5" cy="16.5" r="3.5" fill="#1ABCFE"/><path d="M20 20h-3.5a3.5 3.5 0 1 0 3.5 3.5z" fill="#0ACF83"/></g></svg>
-            <svg viewBox="0 0 40 40" style="left: 76.7%; top: 59.18%" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0A0A0A"/><path d="M13 8H27V15H20Z M13 15H20L27 22H13Z M13 22H20V29Z" fill="#fff"/></svg>
-            <svg viewBox="0 0 40 40" style="left: 76.7%; top: 63.49%" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><g transform="translate(-4 3) scale(0.85)"><path d="M20 6h-3.5a3.5 3.5 0 0 0 0 7H20z" fill="#F24E1E"/><path d="M20 6h3.5a3.5 3.5 0 0 1 0 7H20z" fill="#FF7262"/><path d="M20 13h-3.5a3.5 3.5 0 0 0 0 7H20z" fill="#A259FF"/><circle cx="23.5" cy="16.5" r="3.5" fill="#1ABCFE"/><path d="M20 20h-3.5a3.5 3.5 0 1 0 3.5 3.5z" fill="#0ACF83"/></g><path d="M30 7c.7 3.2 1.8 4.3 5 5-3.2.7-4.3 1.8-5 5-.7-3.2-1.8-4.3-5-5 3.2-.7 4.3-1.8 5-5z" fill="#A259FF"/></svg>
-          </div>
+          <h2 style="left: 40px; top: 30px; transform: rotate(-2deg)">sketches</h2>
+          <figure class="abCopy" style="left: 120px; top: 110px; transform: rotate(-4deg)">
+              <div class="tear noTear" style="padding: 14px; background: #ECE8DF url(assets/about/paper-white.jpg) center / cover"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="400" height="550"></div>
+            </figure>
+          <div class="abNote" style="left: 110px; top: 720px; width: 460px; transform: rotate(-1deg); text-align: center">sketches —<br>a turtle, a sleepy koala &amp; a few faces</div>
         </div>
       </div>
       <!-- the page that turns: the first spread's right-hand page; on its back, the second spread's left-hand page -->
       <div class="abLeaf" id="abLeaf">
         <div class="abLeafFace abLeafFront">
         <div class="abPage">
+          <!-- the words, typed (as the main page's line) -->
+          <div class="abType">
+            <div class="abKick">GA.MI — about</div>
+            <div class="abTitle">a little bit about me</div>
+            <p>I started by moving furniture around on a screen. Now I move buttons around on one.</p>
+            <p>Four years of interior design, a year of practice, and one career plot twist later, I found myself designing digital products instead of physical spaces. My first stop was Varuna Marine Services, where I was the entire design department of one. Then came Centralogic, a Master’s in UX, and a growing collection of problems I genuinely enjoy solving.</p>
+            <p class="abLast">Apparently, changing the medium doesn’t change the obsession.</p>
+          </div>
+        </div>
+        </div>
+        <!-- the resume, by hand (the full one downloads as a PDF) -->
+        <div class="abLeafFace abLeafBack">
+          <div class="abPage">
           <svg class="abMess" viewBox="0 0 706 1061" aria-hidden="true">
       <image href="assets/about/ink-2.webp" x="510" y="710" width="420" height="420" transform="rotate(165 602 899)"></image>
       <g transform="translate(70 930) rotate(4)" filter="url(#pencil)"><text x="0" y="0" font-size="30">too many tabs</text>
@@ -1053,17 +1070,6 @@
           <span class="abTape" style="left: 146px; top: 546px; width: 64px; transform: rotate(6deg)"></span>
           <div class="abNote" style="left: 330px; top: 730px; width: 190px; transform: rotate(-2deg)">“the door step”</div>
           <svg class="doodle" style="left: 298px; top: 706px; transform: scaleX(-1)" width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 22 C 16 24, 28 18, 34 6 M 26 9 C 29 8, 32 7, 35 5 C 35 9, 36 12, 37 15"></path></svg>
-        </div>
-        </div>
-        <!-- the resume, by hand (the full one downloads as a PDF) -->
-        <div class="abLeafFace abLeafBack">
-          <div class="abPage">
-            <h2 style="left: 40px; top: 30px; transform: rotate(-2deg)">sketches</h2>
-            <!-- the pen portraits (moved here from the first spread): bigger, the clean print with only a light photocopy feel -->
-            <figure class="abCopy" style="left: 120px; top: 110px; transform: rotate(-4deg)">
-              <div class="tear noTear" style="padding: 14px; background: #ECE8DF url(assets/about/paper-white.jpg) center / cover"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="400" height="550"></div>
-            </figure>
-            <div class="abNote" style="left: 110px; top: 720px; width: 460px; transform: rotate(-1deg); text-align: center">sketches —<br>a turtle, a sleepy koala &amp; a few faces</div>
           </div>
         </div>
       </div>
@@ -1072,37 +1078,14 @@
         <div class="abFace abFront"><div class="abStrap" aria-hidden="true"></div></div>
         <div class="abFace abBack">
           <div class="abPage">
-            <svg class="abMess" viewBox="0 0 712 1061" aria-hidden="true">
-      <g transform="translate(290 958) rotate(-3)" filter="url(#pencil)"><text x="0" y="0" font-size="28">overthinker</text>
-        <path class="scrib" d="M-6 -8.32 C 36.035999999999994 -10.92, 72.07199999999999 -5.2, 128.12 -9.36 M-4 -5.2 C 42.041999999999994 -3.12, 84.08399999999999 -8.84, 126.11999999999999 -4.68 M12.012 -1.3 C 48.048 -13, 72.07199999999999 -2.6, 114.11399999999999 -11.700000000000001"></path></g>
-      <g class="ghost" transform="translate(530 704) rotate(-4)"><text x="0" y="0" font-size="20">chairs first,</text><text x="14" y="24" font-size="20">then screens</text><text x="0" y="48" font-size="20">then ?</text></g>
-    </svg>
-            <h2 style="left: 34px; top: 34px; transform: rotate(-3deg)">a little bit about me</h2>
-            <svg class="doodle red" style="left: 40px; top: 96px" width="320" height="16" viewBox="0 0 320 16" aria-hidden="true"><path d="M2 10 C 60 4, 120 12, 190 7 S 280 5, 318 9"></path></svg>
-            <!-- the first line on a kraft sticky note -->
-            <div class="abSticky" style="left: 44px; top: 140px; width: 230px; transform: rotate(-3deg)">I started by moving furniture around on a screen. Now I move buttons around on one.</div>
-            <!-- big: sitting by the curtain, photocopied -->
-            <figure class="abCopy" style="left: 388px; top: 112px; transform: rotate(3deg)">
-              <div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-sit2.jpg?v=8" alt="Gandhar in glasses, a passport photo, as a grainy photocopy" width="135" height="179"></div>
-            </figure>
-            <span class="abTape" style="left: 476px; top: 100px; transform: rotate(-5deg)"></span>
-            <div class="abNote" style="left: 440px; top: 420px; width: 200px; transform: rotate(-2deg)">that’s me!</div>
-            <!-- the story on a torn bit of lined paper -->
-            <div class="abLined" style="left: 30px; top: 335px; width: 352px; font-size: 24px; transform: rotate(1.3deg)">
-              Four years of interior design, a year of practice, and one career plot twist later, I found myself designing digital products instead of physical spaces. My first stop was Varuna Marine Services, where I was the entire design department of one. Then came Centralogic, a Master’s in UX, and a growing collection of problems I genuinely enjoy solving.
-            </div>
-            <!-- the mirror selfie, double exposed -->
-            <figure class="abCopy" style="left: 470px; top: 520px; transform: rotate(7deg)">
-              <div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-mirror.jpg?v=2" alt="Gandhar taking a mirror selfie, double exposed" width="128" height="144"></div>
-            </figure>
-            <span class="abTape" style="left: 490px; top: 510px; width: 64px; transform: rotate(12deg)"></span>
-            <!-- small, in the corner: standing in an empty room -->
-            <figure class="abCopy" style="left: 486px; top: 768px; transform: rotate(5deg)">
-              <div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-me.jpg?v=5" alt="Gandhar smiling, a selfie, as a halftone photocopy" width="158" height="158"></div>
-            </figure>
-            <span class="abTape" style="left: 520px; top: 758px; width: 70px; transform: rotate(8deg)"></span>
-           <!-- the last line, just written on the page -->
-            <div class="abNote" style="left: 50px; top: 828px; width: 380px; font-size: 26px; transform: rotate(-2deg)">Apparently, changing the medium doesn’t change the obsession.</div>
+            <!-- all the photos of me -->
+            <figure class="abCopy" style="left: 70px; top: 10px; transform: rotate(-3deg)"><div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-sit2.jpg?v=8" alt="Gandhar in glasses, a passport photo, as a grainy photocopy" width="270" height="358"></div></figure>
+            <span class="abTape" style="left: 170px; top: 0px; transform: rotate(-4deg)"></span>
+            <figure class="abCopy" style="left: 380px; top: 200px; transform: rotate(5deg)"><div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-mirror.jpg?v=2" alt="Gandhar taking a mirror selfie, double exposed" width="240" height="270"></div></figure>
+            <span class="abTape" style="left: 450px; top: 190px; width: 70px; transform: rotate(9deg)"></span>
+            <figure class="abCopy" style="left: 110px; top: 470px; transform: rotate(-5deg)"><div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-me.jpg?v=5" alt="Gandhar smiling, a selfie, as a halftone photocopy" width="250" height="250"></div></figure>
+            <span class="abTape" style="left: 180px; top: 460px; width: 70px; transform: rotate(6deg)"></span>
+            <div class="abNote" style="left: 420px; top: 600px; width: 200px; transform: rotate(-3deg)">that’s me!</div>
          </div>
         </div>
       </div>
@@ -1145,7 +1128,7 @@
       <feMerge><feMergeNode in="paper"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
     </filter></svg>
     <!-- cut out round its edge like a paper scrap, grained like the rest of the site, taped down -->
-    <img loading="lazy" data-defer-src="assets/photo/contact-phone.webp?v=7" alt="" width="619" height="1289" style="filter: drop-shadow(0 0 28px rgba(45, 38, 26, 0.36)) drop-shadow(0 4px 7px rgba(40, 32, 18, 0.2))">
+    <img loading="lazy" data-defer-src="assets/photo/xerox/contact-phone.webp" alt="" width="619" height="1289" style="filter: drop-shadow(0 0 28px rgba(45, 38, 26, 0.36)) drop-shadow(0 4px 7px rgba(40, 32, 18, 0.2))">
     <!-- wear: scratches and scuffs over the body and keys (drawn in JS), kept inside the phone's own outline -->
     <svg class="ctWear" id="ctWear" viewBox="0 0 619 1289" preserveAspectRatio="none" aria-hidden="true"></svg>
     <span class="abTape" style="left: 8%; top: 3%; transform: rotate(-24deg)"></span>
