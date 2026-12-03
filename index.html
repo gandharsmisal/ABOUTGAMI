@@ -686,7 +686,7 @@
   #menu.open .menu-toggle .cross { display: inline; }
 
   /* ---------- phones (portrait, up to ~600px wide) ---------- */
-  html.mob-main #heroLine .hline { font-size: 26px; }   /* 12px on a ~370px-wide phone */
+  html.mob-main #heroLine .hline { font-size: 26px; stroke: var(--pen); stroke-width: 1.1px; stroke-linejoin: round; paint-order: stroke fill; }   /* (thicker on a phone: the typed letters inked over) */   /* 12px on a ~370px-wide phone */
   #abSwipe { display: none; }
   html.mob.ab-open #abSwipe { display: block; position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); z-index: 46;
     text-align: center; font: 400 20px "Gandhar Hand", "Indie Flower", var(--hand); color: #1F1F22; opacity: 1; pointer-events: none; }   /* (dark, so it reads) */
