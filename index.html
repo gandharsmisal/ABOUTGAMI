@@ -798,7 +798,8 @@
   #viewCursor svg { width: 100%; height: 100%; overflow: visible; display: block; }
   #viewCursor { contain: layout paint; }
   #viewCursor::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; background-image: var(--xerox); background-size: 150px; mix-blend-mode: multiply; opacity: 0.9; pointer-events: none; }   /* (the photocopy texture over the bubble, as the buttons and the objects) */
-  #viewCursor .vcFill { fill: #F5F1E6; fill-opacity: 1; }
+  #viewCursor .vcInk { display: none; }   /* (no outline: a plain beige bubble, as the menu buttons) */
+  #viewCursor .vcFill { fill: #EAE0C5; fill-opacity: 1; }   /* (the menu buttons' beige) */
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
   #viewCursor text { font: 400 18px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
   html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
