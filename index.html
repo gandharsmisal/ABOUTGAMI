@@ -909,10 +909,10 @@
   <svg id="heroSvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
     <g id="heroCam">   <!-- the camera: moved and zoomed by the main-page scroll steps (set in JS) -->
     <g id="heroDecor" aria-hidden="true">   <!-- the rest of the desk, peeking in at the edges (placed in JS) -->
-        <g id="dk-paper" class="deskBit"><image href="assets/photo/new/earphones.webp" x="-219.5" y="-199" width="439" height="398"></image></g>
-        <g id="dk-marker" class="deskBit"><image href="assets/photo/new/pen.webp" x="-152" y="-23.4" width="304.9" height="48.5"></image></g>
-        <g id="dk-scissors" class="deskBit"><image href="assets/exact/desk-scissors-film-hq.webp" x="-152.2" y="-182.7" width="304.5" height="365.4"></image><g id="dkp-scissors"><image href="assets/photo/new/scissors.webp" x="-80.6" y="-158.8" width="208" height="237.5"></image></g></g>
-        <g id="dk-sketchbook" class="deskBit"><image href="assets/photo/new/housebook.webp" x="-123.7" y="-101.8" width="247.6" height="204.1"></image><g id="dkp-sketchbook"><image href="assets/photo/new/pencils.webp" x="6.7" y="-110.4" width="144.7" height="231.7"></image></g></g>
+        <g id="dk-paper" class="deskBit"><image href="assets/photo/new/earphones.webp" x="-208.5" y="-189.8" width="409.4" height="371.2" transform="rotate(-5.3 2.6 7.2)"></image></g>
+        <g id="dk-marker" class="deskBit"><image href="assets/photo/new/pen.webp" x="-99.7" y="-9.0" width="208.4" height="33.2" transform="rotate(72.6 4.3 4.9)"></image></g>
+        <g id="dk-scissors" class="deskBit"><image href="assets/exact/desk-scissors-film-hq.webp" x="-152.2" y="-182.7" width="304.5" height="365.4"></image><g id="dkp-scissors"><image href="assets/photo/new/scissors.webp" x="-68.9" y="-168.1" width="203.6" height="232.5" transform="rotate(-12.9 14.2 -39.5)"></image></g></g>
+        <g id="dk-sketchbook" class="deskBit"><image href="assets/photo/new/housebook.webp" x="-125.5" y="-106.5" width="248.4" height="204.9" transform="rotate(-10 -1.3 -4)"></image><g id="dkp-sketchbook"><image href="assets/photo/new/pencils.webp" x="22.9" y="-155.6" width="198.8" height="318.3" transform="rotate(16.3 120.2 1.9)"></image></g></g>
         <g id="dk-camera" class="deskBit"><image href="assets/photo/desk-camera-print.webp" x="-183.3" y="-227.6" width="366.8" height="455.3"></image></g>
     </g>
     <g id="heroProps">
@@ -921,7 +921,7 @@
       <g id="hpPhone" data-open="contact"><image class="hprop" href="assets/photo/contact-phone-off.webp" x="532.8" y="494" width="86.4" height="180" style="filter: sepia(0.2) saturate(0.95) contrast(0.9) brightness(1.06) drop-shadow(0 2px 4px rgba(40, 32, 18, 0.2))"></image></g>
       <g id="hpCup" data-open="contact" style="display: none"><image class="hprop" href="assets/photo/hero-cup-bright-hq.webp" x="462.3" y="424.3" width="178.3" height="159.3"></image></g>
       <g id="hpLaptop" data-open="work">
-        <image class="hprop" href="assets/photo/new/laptop.webp" x="742.8" y="341.7" width="432.3" height="346.6"></image>
+        <image class="hprop" href="assets/photo/new/laptop2.webp" x="784.6" y="352.6" width="349.9" height="324.8" transform="rotate(-3.2 958.5 514.8)"></image>
         <!-- on the laptop step its screen shows the Work page -->
         <clipPath id="heroScreenClip"><rect x="795" y="372" width="327" height="198" rx="2"></rect></clipPath>
         <g id="heroScreen" clip-path="url(#heroScreenClip)" opacity="0">
@@ -932,7 +932,7 @@
         </g>
       </g>
       <g id="hpBook" data-open="about">
-        <image class="hprop" href="assets/photo/new/notebook.webp" x="1276.2" y="405.3" width="191.7" height="267.4"></image>
+        <image class="hprop" href="assets/photo/new/notebook.webp" x="1279.7" y="416.7" width="177.6" height="247.7" transform="rotate(12.9 1369.1 540.4)"></image>
       </g>
     </g>
     </g>
@@ -5726,7 +5726,7 @@
       w.querySelector('path').setAttribute('d', 'M ' + L + ' ' + T + ' L ' + Rr + ' ' + T + edge(Rr, T, B, 1) + ' L ' + L + ' ' + B + edge(L, B, T, -1) + ' Z');
       w.querySelector('path').setAttribute('fill', col);
       const tx = w.querySelector('text'); tx.textContent = word; tx.setAttribute('x', 0); tx.setAttribute('y', 8); tx.setAttribute('textLength', tw - 26); tx.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-      w.setAttribute('transform', 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') rotate(' + rot + ') scale(' + k.toFixed(3) + ')');
+      w.setAttribute('transform', (im.getAttribute('transform') || '') + ' translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') rotate(' + rot + ') scale(' + k.toFixed(3) + ')');   // (turned with the picture under it)
     });
     place(); window.__placeTapes = place;
     new MutationObserver(place).observe(document.getElementById('heroProps'), { attributes: true, subtree: true, attributeFilter: ['width'] });   // (re-placed when the drawings are swapped for the other mode)
