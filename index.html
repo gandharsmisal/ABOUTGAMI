@@ -5737,13 +5737,13 @@
   (() => {
     const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
     // [object, word, tape colour, where on it (fraction across, down), turn, tape width as a share of the object's width]
-    const TAPES = [['hpLaptop', 'my work', '#ffd23f', 0.7, 0.15, -8, 0.34], ['hpBook', 'about me', '#ff8a8a', 0.52, 0.15, 7, 0.52], ['hpPhone', 'lets talk', '#5fd3a8', 0.5, 0.3, -14, 0.9]];   // (small letters, a little smaller)
+    const TAPES = [['hpLaptop', 'my work', '#ffd23f', 0.7, 0.15, -8, 0.42], ['hpBook', 'about me', '#ff8a8a', 0.52, 0.15, 7, 0.64], ['hpPhone', 'lets talk', '#5fd3a8', 0.5, 0.3, -14, 1.11]];   // (small letters, a little smaller)
     const edge = (x, y0, y1, dir) => { let d = '', n = 7; for (let i = 1; i <= n; i++) { const y = y0 + (y1 - y0) * i / n; d += ' L ' + (x + dir * (i % 2 ? R(4, 7) : R(0, 2))).toFixed(1) + ' ' + y.toFixed(1); } return d; };   // (torn ends)
     const place = () => TAPES.forEach(([id, word, col, fx, fy, rot, share]) => {
       const g = document.getElementById(id), im = g && g.querySelector('.hprop'); if (!im) return;
       let w = g.querySelector('.washi'); if (!w) { w = document.createElementNS(NS, 'g'); w.setAttribute('class', 'washi'); w.innerHTML = '<path></path><text text-anchor="middle"></text>'; g.appendChild(w); }
       const x = +im.getAttribute('x'), y = +im.getAttribute('y'), iw = +im.getAttribute('width'), ih = +im.getAttribute('height');
-      const tw = 150, th = 36, k = iw * share / tw, cx = x + iw * fx, cy = y + ih * fy;   // (stuck on the object, sized to it)
+      const tw = 185, th = 36, k = iw * share / tw,   /* (a longer tape, the letters the same size) */ cx = x + iw * fx, cy = y + ih * fy;   // (stuck on the object, sized to it)
       const L = -tw / 2, Rr = tw / 2, T = -th / 2, B = th / 2;
       w.querySelector('path').setAttribute('d', 'M ' + L + ' ' + T + ' L ' + Rr + ' ' + T + edge(Rr, T, B, 1) + ' L ' + L + ' ' + B + edge(L, B, T, -1) + ' Z');
       w.querySelector('path').setAttribute('fill', col);
@@ -5754,7 +5754,7 @@
     new MutationObserver(place).observe(document.getElementById('heroProps'), { attributes: true, subtree: true, attributeFilter: ['width'] });   // (re-placed when the drawings are swapped for the other mode)
   })();
 </script>
-<div id="viewCursor" aria-hidden="true"><svg viewBox="0 0 132 132"><path class="vcFill" d="M66 9 C 97 8, 123 31, 122 64 C 122 97, 98 123, 65 122 C 33 122, 9 98, 10 65 C 10 33, 34 10, 66 9 Z"></path><path class="vcInk" d="M64 9 C 96 7, 123 30, 122 63 C 123 97, 99 123, 66 122 C 33 123, 9 99, 10 66 C 9 34, 33 10, 61 9 M 58 12 C 62 10, 68 9, 73 11"></path><text x="66" y="74" text-anchor="middle">VIEW</text></svg></div>
+<div id="viewCursor" aria-hidden="true"><svg viewBox="0 0 132 132"><path class="vcFill" d="M66 9 C 97 8, 123 31, 122 64 C 122 97, 98 123, 65 122 C 33 122, 9 98, 10 65 C 10 33, 34 10, 66 9 Z"></path><path class="vcInk" d="M64 9 C 96 7, 123 30, 122 63 C 123 97, 99 123, 66 122 C 33 123, 9 99, 10 66 C 9 34, 33 10, 61 9 M 58 12 C 62 10, 68 9, 73 11"></path><text x="66" y="72" text-anchor="middle">view</text></svg></div>
 <script>
   // the "view" bubble follows the pointer over the laptop, the phone and the sketchbook (desktop pointers only)
   (() => {
