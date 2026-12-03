@@ -421,8 +421,8 @@
   @media (max-width: 600px) { #aboutPage .abSticky, #aboutPage .abLined, #aboutPage .abNote, #aboutPage .abText, #aboutPage .abPage p { color: #1F1F22; -webkit-text-stroke: 0.35px currentColor; } }   /* phones: readable at the small size */
   /* the clean, even pen version of his hand, thickened evenly to heading weight (stroke in its own colour) */
   .csHand.csCrayon { filter: url(#crayon); }
-  .csHand.csCrayon text { font-family: "Gandhar Hand", "Indie Flower", var(--hand); }
-  .csHand text { font-family: "Gandhar Hand Thin", "Gandhar Hand", "Indie Flower", var(--hand); stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; }
+  .csHand.csCrayon text { font-family: "Special Elite", "Courier New", monospace; }
+  .csHand text { font-family: "Special Elite", "Courier New", monospace; stroke-width: 0.012em !important;   /* (typed, as the rest of the site; a hair of ink only) */ stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; }
   /* the stick figures and the case studies' sketches drawn by hand */
   /* the stick figures and the case studies' sketches: one thin, dark pen line */
   #figSvg .hpen, #hero .hpen { stroke: #000; stroke-width: 1.2px; }
@@ -4761,7 +4761,7 @@
         g.appendChild(t); el.parentNode.insertBefore(g, el);
         const len = t.getComputedTextLength(), want = L.x1 - L.x0;      // fitted to the width the line had
         // the height the line had sets the size; it only shrinks (never grows) to keep within the width the line had
-        if (len > 0) { fs = Math.min(Math.max(fs, small ? 11 : 22), fs * want / len); t.setAttribute('font-size', fs); }   // readable, but never wider than the line was
+        if (len > 0) { fs = Math.min(Math.max(fs, small ? 11 : 22), fs * want * 1.3 / len); t.setAttribute('font-size', fs); }   // (typed letters are wider: they may run a little past the old line before they shrink, so the size stays as it was)   // readable, but never wider than the line was
         t.setAttribute('stroke', fill); t.setAttribute('stroke-width', (fs * 0.045).toFixed(2));
       });
       if (!/^(#2A2A2A|#080808|#1F1D1A|#2B2925|#141414|#23272E|#4A4640|black)$/i.test(fill)) g.classList.add('csCrayon');
