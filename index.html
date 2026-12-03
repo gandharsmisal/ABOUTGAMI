@@ -2237,7 +2237,7 @@
     { img: 'assets/work-music-bw.webp', fx: 0.72, name: 'Music App', desc: 'For people who never needed sound to feel a song.',
       kind: 'Inclusive Design', role: 'Role: Almost everything', open: '#F08A2C' },
     { img: 'assets/work-hobby-bw.webp', fx: 0.5, name: 'P2P Hobby Sharing App', desc: 'Most hobbies die as ideas, with no one to start them with.',
-      kind: 'Service Design', role: 'Role: Almost everything', open: '#1A1A3E', openDark: '#8E8EE6' }   // (openDark: its colour on the dark room, where the navy can't be seen)
+      kind: 'Service Design', role: 'Role: Almost everything', open: '#4A5FD0', openDark: '#8E8EE6' }   // (openDark: its colour on the dark room, where the navy can't be seen)
   ];
   const workPage = $('workPage'), wpStage = $('wpStage'), wpBody = $('wpBody'), wpCanvas = $('wpCanvas'), wpCtx = wpCanvas.getContext('2d');
   const FR = isMob() ? { x: 730, y: 160, w: 460, h: 760, r: 24 }   // a phone: narrower and taller (each picture cropped round its subject)
@@ -2313,7 +2313,7 @@
   const STAR = '<tspan class="wpStar" dx="20">✩</tspan>', SG = 20;   // (a little more room either side of each star)
   function writeProject(i) {
     const p = WORK[i]; W.relayout = true;
-    $('wpTop').innerHTML = `<tspan class="wpName">${p.name}</tspan>${STAR}<tspan dx="20" class="wpDesc">${p.desc}</tspan>${STAR}<tspan dx="20" class="wpLbl">Type:</tspan><tspan dx="6" class="wpHi" style="--hi:${p.open}">${p.kind}</tspan>`;   // (the type and the role stand out, each in the hand, the type in the project's colour)
+    $('wpTop').innerHTML = `<tspan class="wpName" style="fill:${p.open};stroke:${p.open}">${p.name}</tspan>${STAR}<tspan dx="20" class="wpDesc">${p.desc}</tspan>${STAR}<tspan dx="20" class="wpLbl">Type:</tspan><tspan dx="6" class="wpHi" style="--hi:${p.open}">${p.kind}</tspan>`;   // (the type and the role stand out, each in the hand, the type in the project's colour)
     $('wpSide').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="20" class="wpLbl">Role:</tspan><tspan dx="6" class="wpHi wpRole">${p.role.replace('Role: ', '')}</tspan>`;
     $('wpBottom').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="20" class="wpOpen" style="--o:${p.open};--od:${p.openDark || p.open}">Click to open project</tspan>`;
     // every line ends bending round the top-right corner, like a long one does; the side and bottom lines follow
@@ -4823,6 +4823,7 @@
   // given) is wrapped in a group moved by `dx` and/or scaled by `scale` (`sx` across, if different) about its top-left.
   const CASE_TWEAKS = {
     caseMusic: [
+      { area: [1000, 3760, 1010, 3772], scale: 1.45, origin: [1060, 3895] },   // the thought cloud ("Bas beat pe naacho!"), larger round its words; its foot stays on the trail of bubbles
       { area: [700, 19570, 770, 19625], dy: -16, dx: 2 }       // "first song": the phone sat below the hand
     ],
     caseHobby: [
@@ -4833,6 +4834,7 @@
       { area: [1310, 11515, 1345, 11560], dy: 48 },
     ],
     caseCyber: [
+      { area: [262, 8150, 610, 8545], scale: 1.22, origin: [604, 8540], dx: 66 },   // the Cybersmart character sketch, larger, its left edge at the paragraph's
       // "Deck cards with plan previews" sat on top of the "Vessel deck management" heading: to the notes column
       { area: [330, 20815, 340, 20825], fill: '#2A2A2A', dx: 1026, dy: 110 },
       // the research question's two dotted lines ran through the text: into the gaps beside and above it
@@ -4978,7 +4980,7 @@
     });
   }
   // (`clipY`: instead, cut the element off below that design y)
-  function tweak(svg, { area: [x0, y0, x1, y1], fill, dx = 0, dy = 0, scale = 1, sx = scale, sy = scale, clipY, hide }) {
+  function tweak(svg, { area: [x0, y0, x1, y1], fill, dx = 0, dy = 0, scale = 1, sx = scale, sy = scale, clipY, hide, origin }) {
     svg.querySelectorAll('path, rect, line, circle, ellipse, text').forEach(el => {
       if (el.closest('defs, pattern, clipPath, mask') || (fill && el.getAttribute('fill') !== fill)) return;
       let b; try { b = el.getBBox(); } catch (e) { return; }
@@ -4994,7 +4996,7 @@
         el.replaceWith(g); g.appendChild(el);
         return;
       }
-      g.setAttribute('transform', `translate(${b.x + dx} ${b.y + dy}) scale(${sx} ${sy}) translate(${-b.x} ${-b.y})`);
+      { const ox = origin ? origin[0] : b.x, oy = origin ? origin[1] : b.y; g.setAttribute('transform', `translate(${ox + dx} ${oy + dy}) scale(${sx} ${sy}) translate(${-ox} ${-oy})`); }   // (origin: a whole drawing scaled about one point)
       el.replaceWith(g); g.appendChild(el);
       // a box moved left would be cut by the frame round it (a Figma clip): that frame reaches over to meet it
       if (dx < 0) for (let a = g.parentNode; a && a !== svg; a = a.parentNode) {
