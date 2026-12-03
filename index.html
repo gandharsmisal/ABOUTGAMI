@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GA.MI Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cutive+Mono&family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
 <style>
   /* Layout: one pinned full-screen intro; scroll distance drives its scrubbed timeline. */
   :root {
@@ -674,7 +674,7 @@
     display: block; mix-blend-mode: difference; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   #logo { text-decoration: none; }
-  #logo .logoText { display: block; font: 400 25px/1 "Special Elite", "Courier New", monospace; letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
+  #logo .logoText { display: block; font: 400 27px/1 "Cutive Mono", "Special Elite", "Courier New", monospace;   /* (a thinner typewriter face) */ letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
   #logo img { display: block; height: 28px; width: auto; user-select: none; -webkit-user-drag: none; filter: url(#pencil) opacity(0.82); }   /* in pencil, like the word in the line */
   #logo:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
   /* the phone menu icon: three wobbly pen lines, which turn into a hand-drawn cross while the menu is open */
@@ -825,10 +825,14 @@
   .abPlain { position: absolute; margin: 0; filter: grayscale(1) contrast(1.05); }
   .abCap { position: absolute; font: 400 15px "Special Elite", "Courier New", monospace; color: #2B2925; opacity: 0.8; }
   html:not(.theme-dark) #workPage .wpFrame { stroke: none; }
-  html:not(.theme-dark) #heroFig, html:not(.theme-dark) #wpDots { filter: url(#xeroxInk); }   /* (the character and the page dots photocopied too: grainy toner round each line) */
+  html:not(.theme-dark) #wpDots { filter: url(#xeroxInk); }   /* (the page dots photocopied; the character stays as it was) */   /* (the character and the page dots photocopied too: grainy toner round each line) */
   /* the Contact phone is the desk's phone itself, photocopied with its message printed on its screen: the live
      screen, the extra tapes, wear and shading are not laid over it */
-  #contactPage .ctScreen, #contactPage .ctWear, #contactPage .ctPhone > .abTape { display: none !important; }
+  #contactPage .ctWear, #contactPage .ctPhone > .abTape { display: none !important; }
+  /* the screen: clean and readable on top of the printed phone - plain paper, the details typed, no texture */
+  #contactPage .ctScreen { left: 10.2% !important; top: 11.9% !important; width: 76.4% !important; height: 37.8% !important; filter: none !important; background: #F3F0E7 !important; color: #2B2925 !important; }
+  #contactPage .ctScreen::before, #contactPage .ctScreen::after, #contactPage .ctGrime, #contactPage .ctCracks { display: none !important; }
+  #contactPage .ctScreen .ctStatus, #contactPage .ctScreen .ctHead b, #contactPage .ctScreen .ctRow span { color: #2B2925 !important; }
   #contactPage .ctPhone::after { display: none !important; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
