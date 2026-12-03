@@ -486,7 +486,9 @@
     background: radial-gradient(ellipse 40% 30% at 80% 85%, rgba(90, 85, 60, 0.28), transparent 70%),
       radial-gradient(ellipse 35% 25% at 15% 20%, rgba(120, 110, 80, 0.22), transparent 70%),
       radial-gradient(ellipse 60% 40% at 50% 100%, rgba(70, 70, 55, 0.25), transparent 70%); }
-  .ctGrime { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--grain); background-size: 160px; opacity: 0.16; mix-blend-mode: multiply; }
+  .ctGrime { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: var(--xerox), var(--grain); background-size: 150px, 160px; opacity: 0.85; mix-blend-mode: multiply; }   /* (the screen in the same photocopy texture as the phone) */
+  .ctScreen, .ctScreen button, .ctScreen textarea { font-family: "Special Elite", "Courier New", monospace !important; }   /* (the details typed, as the main page's line) */
+  .ctScreen { filter: grayscale(1) contrast(1.05) !important; }
   .ctPhone::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
     -webkit-mask: url(assets/contact-phone3.webp) 0 0 / 100% 100% no-repeat; mask: url(assets/contact-phone3.webp) 0 0 / 100% 100% no-repeat;
     background: radial-gradient(ellipse 30% 20% at 20% 75%, rgba(60, 55, 40, 0.45), transparent 70%),
@@ -810,6 +812,7 @@
   .abType .abKick { font-size: 13px; letter-spacing: 0.08em; text-align: right; opacity: 0.7; margin-bottom: 44px; }
   .abType .abTitle { font-size: 30px; line-height: 1.2; text-align: center; margin-bottom: 34px; text-transform: uppercase; letter-spacing: 0.06em; }
   .abType p { margin: 0 0 20px; text-align: justify; hyphens: auto; }
+  .abType .abList { margin-top: 34px; font-size: 15px; line-height: 1.9; text-align: left; opacity: 0.85; }
   .abType .abLast { margin-top: 36px; font-style: italic; text-align: center; }
   /* THE ABOUT BOOK, PLAIN: two cream pages and a soft fold, as an open magazine */
   #abRings { display: none !important; } .abShadow { display: none !important; }
@@ -1028,11 +1031,12 @@
       <div class="abHalf abHalfR">
         <div class="abStrap" aria-hidden="true"></div>
         <div class="abPage">
-          <h2 style="left: 40px; top: 30px; transform: rotate(-2deg)">sketches</h2>
-          <figure class="abCopy" style="left: 120px; top: 110px; transform: rotate(-4deg)">
-              <div class="tear noTear" style="padding: 14px; background: #ECE8DF url(assets/about/paper-white.jpg) center / cover"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="400" height="550"></div>
-            </figure>
-          <div class="abNote" style="left: 110px; top: 720px; width: 460px; transform: rotate(-1deg); text-align: center">sketches —<br>a turtle, a sleepy koala &amp; a few faces</div>
+          <div class="abType">
+            <div class="abKick">GA.MI — off the clock</div>
+            <div class="abTitle">when I’m not designing</div>
+            <p>I’m still figuring out what makes things click — sometimes in a design, sometimes in a place, sometimes in the most unexpected details. I collect little observations, chase interesting ideas, and probably overthink things that other people walk straight past.</p>
+            <p class="abList">Typical — a short film poster, AGR Reels<br>The Door Step — a film poster, AGR Reels<br>Sketches — a turtle, a sleepy koala &amp; a few faces</p>
+          </div>
         </div>
       </div>
       <!-- the page that turns: the first spread's right-hand page; on its back, the second spread's left-hand page -->
@@ -1052,32 +1056,10 @@
         <!-- the resume, by hand (the full one downloads as a PDF) -->
         <div class="abLeafFace abLeafBack">
           <div class="abPage">
-          <svg class="abMess" viewBox="0 0 706 1061" aria-hidden="true">
-      <image href="assets/about/ink-2.webp" x="510" y="710" width="420" height="420" transform="rotate(165 602 899)"></image>
-      <g transform="translate(70 930) rotate(4)" filter="url(#pencil)"><text x="0" y="0" font-size="30">too many tabs</text>
-        <path class="scrib" d="M-6 -7.68 C 39.312 -10.08, 78.624 -4.800000000000001, 139.04 -8.64 M-4 -4.800000000000001 C 45.864 -2.88, 91.728 -8.16, 137.04 -4.32 M13.104 -1.2000000000000002 C 52.416 -12, 78.624 -2.4000000000000004, 124.48799999999999 -10.8"></path></g>
-      <g class="ghost" transform="translate(300 880) rotate(3)"><text x="0" y="0" font-size="20">notice the small</text><text x="14" y="24" font-size="20">things</text></g>
-    </svg>
-          <h2 style="left: 40px; top: 34px; transform: rotate(2deg)">when I’m not designing</h2>
-          <svg class="doodle red" style="left: 498px; top: 14px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C 21 12, 23 15, 34 17 C 25 20, 22 23, 21 35 C 18 24, 15 21, 5 19 C 14 16, 18 12, 20 4 Z"></path></svg>
-          <!-- the words on a torn bit of lined paper -->
-          <div class="abLined" style="left: 36px; top: 124px; width: 340px; transform: rotate(-1.6deg)">
-            I’m still figuring out what makes things click — sometimes in a design, sometimes in a place, sometimes in the most unexpected details. I collect little observations, chase interesting ideas, and probably overthink things that other people walk straight past.
-          </div>
-          <!-- big: the Typical poster, photocopied -->
-          <figure class="abCopy" style="left: 414px; top: 104px; transform: rotate(4deg)">
-            <div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-typical.jpg" alt="Poster for Typical, a short film by AGR Reels, as a photocopy" width="226" height="320"></div>
-          </figure>
-          <span class="abTape" style="left: 482px; top: 92px; transform: rotate(8deg)"></span>
-          <div class="abNote" style="left: 432px; top: 506px; width: 250px; transform: rotate(-3deg)">“typical” — a short<br>film poster, AGR Reels</div>
-          <svg class="doodle" style="left: 600px; top: 470px" width="40" height="44" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 40 C 22 36, 30 24, 28 6 M 21 13 C 24 10, 26 7, 28 4 C 30 8, 32 11, 35 13"></path></svg>
-          <!-- small: The Door Step -->
-          <figure class="abCopy" style="left: 110px; top: 560px; transform: rotate(-5deg)">
-            <div class="tear"><img loading="lazy" data-defer-src="assets/about/copy-doorstep.jpg" alt="Poster for The Door Step, a film by AGR Reels, as a photocopy" width="172" height="244"></div>
-          </figure>
-          <span class="abTape" style="left: 146px; top: 546px; width: 64px; transform: rotate(6deg)"></span>
-          <div class="abNote" style="left: 330px; top: 730px; width: 190px; transform: rotate(-2deg)">“the door step”</div>
-          <svg class="doodle" style="left: 298px; top: 706px; transform: scaleX(-1)" width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 22 C 16 24, 28 18, 34 6 M 26 9 C 29 8, 32 7, 35 5 C 35 9, 36 12, 37 15"></path></svg>
+            <!-- when I'm not designing: the pictures, dropped at random -->
+            <figure class="abPlain" style="left: 50px; top: 10px; transform: rotate(-3deg)"><img loading="lazy" data-defer-src="assets/about/copy-typical.jpg" alt="Poster for Typical, a short film by AGR Reels" width="216" height="306" style="display:block; width:216px; height:306px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 330px; top: 40px; transform: rotate(4deg)"><img loading="lazy" data-defer-src="assets/about/copy-doorstep.jpg" alt="Poster for The Door Step, a film by AGR Reels" width="176" height="250" style="display:block; width:176px; height:250px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 170px; top: 350px; transform: rotate(-2deg)"><img loading="lazy" data-defer-src="assets/about/pen-copy4.jpg?v=3" alt="Pen portraits: a turtle, a koala, a dancer, a squirrel, a Kathakali face and a warkari" width="300" height="412" style="display:block; width:300px; height:412px; object-fit:cover"></figure>
           </div>
         </div>
       </div>
@@ -1086,11 +1068,11 @@
         <div class="abFace abFront"><div class="abStrap" aria-hidden="true"></div></div>
         <div class="abFace abBack">
           <div class="abPage">
-            <!-- all the photos of me, set straight like a magazine page -->
-            <figure class="abPlain" style="left: 70px; top: 30px"><img loading="lazy" data-defer-src="assets/about/copy-sit2.jpg?v=8" alt="Gandhar in glasses, a passport photo" width="300" height="398" style="display:block; width:300px; height:398px; object-fit:cover"></figure>
-            <figure class="abPlain" style="left: 400px; top: 30px"><img loading="lazy" data-defer-src="assets/about/copy-mirror.jpg?v=2" alt="Gandhar taking a mirror selfie" width="230" height="259" style="display:block; width:230px; height:259px; object-fit:cover"></figure>
-            <figure class="abPlain" style="left: 400px; top: 315px"><img loading="lazy" data-defer-src="assets/about/copy-me.jpg?v=5" alt="Gandhar smiling, a selfie" width="230" height="230" style="display:block; width:230px; height:230px; object-fit:cover"></figure>
-            <div class="abCap" style="left: 70px; top: 448px">that’s me — then, there, and now.</div>
+            <!-- the photos of me, dropped on the page at random -->
+            <figure class="abPlain" style="left: 56px; top: 10px; transform: rotate(-4deg)"><img loading="lazy" data-defer-src="assets/about/me1.webp" alt="Gandhar in a white kurta and clear glasses, against a wall" width="232" height="308" style="display:block; width:232px; height:308px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 318px; top: 130px; transform: rotate(5deg)"><img loading="lazy" data-defer-src="assets/about/me2.webp" alt="Gandhar leaning on a wall, arms crossed, smiling" width="232" height="308" style="display:block; width:232px; height:308px; object-fit:cover"></figure>
+            <figure class="abPlain" style="left: 110px; top: 440px; transform: rotate(-3deg)"><img loading="lazy" data-defer-src="assets/about/copy-me.jpg?v=5" alt="Gandhar smiling, a selfie" width="196" height="196" style="display:block; width:196px; height:196px; object-fit:cover"></figure>
+            <div class="abCap" style="left: 352px; top: 492px">that’s me.</div>
          </div>
         </div>
       </div>
@@ -1133,7 +1115,7 @@
       <feMerge><feMergeNode in="paper"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
     </filter></svg>
     <!-- cut out round its edge like a paper scrap, grained like the rest of the site, taped down -->
-    <img loading="lazy" data-defer-src="assets/photo/contact-phone.webp?v=7" alt="" width="619" height="1289" style="filter: drop-shadow(0 0 28px rgba(45, 38, 26, 0.36)) drop-shadow(0 4px 7px rgba(40, 32, 18, 0.2))">
+    <img loading="lazy" data-defer-src="assets/photo/xerox/contact-phone.webp" alt="" width="619" height="1289" style="filter: drop-shadow(0 0 28px rgba(45, 38, 26, 0.36)) drop-shadow(0 4px 7px rgba(40, 32, 18, 0.2))">
     <!-- wear: scratches and scuffs over the body and keys (drawn in JS), kept inside the phone's own outline -->
     <svg class="ctWear" id="ctWear" viewBox="0 0 619 1289" preserveAspectRatio="none" aria-hidden="true"></svg>
     <span class="abTape" style="left: 8%; top: 3%; transform: rotate(-24deg)"></span>
