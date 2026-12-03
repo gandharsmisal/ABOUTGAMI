@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GA.MI Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cutive+Mono&family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500&family=Cutive+Mono&family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
 <style>
   /* Layout: one pinned full-screen intro; scroll distance drives its scrubbed timeline. */
   :root {
@@ -842,6 +842,11 @@
   @media (max-width: 600px) { html #caseClose, html #drawerClose, html .csNext { font-size: 17px !important; } }
   #logo .logoText { filter: url(#xeroxText); }   /* (the logo photocopied: rough edges, toner gaps) */
   @media (hover: hover) and (pointer: fine) { html.wk-open.vc-on #workPage, html.wk-open.vc-on #workPage * { cursor: none !important; } }   /* (the Work picture: only the VIEW bubble) */
+  /* the Work page: the handwritten words typed instead, the description in Inter */
+  #wpFront .wpName { font: 400 27px "Special Elite", "Courier New", monospace !important; stroke-width: 0.35px !important; letter-spacing: 0.01em !important; }
+  #wpFront .wpHi { font: 400 21px "Special Elite", "Courier New", monospace !important; stroke-width: 0.3px !important; letter-spacing: 0.01em !important; }
+  #wpFront .wpDesc { font: 400 18px "Inter", system-ui, sans-serif; letter-spacing: 0; }
+  html.mob #wpFront .wpName { font-size: 25px !important; } html.mob #wpFront .wpHi { font-size: 20px !important; } html.mob #wpFront .wpDesc { font-size: 19px; }
   .wpOpen { fill: var(--o); } html.theme-dark .wpOpen { fill: var(--od); }   /* ("Click to open project" in each project's colour; one that is too dark for the dark room gets a lighter shade) */
   /* the switch: the intro's lamp, hanging down by the figure - it drops in after the first scroll */
   /* the lamp pill (by the menu): the switch for dark mode */
@@ -2307,7 +2312,7 @@
   const STAR = '<tspan class="wpStar" dx="20">✩</tspan>', SG = 20;   // (a little more room either side of each star)
   function writeProject(i) {
     const p = WORK[i]; W.relayout = true;
-    $('wpTop').innerHTML = `<tspan class="wpName">${p.name}</tspan>${STAR}<tspan dx="20">${p.desc}</tspan>${STAR}<tspan dx="20" class="wpLbl">Type:</tspan><tspan dx="6" class="wpHi" style="--hi:${p.open}">${p.kind}</tspan>`;   // (the type and the role stand out, each in the hand, the type in the project's colour)
+    $('wpTop').innerHTML = `<tspan class="wpName">${p.name}</tspan>${STAR}<tspan dx="20" class="wpDesc">${p.desc}</tspan>${STAR}<tspan dx="20" class="wpLbl">Type:</tspan><tspan dx="6" class="wpHi" style="--hi:${p.open}">${p.kind}</tspan>`;   // (the type and the role stand out, each in the hand, the type in the project's colour)
     $('wpSide').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="20" class="wpLbl">Role:</tspan><tspan dx="6" class="wpHi wpRole">${p.role.replace('Role: ', '')}</tspan>`;
     $('wpBottom').innerHTML = `<tspan class="wpStar">✩</tspan><tspan dx="20" class="wpOpen" style="--o:${p.open};--od:${p.openDark || p.open}">Click to open project</tspan>`;
     // every line ends bending round the top-right corner, like a long one does; the side and bottom lines follow
