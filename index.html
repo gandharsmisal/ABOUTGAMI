@@ -445,7 +445,7 @@
   .csTitle { filter: url(#crayon); }
   .wipPaper h2 { filter: url(#pencil); }
   /* the menu is written in a fine pen: solid ink, thin lines */
-  #menu .label { font-family: "Noto Serif JP", serif; font-weight: 600; font-size: 18px; }
+  #menu .label { font-family: "Special Elite", "Courier New", monospace; font-weight: 400; font-size: 19px; }   /* (typed, as the main page's line) */
   #menu .pill-icon { filter: url(#crayon); }   /* written in crayon, like the headings */
   .abMess { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .abMess text { font-family: "Gandhar Hand", "Indie Flower", var(--hand); fill: #48484C; }
@@ -572,7 +572,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   #menu button:focus-visible { outline: none; }
-  #menu .label { position: relative; }
+  #menu .label { position: relative; top: 2px; }   /* (the typed letters sit a touch high: down to the pill's middle) */
   #menu .pill-icon { width: 25px; height: 25px; flex: none; overflow: visible; }
   #menu [data-go="about"] .pill-icon { width: 31px; height: 31px; margin: -3px 0; }   /* (the eyes a little bigger) */
   #menu button:hover, #menu button:focus-visible { background-color: #C2B287; }   /* (hover: the warm olive of "back") */
@@ -670,6 +670,8 @@
     position: fixed; z-index: 50; left: 36px; top: calc(env(safe-area-inset-top, 0px) + 28px);
     display: block; mix-blend-mode: difference; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
+  #logo { text-decoration: none; }
+  #logo .logoText { display: block; font: 400 30px/1 "Special Elite", "Courier New", monospace; letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
   #logo img { display: block; height: 28px; width: auto; user-select: none; -webkit-user-drag: none; filter: url(#pencil) opacity(0.82); }   /* in pencil, like the word in the line */
   #logo:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
   /* the phone menu icon: three wobbly pen lines, which turn into a hand-drawn cross while the menu is open */
@@ -731,7 +733,7 @@
     #menu { top: calc(env(safe-area-inset-top, 0px) + 10px); right: 14px; }
     #menu .menu-toggle { display: inline-flex; }
     #logo { left: 14px; top: calc(env(safe-area-inset-top, 0px) + 20px); }
-    #logo img { height: 22px; }
+    #logo img { height: 22px; } #logo .logoText { font-size: 24px; }
     #menu-list {
       display: none; position: absolute; top: 54px; right: 0;
       flex-direction: column; align-items: flex-end; gap: 8px;
@@ -1471,7 +1473,7 @@
 </aside>
 <!-- the GA.MI logo, top left (white ink, flipped dark on the white scenes like the menu) -->
 <button type="button" id="themeCord" aria-label="Pull the lamp: light or dark mode" title="lights"><svg viewBox="0 0 52 104" aria-hidden="true"><defs><radialGradient id="lampGlow" cx="0.5" cy="0.2" r="0.7"><stop offset="0" stop-color="#ffe7b0" stop-opacity="0.75"></stop><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"></stop></radialGradient></defs><g class="pull"><path class="cord" d="M 26 -6 L 26 70"></path><ellipse class="glow" cx="26" cy="96" rx="30" ry="16" fill="url(#lampGlow)"></ellipse><image class="shade" x="2" y="66" width="48" height="33.4" preserveAspectRatio="none"></image></g></svg></button>
-<a id="logo" href="#" aria-label="GA.MI - back to the start"><img src="assets/logo.png" alt="GA.MI" width="312" height="106"></a>
+<a id="logo" href="#" aria-label="GA.MI - back to the start"><span class="logoText">GA.MI</span></a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
