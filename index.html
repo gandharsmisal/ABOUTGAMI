@@ -235,7 +235,7 @@
   .wpBody { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 539px; will-change: transform; }
   #wpCanvas { left: 442px; top: 182px; width: 1036px; height: 714px; }
   .wpFrame { fill: none; stroke: #111; stroke-width: 3.6px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  #wpFront text { fill: var(--pen); font: 400 20px "Noto Serif JP", serif; letter-spacing: 0.005em; }
+  #wpFront text { fill: var(--pen); font: 400 20px "Special Elite", "Courier New", monospace; letter-spacing: 0.005em; }   /* (typed, as the main page's line; the name and the type / role stay in the hand) */
   #wpFront .wpHi { font: 400 30px "Gandhar Hand", "Indie Flower", var(--hand); fill: var(--hi, var(--pen)); stroke: var(--hi, var(--pen)); stroke-width: 0.5px; paint-order: stroke; letter-spacing: 0.02em; }
   #wpFront .wpRole { --hi: #2B2925; }
   #wpFront .wpLbl { font-style: italic; opacity: 0.6; }   /* ("Type:" / "Role:" quiet, the answers stand out) */
@@ -2232,11 +2232,11 @@
      a dark blurred copy of the picture with the sharp picture in the middle. */
   const WORK = [
     // kind: the kind of project; role: what I did; open: the colour of "Click to open project"
-    { img: 'assets/work-cybersmart.webp', fx: 0.56, name: 'Cybersmart', desc: 'The dashboard that notices what people miss.',
+    { img: 'assets/work-cybersmart-x.webp', fx: 0.56, name: 'Cybersmart', desc: 'The dashboard that notices what people miss.',
       kind: 'SaaS · Industry Project', role: 'Role: Sole designer', open: '#1F9C7F' },
-    { img: 'assets/work-music.webp', fx: 0.72, name: 'Music App', desc: 'For people who never needed sound to feel a song.',
+    { img: 'assets/work-music-x.webp', fx: 0.72, name: 'Music App', desc: 'For people who never needed sound to feel a song.',
       kind: 'Inclusive Design', role: 'Role: Almost everything', open: '#F08A2C' },
-    { img: 'assets/work-hobby.webp', fx: 0.5, name: 'P2P Hobby Sharing App', desc: 'Most hobbies die as ideas, with no one to start them with.',
+    { img: 'assets/work-hobby-x.webp', fx: 0.5, name: 'P2P Hobby Sharing App', desc: 'Most hobbies die as ideas, with no one to start them with.',
       kind: 'Service Design', role: 'Role: Almost everything', open: '#1A1A3E', openDark: '#8E8EE6' }   // (openDark: its colour on the dark room, where the navy can't be seen)
   ];
   const workPage = $('workPage'), wpStage = $('wpStage'), wpBody = $('wpBody'), wpCanvas = $('wpCanvas'), wpCtx = wpCanvas.getContext('2d');
