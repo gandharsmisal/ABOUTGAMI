@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GA.MI Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Patrick+Hand+SC&family=Playfair+Display:wght@700&family=Source+Serif+4:wght@400;600&family=Reenie+Beanie&family=Outfit:wght@400;600&family=Architects+Daughter&family=Indie+Flower&family=Noto+Serif+JP:wght@400;600&display=swap">
 <style>
   /* Layout: one pinned full-screen intro; scroll distance drives its scrubbed timeline. */
   :root {
@@ -78,7 +78,7 @@
   /* ---------- main page (after the lamp) ---------- */
   #hero { position: absolute; inset: 0; visibility: hidden; opacity: 0; pointer-events: none; }
   #heroSvg { display: block; width: 100%; height: 100%; }
-  #heroLine .hline { font: 400 24px var(--serif); fill: var(--pen); letter-spacing: 0.01em; }
+  #heroLine .hline { font: 400 21px "Special Elite", "Courier New", monospace;   /* (typed, on a typewriter) */ fill: var(--pen); letter-spacing: 0.01em; }
   /* the changing word, in a loose hand like the "create" sample */
   #heroLine .hword { filter: url(#pencil); font: 400 50px "Gandhar Hand Thin", "Gandhar Hand", "Indie Flower", var(--hand); fill: #3b3a37; letter-spacing: 0.01em; stroke: none !important;
     stroke: var(--pen); stroke-width: 0.4px; }
@@ -681,7 +681,7 @@
   #menu.open .menu-toggle .cross { display: inline; }
 
   /* ---------- phones (portrait, up to ~600px wide) ---------- */
-  html.mob-main #heroLine .hline { font-size: 33px; }   /* 12px on a ~370px-wide phone */
+  html.mob-main #heroLine .hline { font-size: 25px; }   /* 12px on a ~370px-wide phone */
   #abSwipe { display: none; }
   html.mob.ab-open #abSwipe { display: block; position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); z-index: 46;
     text-align: center; font: 400 20px "Gandhar Hand", "Indie Flower", var(--hand); color: #1F1F22; opacity: 1; pointer-events: none; }   /* (dark, so it reads) */
@@ -929,7 +929,7 @@
     <g id="heroProps">
       <!-- each prop 1.2x, spread apart and set down a little off-square (own height and tilt) so they look dropped there -->
       <!-- each prop is placed by JS (translate / rotate / scale about its own centre) for each scroll step -->
-      <g id="hpPhone" data-open="contact"><image class="hprop" href="assets/photo/xerox/phone.webp" x="532.8" y="494" width="86.4" height="180" style="filter: sepia(0.2) saturate(0.95) contrast(0.9) brightness(1.06) drop-shadow(0 2px 4px rgba(40, 32, 18, 0.2))"></image></g>
+      <g id="hpPhone" data-open="contact"><image class="hprop" href="assets/photo/xerox/phone.webp" x="532.8" y="494" width="86.4" height="180"></image></g>
       <g id="hpCup" data-open="contact" style="display: none"><image class="hprop" href="assets/photo/hero-cup-bright-hq.webp" x="462.3" y="424.3" width="178.3" height="159.3"></image></g>
       <g id="hpLaptop" data-open="work">
         <image class="hprop" href="assets/photo/xerox/laptop2.webp" x="784.6" y="352.6" width="349.9" height="324.8" transform="rotate(-3.2 958.5 514.8)"></image>
