@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="intro-locked">
+<html lang="en" class="intro-locked logo-wait">
 <head>
 <link rel="preload" as="image" href="assets/photo/xerox/earphones.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/photo/xerox/pencils.webp" fetchpriority="high">
@@ -22,7 +22,7 @@
   :root {
     --ink: #000;
     --line: #fff;
-    --paper: #F5F1E6;   /* (the live site's paper) */
+    --paper: #FAF7EF;   /* (lighter paper; was #F5F1E6) */
     --pen: #141414;
     --muted: #8d8d8d;
     --muted-2: #a2a2a2;
@@ -432,7 +432,7 @@
   /* every sketch line in crayon (same thickness as before) */
   #heroFig .hpen, #heroNotes path, .hnMobArrow, #hnLaptop path, #hnBook path, #hnMug path, .csDocHolder .csSketch, .abPage .doodle { filter: url(#crayonLine); }
   .csDocHolder { --sketch: #000; }   /* the case studies' sketches: a soft grey pencil */
-  .csDocHolder .csInkFill { fill: var(--sketch); stroke: #F5F1E6; stroke-width: 0.38px; vector-effect: non-scaling-stroke; filter: url(#crayonLine); }
+  .csDocHolder .csInkFill { fill: var(--sketch); stroke: #FAF7EF; stroke-width: 0.38px; vector-effect: non-scaling-stroke; filter: url(#crayonLine); }
   .csDocHolder .csInk { stroke: var(--sketch); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
   html.mob-doc .csDocHolder .csInk { stroke-width: 0.9px; }   /* phones: every sketch line a little thinner, all the same */
   .abResume { cursor: zoom-in; }
@@ -674,6 +674,7 @@
     display: block; mix-blend-mode: difference; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   #logo { text-decoration: none; }
+  html.logo-wait #logo { opacity: 0; pointer-events: none; }   /* (hidden from the first moment: it comes in with the objects, never before the character) */
   #logo .logoText { display: block; font: 400 27px/1 "Cutive Mono", "Special Elite", "Courier New", monospace; letter-spacing: -0.08em !important;   /* (a thinner typewriter face) */ letter-spacing: 0.04em; color: #fff; text-decoration: none; user-select: none; }   /* (white: the logo is drawn in "difference", so it shows dark on the light page and light on dark) */   /* (typed, as the main page's line) */
   #logo img { display: block; height: 28px; width: auto; user-select: none; -webkit-user-drag: none; filter: url(#pencil) opacity(0.82); }   /* in pencil, like the word in the line */
   #logo:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
@@ -776,7 +777,7 @@
   html.theme-dark #heroLine .hword { fill: #ece8dc; }
   @media (min-width: 821px), (min-aspect-ratio: 85/100) { html.theme-dark #workPage { --pen: #ece8dc; } html.theme-dark #workPage .wpFrame { stroke: #ece8dc; } }
   html.theme-dark.app-mode #grain { display: none; }   /* (dark: no paper grain - on the black it could not be seen anyway, and blending it over the whole screen every frame was heavy) */
-  html.theme-dark #workPage .wpFrame { stroke: #F5F1E6; filter: none; }   /* (dark mode: the Work picture's frame hand-drawn in crayon) */
+  html.theme-dark #workPage .wpFrame { stroke: #FAF7EF; filter: none; }   /* (dark mode: the Work picture's frame hand-drawn in crayon) */
   html.theme-dark #heroDecor image, html.theme-dark #heroDecor #dk-paper image, html.theme-dark #heroDecor #dk-camera image, html.theme-dark #heroProps .hprop { filter: none !important; }
   html.theme-dark #heroScreen { display: none; }
   html.theme-dark #workPage.wk-swell .wpFrame { filter: none; }   /* (while the frame swells / changes: the lighter crayon) */
@@ -791,9 +792,9 @@
   html.theme-dark .csDocHolder .dkLine { stroke: #ece8dc; }
   html.theme-dark .csDocHolder .dkMid { fill: #a9a499; } html.theme-dark .csDocHolder .dkMidLine { stroke: #8f8b82; }
   html.theme-dark #csLoader { background: #000; } html.theme-dark #csLoader::before { opacity: 0.12; }   /* (dark mode: the case loading on black, as the intro's) */
-  html.theme-dark #csLoader path { stroke: #F5F1E6; } html.theme-dark #csLoadPct img { filter: invert(1); }
-  html.theme-dark .csNext:hover .csNextArrow path, html.theme-dark .csNext:focus-visible .csNextArrow path { stroke: #F5F1E6; transition: stroke 0.2s ease; }   /* (previous / next: the arrow turns cream on hover, as the menu icons) */
-  html.theme-dark #abArrow path { stroke: #F5F1E6; }   /* (dark mode: the book's page-turn arrow in white, on the black) */
+  html.theme-dark #csLoader path { stroke: #FAF7EF; } html.theme-dark #csLoadPct img { filter: invert(1); }
+  html.theme-dark .csNext:hover .csNextArrow path, html.theme-dark .csNext:focus-visible .csNextArrow path { stroke: #FAF7EF; transition: stroke 0.2s ease; }   /* (previous / next: the arrow turns cream on hover, as the menu icons) */
+  html.theme-dark #abArrow path { stroke: #FAF7EF; }   /* (dark mode: the book's page-turn arrow in white, on the black) */
   /* the "view" bubble: over the three main objects the pointer becomes a big crayon bubble saying "view" */
   #viewCursor { position: fixed; left: 0; top: 0; width: 158px; height: 158px; margin: -79px 0 0 -79px; z-index: 70; pointer-events: none; opacity: 0; transform: scale(0.4); will-change: transform; }
   #viewCursor svg { width: 100%; height: 100%; overflow: visible; display: block; }
@@ -803,7 +804,7 @@
   #viewCursor .vcFill { fill: #EAE0C5; fill-opacity: 0.9; }   /* (the menu buttons' beige) */
   #viewCursor .vcInk { fill: none; stroke: #2B2925; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: url(#crayon); }
   #viewCursor text { font: 400 18px "Special Elite", "Courier New", monospace; fill: #2B2925; letter-spacing: 0.06em; }
-  html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #F5F1E6; } html.theme-dark #viewCursor text { fill: #F5F1E6; }
+  html.theme-dark #viewCursor .vcFill { fill: #000; } html.theme-dark #viewCursor .vcInk { stroke: #FAF7EF; } html.theme-dark #viewCursor text { fill: #FAF7EF; }
   @media (hover: hover) and (pointer: fine) { html.objs-in #hpLaptop, html.objs-in #hpPhone, html.objs-in #hpBook { cursor: none !important; }   /* (no hand over the three objects: only the VIEW bubble) */ }
   .washi text { font: 400 25px "Special Elite", "Courier New", monospace; fill: #1F1D1A; letter-spacing: 0.04em; }   /* (typed, a little bigger) */
   .washi path { opacity: 0.92; }   /* (bright tape colours) */
@@ -861,15 +862,15 @@
   #themePill:hover .pcord, #themePill:focus-visible .pcord { transform: scaleY(3.63); }
   #themePill .pglow { opacity: 1; transition: opacity 0.35s ease; }
   html.theme-dark #themePill .pglow { opacity: 0; }
-  #themePill .pfill { fill: #F5F1E6; fill-opacity: 0; transition: fill-opacity 0.25s ease; }
+  #themePill .pfill { fill: #FAF7EF; fill-opacity: 0; transition: fill-opacity 0.25s ease; }
   #themePill:hover .pfill, #themePill:focus-visible .pfill { fill-opacity: 1; }   /* (filled only while the pointer is on it) */   /* (the shade filled with the page's cream - nothing shows through it) */
   html.theme-dark #themePill .pfill { fill: #000; }   /* (dark: the room's black) */
   #themePill .pglow { transform-box: fill-box; transform-origin: 50% 0%; transform: scale(0.75, 0.55); transition: opacity 0.35s ease, transform 0.45s ease; }   /* (at rest: a little light under the shade) */
   #themePill:hover .pglow, #themePill:focus-visible .pglow { transform: scale(1.25, 1.35); }   /* (hover: the U of light spreads down and out) */
-  html.theme-dark #pageBack:hover .csNextArrow path, html.theme-dark #pageBack:focus-visible .csNextArrow path { stroke: #F5F1E6; }   /* (dark mode: back's arrow turns cream too) */
-  html.theme-dark #menu button:hover .pill-icon .ink, html.theme-dark #menu button:focus-visible .pill-icon .ink { stroke: #F5F1E6; transition: stroke 0.2s ease; }
+  html.theme-dark #pageBack:hover .csNextArrow path, html.theme-dark #pageBack:focus-visible .csNextArrow path { stroke: #FAF7EF; }   /* (dark mode: back's arrow turns cream too) */
+  html.theme-dark #menu button:hover .pill-icon .ink, html.theme-dark #menu button:focus-visible .pill-icon .ink { stroke: #FAF7EF; transition: stroke 0.2s ease; }
   html.theme-dark #themePill .pcord { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.2s ease !important; }   /* (the cord keeps moving with the lamp in dark mode too) */   /* (dark mode: the menu's icons turn white under the pointer) */
-  html.theme-dark #menu button:hover .pill-icon .dot, html.theme-dark #menu button:focus-visible .pill-icon .dot { fill: #F5F1E6; }
+  html.theme-dark #menu button:hover .pill-icon .dot, html.theme-dark #menu button:focus-visible .pill-icon .dot { fill: #FAF7EF; }
   @media (max-width: 820px) { #menu #themePill { display: none; } }
   #menu #themePill { display: none !important; }   /* (dark mode is off for now - kept on the branch dark-mode-backup; remove this line to bring the lamp back) */
   /* the switch: the lamp hangs from the top in the middle of the screen, its shade level with the menu; a tug switches the light */
@@ -955,7 +956,7 @@
     <path id="arm" class="ln" d="M 0 0" style="visibility:hidden"></path>
 
     <!-- light: the room turns white -->
-    <rect id="whiteout" x="-2000" y="-2000" width="6000" height="6000" fill="#F5F1E6" opacity="0"></rect>
+    <rect id="whiteout" x="-2000" y="-2000" width="6000" height="6000" fill="#FAF7EF" opacity="0"></rect>
   </svg>
 </section>
 
@@ -1141,7 +1142,7 @@
       <feMorphology in="SourceAlpha" operator="dilate" radius="11" result="grown"></feMorphology>
       <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="tear"></feTurbulence>
       <feDisplacementMap in="grown" in2="tear" scale="9" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
-      <feFlood flood-color="#F5F1E6"></feFlood><feComposite in2="rough" operator="in" result="paper"></feComposite>
+      <feFlood flood-color="#FAF7EF"></feFlood><feComposite in2="rough" operator="in" result="paper"></feComposite>
       <feMerge><feMergeNode in="paper"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
     </filter></svg>
     <!-- cut out round its edge like a paper scrap, grained like the rest of the site, taped down -->
@@ -3389,7 +3390,7 @@
     const at = id => { const b = document.getElementById(id).getBoundingClientRect(); return Math.hypot(b.left + b.width / 2, b.top + b.height / 2 - 100); };
     ids.forEach(id => { ENT.y[id] = 14 * u; document.getElementById(id).style.opacity = 0; }); ENT.y.line = 12 * u; $('heroLine').style.opacity = 0;
     const chrome = [document.getElementById('logo'), ...document.querySelectorAll('#menu > button, #menu-list > button')].filter(el => el && el.getClientRects().length);   // (shown ones only - the logo is fixed, so not offsetParent)
-    gsap.set(chrome, { opacity: 0, y: 14 });   // (the logo and the menu wait too)
+    gsap.set(chrome, { opacity: 0, y: 14 }); document.documentElement.classList.remove('logo-wait');   // (the logo and the menu wait too; the logo held hidden until now)
     Promise.all([window.__deskReady, new Promise(res => setTimeout(res, 1500))]).then(() => {   // (the character walks in first; then, once the desk has loaded, the objects)
       const order = ids.slice().sort((a, b) => at(a) - at(b)), tl = gsap.timeline({ onComplete: () => { ENT.y = {}; ids.forEach(id => { document.getElementById(id).style.opacity = ''; }); $('heroLine').style.opacity = ''; } });
       order.forEach((id, i) => { const o = { y: 14 * u, a: 0 }, el = document.getElementById(id);
@@ -3567,7 +3568,7 @@
   const caseFrame = (() => {
     const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
     s.setAttribute('id', 'caseFrame'); s.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:46;pointer-events:none;display:none;overflow:visible';
-    const bk = document.createElement('div'); bk.id = 'caseBlack'; bk.style.cssText = 'position:fixed;inset:0;z-index:39;background:#F5F1E6;pointer-events:none;display:none;opacity:0;border-radius:0;box-shadow:0 0 0 4000px #000'; document.body.appendChild(bk);   // (cream inside, black only outside the border)   // (behind the case: all black, no objects)
+    const bk = document.createElement('div'); bk.id = 'caseBlack'; bk.style.cssText = 'position:fixed;inset:0;z-index:39;background:#FAF7EF;pointer-events:none;display:none;opacity:0;border-radius:0;box-shadow:0 0 0 4000px #000'; document.body.appendChild(bk);   // (cream inside, black only outside the border)   // (behind the case: all black, no objects)
     s.innerHTML = '<path fill="none" stroke="#ece8dc" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wpFrameFx)"></path>';
     document.body.appendChild(s);
     const p = s.querySelector('path'), NP = 480, J = (() => { const a = []; let v = 0; for (let i = 0; i < NP; i++) { v = v * 0.85 + (Math.random() - 0.5) * 0.9; a.push(v); } return a; })();   // (enough points that the rounded corners stay round; a smooth hand wobble)
@@ -3605,7 +3606,7 @@
             gsap.to(c, { k: 1, duration: 0.4, ease: 'power2.out', onUpdate: () => { bk.style.background = 'rgba(245,241,230,' + c.k.toFixed(3) + ')'; bk.style.inset = (INSET * c.k).toFixed(1) + 'px'; bk.style.borderRadius = (R_END * c.k).toFixed(1) + 'px'; },
               onComplete: () => { s._anim = false; done(); } }); } });
       },
-      show() { cm.style.display = 'block'; cm.style.opacity = 1; s.style.display = 'block'; s.style.opacity = 1; bk.style.display = 'block'; bk.style.opacity = 1; bk.style.webkitMaskImage = bk.style.maskImage = 'none'; bk.style.background = '#F5F1E6'; bk.style.inset = INSET + 'px'; bk.style.borderRadius = R_END + 'px'; p.setAttribute('stroke', '#f3efe4'); draw(...edge()); const L = document.getElementById('csLoader'); if (L) L.style.clipPath = 'inset(' + INSET + 'px round ' + R_END + 'px)'; },   // (the loading screen inside the border too)
+      show() { cm.style.display = 'block'; cm.style.opacity = 1; s.style.display = 'block'; s.style.opacity = 1; bk.style.display = 'block'; bk.style.opacity = 1; bk.style.webkitMaskImage = bk.style.maskImage = 'none'; bk.style.background = '#FAF7EF'; bk.style.inset = INSET + 'px'; bk.style.borderRadius = R_END + 'px'; p.setAttribute('stroke', '#f3efe4'); draw(...edge()); const L = document.getElementById('csLoader'); if (L) L.style.clipPath = 'inset(' + INSET + 'px round ' + R_END + 'px)'; },   // (the loading screen inside the border too)
       hide() { gsap.to(cm, { opacity: 0, duration: 0.3, onComplete: () => { cm.style.display = 'none'; } }); gsap.to(bk, { opacity: 0, duration: 0.35, onComplete: () => { bk.style.display = 'none'; } }); gsap.to(s, { opacity: 0, duration: 0.3, onComplete: () => { s.style.display = 'none'; const L = document.getElementById('csLoader'); if (L) L.style.clipPath = ''; } }); },
       clip: 'inset(' + INSET + 'px round ' + R_END + 'px)'
     };
@@ -4450,7 +4451,7 @@
       if (t > 2.6) return;                                          // a solid shape, not a line
       if (t < INK_PX) { el.style.stroke = 'var(--sketch)'; el.style.strokeWidth = (INK_PX - t).toFixed(2) + 'px'; }
       // thicker ones are thinned, but only big shapes (thinning erased small rings: heads, gears)
-      else if (t > INK_PX + 0.15 && Math.min(b.width, b.height) * Math.hypot(m.a, m.b) > 30) { el.style.stroke = '#F5F1E6'; el.style.strokeWidth = Math.min(t - INK_PX, t * 0.4).toFixed(2) + 'px'; }
+      else if (t > INK_PX + 0.15 && Math.min(b.width, b.height) * Math.hypot(m.a, m.b) > 30) { el.style.stroke = '#FAF7EF'; el.style.strokeWidth = Math.min(t - INK_PX, t * 0.4).toFixed(2) + 'px'; }
     });
   }
   function mobStrips(page, holder, mob, shiftAt) {
@@ -5655,7 +5656,7 @@
       mode = m; html.classList.toggle('theme-dark', m === 'dark');
       if (!PHOTO_DARK) for (const s in DARK) { const e = q(s); if (!e || !LIGHT[s]) continue; const A = m === 'dark' ? DARK[s] : LIGHT[s];
         for (const k of KEYS) { const v = A[k]; if (v === undefined || v === null) e.removeAttribute(k); else e.setAttribute(k, v); } }
-      const w = document.getElementById('whiteout'); if (w) w.setAttribute('fill', m === 'dark' ? '#000' : '#F5F1E6');
+      const w = document.getElementById('whiteout'); if (w) w.setAttribute('fill', m === 'dark' ? '#000' : '#FAF7EF');
       cord.setAttribute('aria-pressed', m === 'dark');
       if (window.__darkBoilShow) window.__darkBoilShow(m);
       if (m === 'dark' && !PHOTO_DARK && window.__darkBoilBuild) window.__darkBoilBuild();   // (the shimmer versions are made the first time the lights go off)
