@@ -3619,6 +3619,7 @@
     const page = CASES[i];
     if (!page || caseOpen) return;
     caseOpen = page;
+    { const name = Object.keys(CASE_LINKS).find(k => CASE_LINKS[k] === +i); if (name && location.hash !== '#' + name) history.replaceState(null, '', location.pathname + location.search + '#' + name); }   // (the address names the open case study, however it was opened)
     caseScrollTop(page);
     document.documentElement.classList.add('in-case');            // the menu gives way to "close"
     if (framed || document.getElementById('caseFrame').style.display === 'block') {   // (inside the crayon border: it scrolls up into it)
@@ -5332,7 +5333,7 @@
     if (caseOpen._lenis) caseOpen._lenis.stop();
     caseOpen = null;
     document.documentElement.classList.remove('in-case');
-    if (CASE_LINKS[location.hash.slice(1).toLowerCase()] !== undefined) history.replaceState(null, '', location.pathname + location.search);   // (the link done with: the address back to the site itself)
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);   // (closed: the address back to the site itself)
     return true;
   }
   $('caseClose').addEventListener('click', () => {               // back to the Work page (or, on a phone, off the book / the phone)
