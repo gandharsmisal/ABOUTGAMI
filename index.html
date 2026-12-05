@@ -3636,6 +3636,18 @@
         { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.12, delay: 0.5 });
     });
   }
+  // links straight to a case study: migandhar.vercel.app/#cybersmart, /#fankr, /#hobbyhop (no intro, no clicks on the way)
+  const CASE_LINKS = { cybersmart: 0, fankr: 1, hobbyhop: 2 };   // (the same order as CASES)
+  function openCaseFromLink() {
+    const i = CASE_LINKS[location.hash.slice(1).toLowerCase()];
+    if (i === undefined) return;
+    if (!intro.entered) skipToMain();
+    if (caseOpen && caseOpen !== CASES[i]) closeCase();
+    W.cur = i;   // (so its Next / Previous lead on from this project)
+    openCase(i);
+  }
+  addEventListener('load', () => setTimeout(openCaseFromLink, 400));
+  addEventListener('hashchange', openCaseFromLink);
   // The rest of the case study is the Figma design (assets/fankr/case.svg, 1920 wide) from y CUT on (above it was the
   // hero, which the page draws itself), put in the page inline and scaled to the page's width. Its pictures load
   // only as they come near the screen (lazy): each <image> keeps its file in data-href until then.
@@ -5320,6 +5332,7 @@
     if (caseOpen._lenis) caseOpen._lenis.stop();
     caseOpen = null;
     document.documentElement.classList.remove('in-case');
+    if (CASE_LINKS[location.hash.slice(1).toLowerCase()] !== undefined) history.replaceState(null, '', location.pathname + location.search);   // (the link done with: the address back to the site itself)
     return true;
   }
   $('caseClose').addEventListener('click', () => {               // back to the Work page (or, on a phone, off the book / the phone)
